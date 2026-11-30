@@ -1927,7 +1927,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 /* 江湖歲月錄 — 資料：地點、門派、武功、物品、人物 */
 'use strict';
 
-const VERSION = 'v10.0.0';
+const VERSION = 'v10.1.0';
 // 人物立繪：LinXueLian（linxuelian.itch.io）手繪素材，CC BY-SA 4.0，經合成與裁切
 const FACES = ['su', 'hua', 'li', 'gu', 'shen', 'qin', 'elder', 'boss', 'kid', 'pei', 'guojing', 'huangrong', 'yangkang', 'munianci', 'zhoubotong'];
 const SQFACES = ['guojing', 'huangrong', 'yangkang', 'munianci', 'zhoubotong'];   // 方形頭像（其餘為 3:4 立繪）
@@ -2986,6 +2986,18 @@ function storyAppend(kind, text) {
   UI.story.lines.push({ kind, text: String(text) });
   UI.story.chars = 0;
 }
+/* ---------- 精簡選項：一般事件最多 2 個（主要行動＋離開），重要事件與劇情鏈不動 ---------- */
+function trimChoices(ev, list) {
+  if (!Array.isArray(list) || list.length <= 2) return list;
+  if (ev.fixed || ev.keepAll || ['歷史', '傳承', '奇緣'].includes(ev.type)) return list;
+  if (list.some(c => !['g', 'e', 'n'].includes(c.s))) return list;
+  const ok = c => !((c.req && !c.req(S)) || (c.cond && !c.cond(S)));
+  const pick = (k, pool) => pool.find(c => c.s === k && ok(c));
+  const main = pick('g', list) || pick('e', list) || list.find(ok) || list[0];
+  const rest = list.filter(c => c !== main);
+  const alt = pick('n', rest) || rest.find(ok) || rest[0];
+  return list.filter(c => c === main || c === alt);
+}
 function showEvent(ev) {
   if (ev.due != null && today() - ev.due > 5) return pump(true);
   if (ev.cond && ev.fixed && !ev.cond(S)) return pump(true);
@@ -2993,7 +3005,7 @@ function showEvent(ev) {
   if (ev.id) { S.done[ev.id] = (S.done[ev.id] || 0) + 1; S.flags.lastEv = ev.id; (S.flags.evLast = S.flags.evLast || {})[ev.id] = today(); }
   const pages = ev.pages ? (typeof ev.pages === 'function' ? ev.pages(S) : ev.pages) : null;
   const text = pages ? pages[0] : typeof ev.text === 'function' ? ev.text(S) : ev.text;
-  const raw = typeof ev.choices === 'function' ? ev.choices(S) : ev.choices || [];
+  const raw = trimChoices(ev, typeof ev.choices === 'function' ? ev.choices(S) : ev.choices || []);
   const choices = sides(raw).map(c => { const qi = 0; return Object.assign({}, c, { qi, t: c.t + (qi ? `〔耗內力${qi}〕` : ''), dis: !!((c.req && !c.req(S)) || (c.cond && !c.cond(S)) || (qi && S.qi < qi)), reqT: c.reqT || (qi && S.qi < qi ? '內力不足' : '') }); });
   if (choices.length && choices.every(c => c.dis)) { const k = choices.find(c => c.s === 'n') || choices[choices.length - 1]; k.dis = false; k.qi = 0; k.t = k.t.replace(/〔耗內力\d+〕/, ''); }
   UI.ov = { k: 'event', type: ev.type, title: ev.title, art: ev.art, text, choices, pages, pi: 0, result: null, who: typeof ev.who === 'function' ? ev.who(S) : ev.who, big: ['歷史', '傳承', '奇遇', '奇緣'].includes(ev.type) };
