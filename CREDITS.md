@@ -55,3 +55,9 @@
 - Icons made by Sbed（1 個）：shield
 
 原始圖示集與各作者資訊見 https://github.com/game-icons/icons 的 license.txt。
+
+## 歷史人物頭像（`assets/koei/`）
+
+三國時代人物的頭像取自《三國志 13》（光榮特庫摩 KOEI TECMO）的人物顏，經「信長のWiki」（https://www.nobuwiki.org/san/cg/13/）整理收錄，頁面為 san13_01 到 san13_05。圖片權利屬於光榮特庫摩，本專案僅作非商業用途使用，**不在 CC BY-SA 4.0 授權範圍內**，請勿轉載或用於商業用途。本專案將原圖裁切為 3:4 並縮小。若權利人要求移除，請刪除 `assets/koei/` 資料夾並移除 `index.html` 中的 `KOEI_FACES`。
+
+現有頭像：蔡琰、貂蟬（兩張）、馬雲騄、卞氏、趙雲、太史慈、劉備、關羽、張飛、曹操、孫堅、董卓、呂布、袁紹、袁術、公孫瓚、皇甫嵩、朱儁、張角。

@@ -1948,9 +1948,12 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 /* 江湖歲月錄 — 資料：地點、門派、武功、物品、人物 */
 'use strict';
 
-const VERSION = 'v10.5.0';
+const VERSION = 'v10.6.0';
 // 人物立繪：LinXueLian（linxuelian.itch.io）手繪素材，CC BY-SA 4.0，經合成與裁切
 const FACES = ['su', 'hua', 'li', 'gu', 'shen', 'qin', 'elder', 'boss', 'kid', 'pei', 'guojing', 'huangrong', 'yangkang', 'munianci', 'zhoubotong'];
+// 歷史人物頭像（來源與授權見 CREDITS.md，放在 assets/koei/，與 assets/chars/ 的授權分開）
+const KOEI_FACES = ['caiyan','diaochan','diaochan2','mayunlu','bianshi','zhaoyun','taishici','liubei','guanyu','zhangfei','caocao','sunjian','dongzhuo','lvbu','yuanshao','yuanshu','gongsunzan','huangfusong','zhujun','zhangjiao'];
+FACES.push(...KOEI_FACES);
 const SQFACES = ['guojing', 'huangrong', 'yangkang', 'munianci', 'zhoubotong'];   // 方形頭像（其餘為 3:4 立繪）
 
 /* ---------- 地點（金庸世界；座標約略對應中國地圖，x 由西向東、y 由北向南） ---------- */
@@ -6820,7 +6823,7 @@ const bar = (v, m, cls) => `<span class="bar ${cls}"><i style="width:${clamp(m ?
 const art = (kind, seed, cls = '') => ART[kind]
   ? `<img class="art ${cls}" src="${(window.ART_INLINE || {})[kind] || `assets/art/${kind}.jpg`}" width="800" height="375" alt="${esc(ART[kind].t)}">`
   : `<canvas class="art ${cls}" data-art="${kind}" data-seed="${esc(seed)}" width="640" height="300" aria-hidden="true"></canvas>`;
-const face = (id, cls = '') => FACES.includes(id) ? `<img class="face ${cls}${SQFACES.includes(id) ? ' sq' : ''}" src="${(window.FACE_INLINE || {})[id] || `assets/chars/${id}.webp`}" width="${SQFACES.includes(id) ? 400 : 300}" height="400" alt="">` : '';
+const face = (id, cls = '') => FACES.includes(id) ? `<img class="face ${cls}${SQFACES.includes(id) ? ' sq' : ''}" src="${(window.FACE_INLINE || {})[id] || `assets/${KOEI_FACES.includes(id) ? 'koei' : 'chars'}/${id}.webp`}" width="${SQFACES.includes(id) ? 400 : 300}" height="400" alt="">` : '';
 const TYPE_CLS = { '身世': 'jade', '歷史': 'gold', '奇緣': 'jade', '主線': 'seal', '奇遇': 'gold', '戰鬥': 'seal', '戀愛': 'rose', '傳承': 'jade', '江湖': 'grey', '人物': 'jade' };
 
 function render() {
@@ -7704,4 +7707,5 @@ render();
 <script src="han_years.js"></script>
 <script src="han_figures.js"></script>
 <script src="han_people_graph.js"></script>
+<script src="han_faces.js"></script>
 <script src="han_save.js"></script>
