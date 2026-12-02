@@ -1931,6 +1931,13 @@ html,body{background:#D7C2A1;color:var(--ink)}
 .rg-bang{position:absolute;top:-3px;right:-2px;width:17px;height:17px;border-radius:50%;background:#c2412d;color:#fff;font-size:12px;font-style:normal;font-weight:700;line-height:17px;text-align:center;box-shadow:0 0 0 2px #f6efe2}
 .rg-hint{text-align:center;margin:10px 0 0}
 .rel-wrap .card{margin-top:8px}
+
+/* v10.7 主角頭像選擇 */
+.av-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:272px;overflow-y:auto;padding:4px;margin:6px 0 4px;border:1px solid var(--line,#d6c4a0);border-radius:12px;background:rgba(255,255,255,.35)}
+.av-cell{position:relative;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#e9dcc3;aspect-ratio:3/4;cursor:pointer}
+.av-cell img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.av-cell.on{border-color:#c9962e;box-shadow:0 0 0 2px #fff3c4}
+.av-cell small{position:absolute;left:0;right:0;bottom:0;padding:1px 0;text-align:center;font-size:11px;background:rgba(43,33,22,.7);color:#f7efe0}
 </style>
 <div id="app"></div>
 <script>
@@ -1948,11 +1955,13 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 /* 江湖歲月錄 — 資料：地點、門派、武功、物品、人物 */
 'use strict';
 
-const VERSION = 'v10.6.0';
+const VERSION = 'v10.7.0';
 // 人物立繪：LinXueLian（linxuelian.itch.io）手繪素材，CC BY-SA 4.0，經合成與裁切
 const FACES = ['su', 'hua', 'li', 'gu', 'shen', 'qin', 'elder', 'boss', 'kid', 'pei', 'guojing', 'huangrong', 'yangkang', 'munianci', 'zhoubotong'];
 // 歷史人物頭像（來源與授權見 CREDITS.md，放在 assets/koei/，與 assets/chars/ 的授權分開）
-const KOEI_FACES = ['caiyan','diaochan','diaochan2','mayunlu','bianshi','zhaoyun','taishici','liubei','guanyu','zhangfei','caocao','sunjian','dongzhuo','lvbu','yuanshao','yuanshu','gongsunzan','huangfusong','zhujun','zhangjiao'];
+const KOEI_FACES = ['caiyan','diaochan','diaochan2','mayunlu','bianshi','zhaoyun','taishici','liubei','guanyu','zhangfei','caocao','sunjian','dongzhuo','lvbu','yuanshao','yuanshu','gongsunzan','huangfusong','zhujun','zhangjiao',
+  // 原創角色改用「新武將」頭像（舊的內嵌圖保留在檔內，刪掉這幾個 id 即可還原）
+  'su','hua','li','gu','shen','elder','kid','qin'];
 FACES.push(...KOEI_FACES);
 const SQFACES = ['guojing', 'huangrong', 'yangkang', 'munianci', 'zhoubotong'];   // 方形頭像（其餘為 3:4 立繪）
 
@@ -6823,7 +6832,7 @@ const bar = (v, m, cls) => `<span class="bar ${cls}"><i style="width:${clamp(m ?
 const art = (kind, seed, cls = '') => ART[kind]
   ? `<img class="art ${cls}" src="${(window.ART_INLINE || {})[kind] || `assets/art/${kind}.jpg`}" width="800" height="375" alt="${esc(ART[kind].t)}">`
   : `<canvas class="art ${cls}" data-art="${kind}" data-seed="${esc(seed)}" width="640" height="300" aria-hidden="true"></canvas>`;
-const face = (id, cls = '') => FACES.includes(id) ? `<img class="face ${cls}${SQFACES.includes(id) ? ' sq' : ''}" src="${(window.FACE_INLINE || {})[id] || `assets/${KOEI_FACES.includes(id) ? 'koei' : 'chars'}/${id}.webp`}" width="${SQFACES.includes(id) ? 400 : 300}" height="400" alt="">` : '';
+const face = (id, cls = '') => FACES.includes(id) ? `<img class="face ${cls}${SQFACES.includes(id) ? ' sq' : ''}" src="${KOEI_FACES.includes(id) ? `assets/koei/${id}.webp` : ((window.FACE_INLINE || {})[id] || `assets/chars/${id}.webp`)}" width="${SQFACES.includes(id) ? 400 : 300}" height="400" alt="">` : '';
 const TYPE_CLS = { '身世': 'jade', '歷史': 'gold', '奇緣': 'jade', '主線': 'seal', '奇遇': 'gold', '戰鬥': 'seal', '戀愛': 'rose', '傳承': 'jade', '江湖': 'grey', '人物': 'jade' };
 
 function render() {
@@ -7708,4 +7717,5 @@ render();
 <script src="han_figures.js"></script>
 <script src="han_people_graph.js"></script>
 <script src="han_faces.js"></script>
+<script src="han_avatar.js"></script>
 <script src="han_save.js"></script>
