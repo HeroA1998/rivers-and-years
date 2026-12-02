@@ -1955,12 +1955,12 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 /* 江湖歲月錄 — 資料：地點、門派、武功、物品、人物 */
 'use strict';
 
-const VERSION = 'v10.8.0';
+const VERSION = 'v10.9.0';
 // 人物立繪：LinXueLian（linxuelian.itch.io）手繪素材，CC BY-SA 4.0，經合成與裁切
 const FACES = ['su', 'hua', 'li', 'gu', 'shen', 'qin', 'elder', 'boss', 'kid', 'pei', 'guojing', 'huangrong', 'yangkang', 'munianci', 'zhoubotong'];
 // 歷史人物頭像（來源與授權見 CREDITS.md，放在 assets/koei/，與 assets/chars/ 的授權分開）
 const KOEI_FACES = ['caiyan','diaochan','diaochan2','mayunlu','bianshi','zhaoyun','taishici','liubei','guanyu','zhangfei','caocao','sunjian','dongzhuo','lvbu','yuanshao','yuanshu','gongsunzan','huangfusong','zhujun','zhangjiao',
-  'xunyu','guojia','caiyong','luzhi','zhangrang','huatuo','hejin','wangyun','hansui','mateng','liuyan',
+  'sunce','zhangbao','xunyu','guojia','caiyong','luzhi','zhangrang','huatuo','hejin','wangyun','hansui','mateng','liuyan',
   // 原創角色改用「新武將」頭像（舊的內嵌圖保留在檔內，刪掉這幾個 id 即可還原）
   'su','hua','li','gu','shen','elder','kid','qin'];
 FACES.push(...KOEI_FACES);
@@ -7719,4 +7719,5 @@ render();
 <script src="han_people_graph.js"></script>
 <script src="han_faces.js"></script>
 <script src="han_avatar.js"></script>
+<script src="han_masters.js"></script>
 <script src="han_save.js"></script>
