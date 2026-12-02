@@ -1913,6 +1913,24 @@ html,body{background:#D7C2A1;color:var(--ink)}
 
 /* v10.1 簡潔介面：江湖與行囊頁只留命、氣、等級與日期；六項屬性與稱號在「人物」頁看 */
 #app:is([data-page="world"],[data-page="bag"]) :is(.hud-stats-mini,.hfame,.hud-exp){display:none}
+
+/* v10.5 人脈關係圖：主角在中央，認識的人圍在四周；線色代表好感 */
+.rel-wrap{max-width:440px;margin:6px auto 0}
+.rg{position:relative;width:100%;aspect-ratio:1/1;margin:0 auto}
+.rg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rg-center{position:absolute;left:50%;top:50%;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;overflow:hidden;border:3px solid #c9a25a;box-shadow:0 0 0 4px rgba(201,162,90,.28);background:#e9dcc3}
+.rg-center img{width:100%;height:100%;object-fit:cover;object-position:top}
+.rg-node{position:absolute;width:64px;margin:-30px 0 0 -32px;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:inherit;font:inherit}
+.rg-pic{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;overflow:hidden;border:2.5px solid #9a8f7e;background:#e9dcc3;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.rg-node.hi .rg-pic{border-color:#c9962e}
+.rg-node.mid .rg-pic{border-color:#5f9a6c}
+.rg-node.on .rg-pic{box-shadow:0 0 0 3px #fff3c4,0 0 0 5px #c9962e}
+.rg-img{width:100%;height:100%;object-fit:cover;object-position:top}
+.rg-init{font-size:20px;font-weight:700;color:#4b3b26}
+.rg-node small{font-size:11px;line-height:1.2;white-space:nowrap;background:rgba(43,33,22,.72);color:#f7efe0;border-radius:6px;padding:1px 5px}
+.rg-bang{position:absolute;top:-3px;right:-2px;width:17px;height:17px;border-radius:50%;background:#c2412d;color:#fff;font-size:12px;font-style:normal;font-weight:700;line-height:17px;text-align:center;box-shadow:0 0 0 2px #f6efe2}
+.rg-hint{text-align:center;margin:10px 0 0}
+.rel-wrap .card{margin-top:8px}
 </style>
 <div id="app"></div>
 <script>
@@ -1930,7 +1948,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 /* 江湖歲月錄 — 資料：地點、門派、武功、物品、人物 */
 'use strict';
 
-const VERSION = 'v10.4.0';
+const VERSION = 'v10.5.0';
 // 人物立繪：LinXueLian（linxuelian.itch.io）手繪素材，CC BY-SA 4.0，經合成與裁切
 const FACES = ['su', 'hua', 'li', 'gu', 'shen', 'qin', 'elder', 'boss', 'kid', 'pei', 'guojing', 'huangrong', 'yangkang', 'munianci', 'zhoubotong'];
 const SQFACES = ['guojing', 'huangrong', 'yangkang', 'munianci', 'zhoubotong'];   // 方形頭像（其餘為 3:4 立繪）
@@ -7685,4 +7703,5 @@ render();
 <script src="han_dread.js"></script>
 <script src="han_years.js"></script>
 <script src="han_figures.js"></script>
+<script src="han_people_graph.js"></script>
 <script src="han_save.js"></script>
