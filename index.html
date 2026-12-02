@@ -1930,7 +1930,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 /* 江湖歲月錄 — 資料：地點、門派、武功、物品、人物 */
 'use strict';
 
-const VERSION = 'v10.2.0';
+const VERSION = 'v10.4.0';
 // 人物立繪：LinXueLian（linxuelian.itch.io）手繪素材，CC BY-SA 4.0，經合成與裁切
 const FACES = ['su', 'hua', 'li', 'gu', 'shen', 'qin', 'elder', 'boss', 'kid', 'pei', 'guojing', 'huangrong', 'yangkang', 'munianci', 'zhoubotong'];
 const SQFACES = ['guojing', 'huangrong', 'yangkang', 'munianci', 'zhoubotong'];   // 方形頭像（其餘為 3:4 立繪）
@@ -2966,17 +2966,17 @@ function continueStory() {
   UI.ov = null;
   return pump(true);
 }
-/* 每個事件固定三個選項：正派行動、反派行動、無視或拒絕 */
+/* 選項依正派、反派、無視排列，最多四個；同一邊有兩個寫好的選項才會出現第四個，不額外湊數 */
 const SIDE_LABEL = { g: '正派', e: '反派', n: '無視' };
+const OPT_MAX = 4;
 function sides(list) {
-  if (list.some(x => x.plain)) return list;          // 不分正邪的選項（如回城）全部保留
-  const out = [];
-  for (const k of ['g', 'e', 'n']) {
-    const c = list.find(x => x.s === k);
-    if (c) out.push(c);
-    else if (k === 'n') out.push({ s: 'n', t: '不予理會', go: () => '你沒有理會，這件事就此揭過。' });
-  }
-  return out;
+  if (list.some(x => x.plain)) return list.slice(0, OPT_MAX);   // 不分正邪的選項（如回城）全部保留
+  const by = k => list.filter(x => x.s === k);
+  const firsts = ['g', 'e', 'n'].map(k => by(k)[0]).filter(Boolean);
+  const pool = firsts.slice();
+  if (!by('n').length) pool.push({ s: 'n', t: '不予理會', go: () => '你沒有理會，這件事就此揭過。' });
+  for (const c of list) { if (pool.length >= OPT_MAX) break; if (!pool.includes(c) && ['g', 'e', 'n'].includes(c.s)) pool.push(c); }
+  return ['g', 'e', 'n'].flatMap(k => list.filter(c => c.s === k && pool.includes(c)).concat(pool.filter(c => c.s === k && !list.includes(c))));
 }
 /* ---------- 同一事件的逐段閱讀紀錄（僅存在 UI 暫存，不更動存檔格式） ---------- */
 function storyBegin(text) {
@@ -2989,18 +2989,6 @@ function storyAppend(kind, text) {
   UI.story.lines.push({ kind, text: String(text) });
   UI.story.chars = 0;
 }
-/* ---------- 精簡選項：一般事件最多 2 個（主要行動＋離開），重要事件與劇情鏈不動 ---------- */
-function trimChoices(ev, list) {
-  if (!Array.isArray(list) || list.length <= 2) return list;
-  if (ev.fixed || ev.keepAll || ['歷史', '傳承', '奇緣'].includes(ev.type)) return list;
-  if (list.some(c => !['g', 'e', 'n'].includes(c.s))) return list;
-  const ok = c => !((c.req && !c.req(S)) || (c.cond && !c.cond(S)));
-  const pick = (k, pool) => pool.find(c => c.s === k && ok(c));
-  const main = pick('g', list) || pick('e', list) || list.find(ok) || list[0];
-  const rest = list.filter(c => c !== main);
-  const alt = pick('n', rest) || rest.find(ok) || rest[0];
-  return list.filter(c => c === main || c === alt);
-}
 function showEvent(ev) {
   if (ev.due != null && today() - ev.due > 5) return pump(true);
   if (ev.cond && ev.fixed && !ev.cond(S)) return pump(true);
@@ -3008,7 +2996,7 @@ function showEvent(ev) {
   if (ev.id) { S.done[ev.id] = (S.done[ev.id] || 0) + 1; S.flags.lastEv = ev.id; (S.flags.evLast = S.flags.evLast || {})[ev.id] = today(); }
   const pages = ev.pages ? (typeof ev.pages === 'function' ? ev.pages(S) : ev.pages) : null;
   const text = pages ? pages[0] : typeof ev.text === 'function' ? ev.text(S) : ev.text;
-  const raw = trimChoices(ev, typeof ev.choices === 'function' ? ev.choices(S) : ev.choices || []);
+  const raw = typeof ev.choices === 'function' ? ev.choices(S) : ev.choices || [];
   const choices = sides(raw).map(c => { const qi = 0; return Object.assign({}, c, { qi, t: c.t + (qi ? `〔耗內力${qi}〕` : ''), dis: !!((c.req && !c.req(S)) || (c.cond && !c.cond(S)) || (qi && S.qi < qi)), reqT: c.reqT || (qi && S.qi < qi ? '內力不足' : '') }); });
   if (choices.length && choices.every(c => c.dis)) { const k = choices.find(c => c.s === 'n') || choices[choices.length - 1]; k.dis = false; k.qi = 0; k.t = k.t.replace(/〔耗內力\d+〕/, ''); }
   UI.ov = { k: 'event', type: ev.type, title: ev.title, art: ev.art, text, choices, pages, pi: 0, result: null, who: typeof ev.who === 'function' ? ev.who(S) : ev.who, big: ['歷史', '傳承', '奇遇', '奇緣'].includes(ev.type) };
@@ -5401,8 +5389,8 @@ function figVisitCard(s) {
   }
   const gift = [k.like, 'wine', 'book', 'qin', 'rouge'].find(has);
   return { type: '人物', who: id, title: `故人・${k.n}`, art: LOCS[k.loc].art, text: `${k.loc === S.loc ? `你在${LOCS[k.loc].n}又遇見了${k.n}。` : `你在${LOCS[S.loc].n}遇見了${k.n}，說是路過，看起來像是特地來的。`}${pick(k.chat)}`,
-    opts: [$g(gift ? P(`送上${ITEMS[gift].n}`, ['', {}, () => { addItem(gift, -1); return (gift === k.like ? `${k.n}眼睛一亮，顯然十分喜歡。` : `${k.n}道了聲謝，收下了。`) + favUp(id, gift === k.like ? 14 : 6); }]) : P('陪他說說話，過一兩日', ['', {}, () => { advance(2); return '日子過得很快。' + favUp(id, ri(3, 5) + Math.floor(S.stats.cha / 4)); }])),
-      $e(P('向他借一筆錢，不打算還', ['', {}, () => `${k.n}猶豫了一下，還是借給了你。` + gain({ silver: 40 }) + favUp(id, -12)])),
+    opts: [$g(gift ? P(`送上${ITEMS[gift].n}`, ['', {}, () => { addItem(gift, -1); return (gift === k.like ? `${k.n}眼睛一亮，顯然十分喜歡。` : `${k.n}道了聲謝，收下了。`) + favUp(id, gift === k.like ? 14 : 6); }]) : P(`陪${k.n}說說話，過一兩日`, ['', {}, () => { advance(2); return '日子過得很快。' + favUp(id, ri(3, 5) + Math.floor(S.stats.cha / 4)); }])),
+      $e(P(`向${k.n}借一筆錢，不打算還`, ['', {}, () => `${k.n}猶豫了一下，還是借給了你。` + gain({ silver: 40 }) + favUp(id, -12)])),
       $n(P('遠遠打個招呼', ['', {}, () => `${k.n}朝你點了點頭。` + favUp(id, 1)]))] };
 }
 
@@ -7695,4 +7683,6 @@ render();
 <script src="han_camps.js"></script>
 <script src="han_chaos.js"></script>
 <script src="han_dread.js"></script>
+<script src="han_years.js"></script>
+<script src="han_figures.js"></script>
 <script src="han_save.js"></script>
