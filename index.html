@@ -1956,7 +1956,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 /* 江湖歲月錄 — 資料：地點、門派、武功、物品、人物 */
 'use strict';
 
-const VERSION = 'v10.10.0';
+const VERSION = 'v11.0.0';
 // 人物立繪：LinXueLian（linxuelian.itch.io）手繪素材，CC BY-SA 4.0，經合成與裁切
 const FACES = ['su', 'hua', 'li', 'gu', 'shen', 'qin', 'elder', 'boss', 'kid', 'pei', 'guojing', 'huangrong', 'yangkang', 'munianci', 'zhoubotong'];
 // 歷史人物頭像（來源與授權見 CREDITS.md，放在 assets/koei/，與 assets/chars/ 的授權分開）
@@ -3062,22 +3062,13 @@ function handleResult(r) {
 }
 function closeEvent() { UI.ov = null; pump(true); }
 /* 升級配點 */
-/* 升級預覽：每項能力 +1 會讓哪些數字變動（用實際公式算，不改存檔） */
-const LV_FX = {
-  str:  () => [['攻擊', S.stats.str * 1.2]],
-  con:  () => [['生命上限', maxHp()], ['命', lifeMax()], ['防禦', pDef()]],
-  int:  () => [['氣上限', qiMax()], ['內力上限', maxMp()]],
-  agi:  () => [['閃避', pDodge()]],
-  luck: () => [['暴擊', S.stats.luck * 1.3]],
-  cha:  () => [['商店讓價', chaDisc() * 100]],
-};
+/* 升級預覽：這項能力接下來會解鎖什麼（資料在 han_builds.js 的 BUILD_UNLOCKS） */
 function lvNext(k) {
-  const before = LV_FX[k]();
-  const saved = S.stats[k]; S.stats[k] = saved + 1;
-  let after; try { after = LV_FX[k](); } finally { S.stats[k] = saved; }
-  const parts = before.map((b, i) => [b[0], after[i][1] - b[1]]).filter(x => Math.abs(x[1]) >= 0.05)
-    .map(([n, d]) => `${n} ${d > 0 ? '+' : ''}${Number.isInteger(d) ? d : d.toFixed(1)}${n.includes('讓價') ? '%' : ''}`);
-  return parts.length ? parts.join('、') : '沒有明顯變化';
+  const list = (typeof BUILD_UNLOCKS !== 'undefined' && BUILD_UNLOCKS[k]) || [], cur = S.stats[k];
+  const above = list.filter(u => u.v > cur).sort((x, y) => x.v - y.v);
+  if (!above.length) return list.length ? '目前的內容已經全部開放' : '';
+  const v = above[0].v, names = [...new Set(above.filter(u => u.v === v).map(u => u.t))];
+  return `${STAT_N[k]} ${v}（還差 ${v - cur}）解鎖：${names.slice(0, 2).join('、')}${names.length > 2 ? ` 等 ${names.length} 項` : ''}`;
 }
 function lvAdd(k) { const o = UI.ov, used = Object.values(o.add).reduce((a, b) => a + b, 0); if (used >= S.pts || S.base[k] + (o.add[k] || 0) >= 30) return; o.add[k] = (o.add[k] || 0) + 1; render(); }
 function lvReset() { UI.ov.add = {}; render(); }
@@ -7408,7 +7399,7 @@ function overlay() {
     return `<div class="veil"><div class="sheet lvup">
       <h2>等級提升！</h2><p class="lv">Lv ${S.lv}</p>
       <p class="desc">屬性點數 <b class="pts">${left}</b>　分配到想要的能力上（下列為本身數值，不含裝備加成）。</p>
-      <div class="lvrows">${Object.keys(STAT_N).map(k => `<div class="lvr"><span>${ico(k, 'lvic')}${STAT_N[k]}<small>${STAT_D[k]}</small><small class="lv-fx">下一點：${lvNext(k)}</small></span><b>${S.base[k] + (o.add[k] || 0)}${o.add[k] ? `<em>+${o.add[k]}</em>` : ''}</b>${B('＋', () => lvAdd(k), 'plus', left <= 0 || S.base[k] + (o.add[k] || 0) >= 30)}</div>`).join('')}</div>
+      <div class="lvrows">${Object.keys(STAT_N).map(k => `<div class="lvr"><span>${ico(k, 'lvic')}${STAT_N[k]}<small>${STAT_D[k]}</small><small class="lv-fx">${lvNext(k)}</small></span><b>${S.base[k] + (o.add[k] || 0)}${o.add[k] ? `<em>+${o.add[k]}</em>` : ''}</b>${B('＋', () => lvAdd(k), 'plus', left <= 0 || S.base[k] + (o.add[k] || 0) >= 30)}</div>`).join('')}</div>
       <div class="row">${B('重置', lvReset, 'big', !used)}${B('確認', lvOk, 'primary big', left > 0)}</div>
     </div></div>`;
   }
@@ -7736,4 +7727,5 @@ render();
 <script src="han_faces.js"></script>
 <script src="han_avatar.js"></script>
 <script src="han_masters.js"></script>
+<script src="han_builds.js"></script>
 <script src="han_save.js"></script>
