@@ -1938,6 +1938,7 @@ html,body{background:#D7C2A1;color:var(--ink)}
 .av-cell img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .av-cell.on{border-color:#c9962e;box-shadow:0 0 0 2px #fff3c4}
 .av-cell small{position:absolute;left:0;right:0;bottom:0;padding:1px 0;text-align:center;font-size:11px;background:rgba(43,33,22,.7);color:#f7efe0}
+.sheet.lvup .lv-fx{display:block;margin-top:2px;font-size:12px;color:var(--seal,#8a4b2a)}
 </style>
 <div id="app"></div>
 <script>
@@ -1955,7 +1956,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 /* 江湖歲月錄 — 資料：地點、門派、武功、物品、人物 */
 'use strict';
 
-const VERSION = 'v10.9.1';
+const VERSION = 'v11.0.1';
 // 人物立繪：LinXueLian（linxuelian.itch.io）手繪素材，CC BY-SA 4.0，經合成與裁切
 const FACES = ['su', 'hua', 'li', 'gu', 'shen', 'qin', 'elder', 'boss', 'kid', 'pei', 'guojing', 'huangrong', 'yangkang', 'munianci', 'zhoubotong'];
 // 歷史人物頭像（來源與授權見 CREDITS.md，放在 assets/koei/，與 assets/chars/ 的授權分開）
@@ -2959,7 +2960,7 @@ function rollEvent(ctx) {
   const L = LOCS[S.loc];
   const pool = EVENTS.filter(e =>
     (!e.ctx || e.ctx.includes(ctx)) && (!e.loc || e.loc === S.loc) &&
-    !(e.once && S.done[e.id]) && e.id !== S.flags.lastEv && !(S.flags.evLast && S.flags.evLast[e.id] != null && today() - S.flags.evLast[e.id] < (e.type === '戀愛' ? 360 : 150)) && (!e.cond || e.cond(S, L)));
+    !(e.once && S.done[e.id]) && e.id !== S.flags.lastEv && !(S.flags.evLast && S.flags.evLast[e.id] != null && today() - S.flags.evLast[e.id] < evCool(e)) && (!e.cond || e.cond(S, L)));
   pool.push(...chainCandidates(ctx));
   let tot = 0;
   const ws = pool.map(e => { const w = (e.w || 10) * (e.type === '奇遇' || e.type === '傳承' ? 1 + S.stats.luck / 15 : 1); tot += w; return w; });
@@ -3061,6 +3062,14 @@ function handleResult(r) {
 }
 function closeEvent() { UI.ov = null; pump(true); }
 /* 升級配點 */
+/* 升級預覽：這項能力接下來會解鎖什麼（資料在 han_builds.js 的 BUILD_UNLOCKS） */
+function lvNext(k) {
+  const list = (typeof BUILD_UNLOCKS !== 'undefined' && BUILD_UNLOCKS[k]) || [], cur = S.stats[k];
+  const above = list.filter(u => u.v > cur).sort((x, y) => x.v - y.v);
+  if (!above.length) return list.length ? '目前的內容已經全部開放' : '';
+  const v = above[0].v, names = [...new Set(above.filter(u => u.v === v).map(u => u.t))];
+  return `${STAT_N[k]} ${v}（還差 ${v - cur}）解鎖：${names.slice(0, 2).join('、')}${names.length > 2 ? ` 等 ${names.length} 項` : ''}`;
+}
 function lvAdd(k) { const o = UI.ov, used = Object.values(o.add).reduce((a, b) => a + b, 0); if (used >= S.pts || S.base[k] + (o.add[k] || 0) >= 30) return; o.add[k] = (o.add[k] || 0) + 1; render(); }
 function lvReset() { UI.ov.add = {}; render(); }
 function lvOk() {
@@ -5152,14 +5161,24 @@ function wedCard(s) {
 /* ---------- 抽牌與結算 ---------- */
 function cardCtx() { return LOCS[S.loc].kind; }
 const cardW = c => typeof c.w === 'function' ? c.w(S) : (c.w || 10);
+// 小支線的冷卻（天）：同一張牌至少隔十五個月；奇遇與傳承類事件至少隔三年；其餘事件隔十五個月；戀愛類一年
+const CARD_COOL = 450;
+const evCool = e => (e.type === '戀愛' ? 360 : e.type === '奇遇' || e.type === '傳承' ? 1080 : 450);
 function drawCard(forceAny) {
   const kind = cardCtx(), hist = S.flags.cardHist = S.flags.cardHist || [], since = S.flags.sinceFight == null ? 99 : S.flags.sinceFight;
-  const pool = CARDS.filter(c => (forceAny || !c.ctx || c.ctx.includes(kind)) && (!c.y || (ad() >= c.y[0] && ad() <= c.y[1])) && (!c.cond || c.cond(S)) && !hist.includes(c.id));
+  // 同一張牌要隔一段日子才會再抽到：先照完整冷卻挑，沒牌可挑再放寬，最後才只看最近 14 張
+  const last = S.flags.cardLast = S.flags.cardLast || {}, t0 = today();
+  const okBase = c => (forceAny || !c.ctx || c.ctx.includes(kind)) && (!c.y || (ad() >= c.y[0] && ad() <= c.y[1])) && (!c.cond || c.cond(S)) && !hist.includes(c.id);
+  const cool = c => t0 - (last[c.id] != null ? last[c.id] : -1e9);
+  let pool = CARDS.filter(c => okBase(c) && cool(c) >= CARD_COOL);
+  if (!pool.length) pool = CARDS.filter(c => okBase(c) && cool(c) >= CARD_COOL / 3);
+  if (!pool.length) pool = CARDS.filter(okBase);
   if (!pool.length) return null;
   const ws = pool.map(c => cardW(c) * (c.opts && c.opts.some(o => o.fight) ? (since >= 3 ? 3 : 1) : 1));
   let r = Math.random() * ws.reduce((a, b) => a + b, 0), card = pool[0];
   for (let i = 0; i < pool.length; i++) { r -= ws[i]; if (r <= 0) { card = pool[i]; break; } }
   hist.push(card.id); if (hist.length > 14) hist.shift();
+  last[card.id] = t0;
   return cardEvent(card.make ? Object.assign({ id: card.id }, card.make(S)) : card);
 }
 function applyOutcome(spec) {                       // spec: [文字, 獲得, 額外函式]
@@ -7390,7 +7409,7 @@ function overlay() {
     return `<div class="veil"><div class="sheet lvup">
       <h2>等級提升！</h2><p class="lv">Lv ${S.lv}</p>
       <p class="desc">屬性點數 <b class="pts">${left}</b>　分配到想要的能力上（下列為本身數值，不含裝備加成）。</p>
-      <div class="lvrows">${Object.keys(STAT_N).map(k => `<div class="lvr"><span>${ico(k, 'lvic')}${STAT_N[k]}<small>${STAT_D[k]}</small></span><b>${S.base[k] + (o.add[k] || 0)}${o.add[k] ? `<em>+${o.add[k]}</em>` : ''}</b>${B('＋', () => lvAdd(k), 'plus', left <= 0 || S.base[k] + (o.add[k] || 0) >= 30)}</div>`).join('')}</div>
+      <div class="lvrows">${Object.keys(STAT_N).map(k => `<div class="lvr"><span>${ico(k, 'lvic')}${STAT_N[k]}<small>${STAT_D[k]}</small><small class="lv-fx">${lvNext(k)}</small></span><b>${S.base[k] + (o.add[k] || 0)}${o.add[k] ? `<em>+${o.add[k]}</em>` : ''}</b>${B('＋', () => lvAdd(k), 'plus', left <= 0 || S.base[k] + (o.add[k] || 0) >= 30)}</div>`).join('')}</div>
       <div class="row">${B('重置', lvReset, 'big', !used)}${B('確認', lvOk, 'primary big', left > 0)}</div>
     </div></div>`;
   }
@@ -7718,4 +7737,6 @@ render();
 <script src="han_faces.js"></script>
 <script src="han_avatar.js"></script>
 <script src="han_masters.js"></script>
+<script src="han_builds.js"></script>
+<script src="han_flow.js"></script>
 <script src="han_save.js"></script>
