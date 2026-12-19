@@ -2881,7 +2881,7 @@ const has = id => (S.inv[id] || 0) > 0;
 const knows = () => true;   // v9.6：技藝已移除
 const xpNeed = (lv, tier) => Math.round(40 * Math.pow(lv, 1.6) * [1, 1.5, 2.2][tier - 1]);
 // 等級：閱歷來自事件與戰鬥；升一級得三點屬性點數
-const expNeed = lv => 30 + 20 * lv + 7 * lv * lv;
+const expNeed = lv => 180 + 25 * lv;   // v11.2：前期比原本難升（第 1 級要 205，原本 86），9 級大約在故事尾聲才到
 const LV_MAX = 9, STAT_MAX = 20;   // 等級上限 9；單項本身能力上限 20（舊存檔已超過者不調降、也不再增加）
 const lvCapped = () => S.lv >= LV_MAX;
 function baseCap(cur, v) { return v > 0 ? (cur >= STAT_MAX ? cur : Math.min(cur + v, STAT_MAX)) : Math.max(1, cur + v); }
