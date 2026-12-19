@@ -418,6 +418,15 @@ label.field{cursor:default}
   border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 32%,#58796A,#305345 70%,#223F37)}
 .tray canvas{width:100%;height:150px;display:block}
 .tray.live{cursor:grab}.tray.live:active{cursor:grabbing}
+.tray-hint{position:absolute;left:8px;right:8px;top:7px;pointer-events:none;
+  color:#EDE6CE;text-align:center;font-size:12px;text-shadow:0 1px 3px #1B2D27}
+.tray-result{position:absolute;right:8px;top:9px;pointer-events:none;font:700 37px var(--f-ui);
+  color:#FFF0CF;text-shadow:0 2px 4px #22180C;display:flex;flex-direction:column;align-items:center}
+.tray-result small{font:12px var(--f-ui)}
+.tray-result.crit{color:#FFDC79}.tray-result.fumble{color:#C5C3BC}
+.bigdie{width:90px;height:90px;margin:auto;position:relative;top:27px}
+.bigdie svg{width:100%;height:100%}
+.bigdie b{position:absolute;inset:0;display:grid;place-items:center;font:600 30px var(--f-brush)}
 .bnav:not(.live){opacity:.45;margin-top:auto}
 .bnav:not(.live)>span{min-height:42px}
 /* legacy fallback selectors used by other screens */
@@ -451,6 +460,7 @@ label.field{cursor:default}
   .pxbtn{font-size:12px;padding:6px 3px}
   .slot2{width:34px;height:34px}
   .bpanel{padding:8px}
+  .tray-result{font-size:28px}
 }
 @media (min-width:760px){
   #app{max-width:680px;padding-top:28px}
@@ -1689,85 +1699,6 @@ html,body{background:#D7C2A1;color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){
   #app .battle-restored .arena .fgt{transition:none}
-}
-/* 戰鬥擲骰 v2：骰盤（骰子只在這裡滾）＋一列固定高度的按鈕。擲骰前後版面高度不變，對話框不會跳動。
-   尺寸一律用明確的 px，不用 aspect-ratio。--dr 骰子半徑、--dy 待擲時骰子中心高度、--pl 結果欄左緣，由 DIE3 設定。 */
-#app .battle-restored .bdock.dock2{display:flex;flex-direction:column;align-items:stretch;gap:6px}
-#app .battle-restored .bdock.dock2 .tray{
-  position:relative;flex:0 0 auto;width:100%;height:150px;min-width:0;overflow:hidden;
-  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
-  background:radial-gradient(ellipse at 50% 28%,#5E8A73,#2C5243 68%,#1E3A31);
-  border:2px solid #A68850;border-radius:12px;box-shadow:inset 0 2px 12px rgba(0,0,0,.38);cursor:default;outline:none}
-#app .battle-restored .bdock.dock2 .tray.live{cursor:grab}
-#app .battle-restored .bdock.dock2 .tray.hold{cursor:grabbing}
-#app .battle-restored .bdock.dock2 .tray.live:focus-visible{box-shadow:inset 0 2px 12px rgba(0,0,0,.38),0 0 0 3px #E8C36A}
-#app .battle-restored .bdock.dock2 .tray canvas.die-cv{position:absolute;left:0;top:0;z-index:1;display:block;width:100%;height:100%;pointer-events:none}
-.dock2 .die2-stage{position:absolute;inset:0;z-index:1;pointer-events:none}
-.dock2 .die2,.dock2 .die2-sh{position:absolute;left:0;top:0;width:88px;height:88px;transform-origin:50% 50%;will-change:transform}
-.dock2 .die2 svg{width:100%;height:100%;display:block}
-.dock2 .die2 b{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(var(--dr,44px)*.62) var(--f-ui);color:#FFF1C9;text-shadow:0 1px 2px #2A0E0C}
-.dock2 .die2-sh{border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.3) 55%,rgba(0,0,0,0))}
-/* 待擲：骰子後面一圈呼吸光環，底下一行提示；按住後淡出 */
-.dock2 .tray-ring{position:absolute;z-index:0;left:50%;top:var(--dy,66px);width:calc(var(--dr,44px)*2.5);height:calc(var(--dr,44px)*2.5);
-  border-radius:50%;transform:translate(-50%,-50%);border:2px solid rgba(255,226,160,.6);box-shadow:0 0 16px rgba(255,214,130,.35);
-  animation:dieRing 1.7s ease-out infinite;pointer-events:none}
-@keyframes dieRing{0%{transform:translate(-50%,-50%) scale(.78);opacity:.95}100%{transform:translate(-50%,-50%) scale(1.22);opacity:0}}
-.dock2 .tray-tip{position:absolute;z-index:2;left:6px;right:6px;bottom:7px;text-align:center;pointer-events:none;
-  color:#F5EDD5;font:600 13.5px/1.3 var(--f-ui);text-shadow:0 1px 3px #10221C,0 0 6px #10221C}
-.dock2 .tray-tip small{margin-left:8px;font-size:12px;font-weight:400;opacity:.85}
-.dock2 .tray.hold .tray-ring,.dock2 .tray.hold .tray-tip{opacity:0;animation:none;transition:opacity .15s}
-/* 結果：骰子落定後才出現在骰子右邊——大號點數、評語、這一戰的戰力與受傷倍率 */
-.dock2 .dres{position:absolute;z-index:2;left:var(--pl,120px);right:10px;top:50%;
-  display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;
-  background:rgba(14,28,22,.58);border:1px solid rgba(232,203,140,.5);color:#F4ECD6;
-  opacity:0;visibility:hidden;transform:translate(14px,-50%);pointer-events:none}
-.dock2 .tray.landed .dres{opacity:1;visibility:visible;transform:translate(0,-50%);
-  transition:opacity .22s ease-out,transform .32s cubic-bezier(.2,1.5,.45,1)}
-.dock2 .tray.landed.shown .dres{transition:none}
-.dock2 .dres-n{flex:none;min-width:1.15em;text-align:center;font:800 50px/1 var(--f-ui);color:#FFF3D3;text-shadow:0 2px 4px rgba(0,0,0,.55)}
-.dock2 .dres-t{display:flex;flex-direction:column;min-width:0;line-height:1.25}
-.dock2 .dres-t em{font:600 14px var(--f-ui);font-style:normal;color:#E9D7A6}
-.dock2 .dres-t strong{font:700 19px var(--f-ui);color:#fff;white-space:nowrap}
-.dock2 .dres-t small{font:12px var(--f-ui);color:#D6CDB3;white-space:nowrap}
-/* 20：金光一閃；1：骰盤轉灰、震一下 */
-#app .battle-restored .bdock.dock2 .tray.r20.landed{background:radial-gradient(ellipse at 24% 50%,#C9A54A,#6B5A2A 55%,#2E3A2C);border-color:#E9C25A}
-.dock2 .tray.r20.landed .dres{border-color:#F3D27A;background:rgba(48,34,8,.6)}
-.dock2 .tray.r20 .dres-n{color:#FFDB6E;text-shadow:0 0 12px rgba(255,210,90,.9),0 2px 3px #4A3000}
-.dock2 .tray.r20 .dres-t em{color:#FFE7A0;font-size:16px}
-.dock2 .tray.r20.landed:not(.shown)::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:radial-gradient(circle at 24% 50%,rgba(255,240,190,.95),rgba(255,214,110,.4) 35%,rgba(255,214,110,0) 70%);animation:dieFlash .7s ease-out forwards}
-@keyframes dieFlash{0%{opacity:1}100%{opacity:0}}
-#app .battle-restored .bdock.dock2 .tray.r1.landed{background:radial-gradient(ellipse at 50% 30%,#6C6E68,#3E413D 70%,#2A2C29);border-color:#7E786C}
-.dock2 .tray.r1 .dres-n{color:#CFCBC0}
-.dock2 .tray.r1 .dres-t em{color:#E6B8A8;font-size:16px}
-.dock2 .tray.r1.landed:not(.shown){animation:dieShake .4s ease-out}
-@keyframes dieShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
-/* 按鈕列：高度固定 */
-#app .battle-restored .bdock.dock2 .brow{display:flex;gap:6px;height:46px}
-#app .battle-restored .bdock.dock2 .brow .surr{flex:0 0 96px}
-#app .battle-restored .bdock.dock2 .brow .side{flex:1 1 auto;min-width:0;display:flex}
-#app .battle-restored .bdock.dock2 .brow .pxbtn{height:46px;min-height:0;font-size:14px}
-#app .battle-restored .bdock.dock2 .brow .pxbtn.go{background:var(--seal);border-color:var(--seal);color:#FFFAF0;font-size:15px}
-@media(max-width:375px){
-  #app .battle-restored .bdock.dock2 .tray{height:136px}
-  #app .battle-restored .bdock.dock2 .brow .surr{flex-basis:84px}
-}
-@media(max-width:340px){
-  .dock2 .dres{right:6px;gap:6px;padding:6px 8px}
-  .dock2 .dres-n{font-size:38px}
-  .dock2 .dres-t strong{font-size:16px}
-  .dock2 .dres-t small{font-size:11px;white-space:normal}
-}
-@media(max-height:640px){
-  #app .battle-restored .bdock.dock2 .tray{height:116px}
-  #app .battle-restored .bdock.dock2 .brow{height:42px}
-  #app .battle-restored .bdock.dock2 .brow .pxbtn{height:42px}
-  .dock2 .dres-n{font-size:40px}
-}
-@media(prefers-reduced-motion:reduce){
-  .dock2 .tray-ring{animation:none;opacity:.6}
-  .dock2 .tray.landed .dres{transition:opacity .15s}
-  .dock2 .tray.r20.landed:not(.shown)::after,.dock2 .tray.r1.landed:not(.shown){animation:none}
 }
 
 /* v14 背包：參考手遊的裝備與背包——道具詳情卡＋深褐撕紙背包面板＋方格物品欄。只影響背包分頁。 */
@@ -3265,7 +3196,7 @@ function rollBattle(skip) {
   const b = UI.ov;
   if (!b || b.k !== 'battle' || b.phase !== 'roll') return;
   const roll = skip ? 10 : ri(1, 20);
-  b.roll = roll; b.god = roll === 20; b.skip = !!skip;
+  b.roll = roll; b.god = roll === 20;
   b.seq = ++ROLL_SEQ;                                         // 每次擲骰的序號，讓 3D 骰子知道要重新投擲
   b.mult = roll / 10 * (1 + 0.03 * fxSum('eye'));            // 10 點＝100% 戰力
   b.take = b.god ? 0 : clamp(2 - roll / 10, 0.2, 1.9);        // 點數低時，挨打也更重
@@ -6554,38 +6485,39 @@ function itemGi(it) {
 const artIc = id => 'gi:' + skillGi(id);
 const itemIc = it => 'gi:' + itemGi(it);
 
-/* 戰鬥用骰子（v2）：在骰盤裡「按住搖一搖、甩出去」的 20 面骰；輕點一下也能擲。
-   點數一律由 rollBattle() 以遊戲亂數決定，骰子只負責把這個點數演出來：放手當下先模擬整段滾動軌跡，
-   再把「轉到結果那一面」的修正量平滑攤進整段翻滾裡，所以落定時朝上的那一面一定就是遊戲採用的點數。
-   骰子只在骰盤裡滾（畫布放在骰盤內），不會蓋住血條、戰場與按鈕；骰盤每次重繪都會換新，畫布直接搬進新的骰盤。
-   有 three.js／WebGL 時畫真正的 20 面體，否則退回平面骰（同一套操作與軌跡）。系統設定「減少動態效果」時不翻滾，只短暫轉面滑動。 */
+/* 戰鬥用 3D 骰子：真正的 20 面體（three.js 渲染）。
+   骰子在「骰盤」裡可以被揮出去彈射，碰到邊框會回彈；停下後落在擲出的那一面。
+   沒有 three.js 時 DIE3 為 null，介面退回平面骰。 */
 const DIE3 = (function () {
-  const T = typeof THREE !== 'undefined' ? THREE : null;
-  const FLIGHT = 0.9, GLIDE = 0.34, POP = 0.24, DT = 1 / 120;   // 秒：甩出到落定、轉面滑動（跳過投擲／減少動態）、落定微彈
-  const reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const cl = (v, a, b) => Math.max(a, Math.min(b, v));
-  const smooth = u => u * u * (3 - 2 * u);
+  if (typeof THREE === 'undefined') return null;
+  const T = THREE;
+  const TRAY_H = 150, VIEW_H = 2.5;   // 骰盤高 150px 對應 2.5 個世界單位（PX = 60 px/單位，會跟著 #app 的縮放）
+  const S = 0.92;                     // 骰子外接圓半徑（世界單位）
+  const CAM_Z = 6;
+  const FLIGHT = 1.0, SETTLE = 0.3, GLIDE = 0.45;   // 秒：飛行（整個螢幕）、飛回骰盤
+  const FRICTION = 1.3, RESTITUTION = 0.7;
+  let PX = 60;                        // 螢幕 px 每世界單位
 
-  let mode = null;                                 // '3d' 或 '2d'
-  let tray = null, W = 0, H = 0, rad = 44;
-  let state = 'idle';                              // idle 待擲、hold 按住搖、wait 已放手等擲點、fly 滾動中、rest 落定
-  let seq = -1, landed = -1, face = null, tone = 'red', endTone = 'red';
-  let px = 0, py = 0, lift = 0, ang2 = 0;          // 骰盤內座標（px，y 向下）、離地高度 0~1、平面骰旋轉角
-  let path = null, popT = 0, raf = 0, lastT = 0, toss = null, hold = null;
-  let R = null, scene = null, cam = null, mesh = null, shadow = null, q = null, mats = null, atl = {};
-  let faceN = [], faceNum = [], faceOf = [], faceUp = [], VS = [];
-  let stage2 = null, die2 = null, sh2 = null, painted2 = '';
+  let R = null, cam = null, scene = null, mesh = null, atlases = {};
+  const BG = { red: '#8E3432', gold: '#D9A634', iron: '#857F73' };
+  let emits = {}, faceNum = [], faceOf = [], faceN = [], faceUp = [];
+  let tone = 'red', shownTone = null, sizeW = 0;
+  let anim = null, raf = 0, seq = -1, lastT = 0, away = false, wantHome = false;
+  let cur = null, pos = new T.Vector2(0, 0), vel = new T.Vector2(0, 0), ang = new T.Vector3();
+  let pendingToss = null;
+  let plainMat = null, numMat = null, tray = null, canvasReady = false, aimC = null, aimG = null;
 
-  // ---------- 正二十面體（每條邊被兩面共用；對面兩數字相加為 21） ----------
+  // 正二十面體頂點與面（每條邊被兩面共用；對面兩數字相加為 21）
   const PHI = (1 + Math.sqrt(5)) / 2;
   const RAW = [[-1, PHI, 0], [1, PHI, 0], [-1, -PHI, 0], [1, -PHI, 0], [0, -1, PHI], [0, 1, PHI], [0, -1, -PHI], [0, 1, -PHI], [PHI, 0, -1], [PHI, 0, 1], [-PHI, 0, -1], [-PHI, 0, 1]];
   const FACES = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
+  const VS = RAW.map(v => new T.Vector3(...v).normalize());
 
   function layout() {
-    VS = RAW.map(v => new T.Vector3(...v).normalize());
     const tri = FACES.map(f => {
       const a = VS[f[0]], b = VS[f[1]], c = VS[f[2]];
-      return { a, b, c, n: new T.Vector3().add(a).add(b).add(c).normalize() };
+      const n = new T.Vector3().add(a).add(b).add(c).normalize();
+      return { a, b, c, n };
     });
     faceN = tri.map(t => t.n);
     faceNum = new Array(20).fill(0);
@@ -6605,7 +6537,7 @@ const DIE3 = (function () {
     return tri;
   }
 
-  // 數字圖集：5×4 格，每格 256px。emit＝自發光版（黑底亮字），只用在落定朝上的那一面
+  // 數字圖集：5×4 格，每格 256px，平滑取樣；底色平塗，明暗交給光照形成切面
   function atlas(name, emit) {
     const CELL = 256, c = document.createElement('canvas'); c.width = CELL * 5; c.height = CELL * 4;
     const g = c.getContext('2d');
@@ -6613,29 +6545,29 @@ const DIE3 = (function () {
     for (let n = 1; n <= 20; n++) {
       const x0 = ((n - 1) % 5) * CELL, y0 = Math.floor((n - 1) / 5) * CELL;
       g.fillStyle = emit ? '#000' : pal[0]; g.fillRect(x0, y0, CELL, CELL);
-      const txt = String(n), cx = x0 + CELL / 2, cy = y0 + CELL * 0.64;   // 三角形內切圓的中心
-      g.font = 'bold ' + (n >= 10 ? 84 : 104) + 'px "Noto Serif TC", Georgia, "Times New Roman", serif';
+      const txt = String(n), cx = x0 + CELL / 2, cy = y0 + CELL * 0.69;
+      g.font = 'bold ' + (n >= 10 ? 112 : 140) + 'px "Noto Serif TC", Georgia, "Times New Roman", serif';
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-      if (!emit) { g.lineWidth = 12; g.strokeStyle = pal[2]; g.strokeText(txt, cx, cy); }
+      if (!emit) { g.lineWidth = 14; g.strokeStyle = pal[2]; g.strokeText(txt, cx, cy); }
       g.fillStyle = pal[1]; g.fillText(txt, cx, cy);
-      if (n === 6 || n === 9) g.fillRect(cx - 18, cy + 44, 36, 8);   // 6、9 底下加一橫，分得出上下
     }
     const tex = new T.CanvasTexture(c);
-    if ('colorSpace' in tex && T.SRGBColorSpace) tex.colorSpace = T.SRGBColorSpace;
-    tex.anisotropy = 4;
+    tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8;
     return tex;
   }
 
   function buildGeometry(tri) {
     const pos3 = [], nor = [], uv = [];
     tri.forEach((t, i) => {
-      const n = faceN[i], up = faceUp[i], side = up.clone().cross(n);
+      const n = faceN[i], up = faceUp[i];
+      const side = up.clone().cross(n);
       const col = (faceNum[i] - 1) % 5, row = Math.floor((faceNum[i] - 1) / 5);
       const u0 = col / 5, v0 = 1 - (row + 1) / 4, cw = 1 / 5, ch = 1 / 4;
       const order = [t.a, t.b, t.c].map(p => ({ p, h: p.dot(up), s: p.dot(side) })).sort((x, y) => y.h - x.h);
       const top = order[0], rest = [order[1], order[2]].sort((x, y) => x.s - y.s);
       [[top.p, 0.5, 0.9], [rest[0].p, 0.1, 0.1], [rest[1].p, 0.9, 0.1]].forEach(([p, uu, vv]) => {
-        pos3.push(p.x, p.y, p.z); nor.push(n.x, n.y, n.z); uv.push(u0 + uu * cw, v0 + vv * ch);
+        pos3.push(p.x, p.y, p.z); nor.push(n.x, n.y, n.z);
+        uv.push(u0 + uu * cw, v0 + vv * ch);
       });
     });
     const g = new T.BufferGeometry();
@@ -6646,6 +6578,41 @@ const DIE3 = (function () {
     return g;
   }
 
+  function init() {
+    const tri = layout();
+    R = new T.WebGLRenderer({ alpha: true, antialias: true });
+    R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
+    R.outputColorSpace = T.SRGBColorSpace;
+    // 畫布蓋住整個螢幕，但不攔截點擊；骰子可以飛到任何地方
+    const st = R.domElement.style;
+    st.position = 'fixed'; st.left = '0'; st.top = '0'; st.width = '100vw'; st.height = '100vh';
+    st.pointerEvents = 'none'; st.zIndex = '60';
+    document.body.appendChild(R.domElement);
+    scene = new T.Scene();
+    cam = new T.OrthographicCamera(-1, 1, 1, -1, -50, 50);
+    cam.position.set(0, 0, 10);
+    // 瞄準線畫在另一張蓋住整個螢幕的 2D 畫布上
+    aimC = document.createElement('canvas'); aimG = aimC.getContext('2d');
+    const as = aimC.style; as.position = 'fixed'; as.left = '0'; as.top = '0'; as.width = '100vw'; as.height = '100vh'; as.pointerEvents = 'none'; as.zIndex = '61';
+    document.body.appendChild(aimC);
+    sizeScreen();
+    window.addEventListener('resize', () => { sizeScreen(); if (!anim && !away) { pos.copy(home()); renderNow(); } });
+    window.addEventListener('scroll', () => { if (!anim && !away) { pos.copy(home()); renderNow(); } }, { passive: true });
+    scene.add(new T.AmbientLight(0xffffff, 0.62));
+    const key = new T.DirectionalLight(0xffffff, 1.9); key.position.set(-3, 5, 4); scene.add(key);
+    atlases = { red: atlas('red'), gold: atlas('gold'), iron: atlas('iron') };
+    emits = { red: atlas('red', true), gold: atlas('gold', true), iron: atlas('iron', true) };   // 數字自發光：不受光照影響，永遠亮
+    plainMat = new T.MeshLambertMaterial({ color: new T.Color(BG.red), flatShading: true });
+    numMat = new T.MeshLambertMaterial({ map: atlases.red, emissive: new T.Color(0xffffff), emissiveMap: emits.red, flatShading: true });
+    mesh = new T.Mesh(buildGeometry(tri), [plainMat, numMat]);
+    mesh.scale.setScalar(S);
+    scene.add(mesh);
+    cur = targetQuat(20);
+    mesh.quaternion.copy(cur);
+    showFace(null);
+    shownTone = 'red';
+  }
+
   // 面朝鏡頭、數字擺正的目標姿態
   function targetQuat(r) {
     const i = faceOf[r];
@@ -6654,324 +6621,204 @@ const DIE3 = (function () {
     const phi = Math.PI / 2 - Math.atan2(t1.y, t1.x);
     return new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 0, 1), phi).multiply(qAlign);
   }
-  // 待擲時一個頂點朝上（略偏），看得到好幾面，不會像已經擲出某個點數
-  const idleQuat = () => new T.Quaternion().setFromUnitVectors(VS[0], new T.Vector3(0.22, 0.3, 1).normalize());
 
-  function init3d() {
-    if (!T) return false;
-    try {
-      R = new T.WebGLRenderer({ alpha: true, antialias: true });
-      if (!R.getContext()) throw new Error('no webgl');
-    } catch (e) { R = null; return false; }
-    R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    if ('outputColorSpace' in R && T.SRGBColorSpace) R.outputColorSpace = T.SRGBColorSpace;
-    R.setClearColor(0x000000, 0);
-    R.domElement.className = 'die-cv';
-    R.domElement.setAttribute('aria-hidden', 'true');
-    R.domElement.addEventListener('webglcontextlost', ev => { ev.preventDefault(); to2d(); }, false);
-    const tri = layout();
-    scene = new T.Scene();
-    cam = new T.OrthographicCamera(0, 1, 0, -1, -1000, 1000);
-    cam.position.set(0, 0, 500);
-    scene.add(new T.AmbientLight(0xffffff, 0.62));
-    const key = new T.DirectionalLight(0xffffff, 1.9); key.position.set(-3, 5, 4); scene.add(key);
-    ['red', 'gold', 'iron'].forEach(n => { atl[n] = [atlas(n, false), atlas(n, true)]; });
-    mats = [new T.MeshLambertMaterial({ map: atl.red[0], flatShading: true }),
-      new T.MeshLambertMaterial({ map: atl.red[0], emissive: new T.Color(0xffffff), emissiveMap: atl.red[1], flatShading: true })];
-    mesh = new T.Mesh(buildGeometry(tri), mats);
-    scene.add(mesh);
-    // 骰子影子：一張放射漸層的貼圖，離地越高越淡、越偏
-    const sc = document.createElement('canvas'); sc.width = sc.height = 64;
-    const sg = sc.getContext('2d'), gr = sg.createRadialGradient(32, 32, 2, 32, 32, 32);
-    gr.addColorStop(0, 'rgba(0,0,0,.7)'); gr.addColorStop(0.55, 'rgba(0,0,0,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-    sg.fillStyle = gr; sg.fillRect(0, 0, 64, 64);
-    shadow = new T.Mesh(new T.PlaneGeometry(2, 2), new T.MeshBasicMaterial({ map: new T.CanvasTexture(sc), transparent: true, depthWrite: false }));
-    scene.add(shadow);
-    q = idleQuat();
-    return true;
-  }
-  function init2d() {
-    stage2 = document.createElement('div'); stage2.className = 'die2-stage'; stage2.setAttribute('aria-hidden', 'true');
-    sh2 = document.createElement('i'); sh2.className = 'die2-sh';
-    die2 = document.createElement('div'); die2.className = 'die2';
-    stage2.append(sh2, die2);
-    painted2 = '';
-  }
-  function to2d() {                                  // WebGL 掛掉（例如 iOS 背景回收）：改用平面骰
-    if (mode === '2d') return;
-    if (R && R.domElement.parentNode) R.domElement.remove();
-    mode = '2d'; R = null; init2d();
-    if (path) path.Q = null;
-    if (tray) { attach(); resize(true); }
-    draw();
-  }
-  function ensure() {
-    if (mode) return;
-    mode = init3d() ? '3d' : '2d';
-    if (mode === '2d') init2d();
-  }
-  const stage = () => (mode === '3d' ? R.domElement : stage2);
-  function attach() { const s = stage(); if (s.parentNode !== tray) tray.insertBefore(s, tray.firstChild); }
-
-  // ---------- 骰盤尺寸與定位 ----------
-  const center = () => ({ x: W / 2, y: H * 0.44 });
-  const restPos = () => ({ x: cl(W * 0.22, rad + 12, W / 2), y: H / 2 });
-  function resize(force) {
-    const w = Math.round(tray.clientWidth) || 300, h = Math.round(tray.clientHeight) || 150;
-    if (!force && w === W && h === H) return;
-    W = w; H = h; rad = cl(Math.min(H * 0.29, W * 0.15), 24, 48);
-    if (mode === '3d') {
-      R.setSize(W, H, false);
-      cam.left = 0; cam.right = W; cam.top = 0; cam.bottom = -H; cam.updateProjectionMatrix();
-    } else {
-      die2.style.width = die2.style.height = sh2.style.width = sh2.style.height = (rad * 2) + 'px';
-    }
-    if (state === 'idle') { const c = center(); px = c.x; py = c.y; }
-    else if (state === 'rest') { const c = restPos(); px = c.x; py = c.y; }
-  }
-  function cssVars() {
-    const c = center(), r = restPos();
-    tray.style.setProperty('--dr', rad + 'px');
-    tray.style.setProperty('--dy', c.y + 'px');
-    tray.style.setProperty('--pl', Math.round(r.x + rad + 10) + 'px');
-  }
-
-  // ---------- 外觀 ----------
   function setTone(name) {
-    tone = name;
-    if (mode === '3d') {
-      mats[0].map = atl[name][0]; mats[1].map = atl[name][0]; mats[1].emissiveMap = atl[name][1];
-      mats[0].needsUpdate = mats[1].needsUpdate = true;
-    }
-  }
-  function highlight(r) {                            // 落定朝上的那一面數字發亮
-    if (mode === '3d') mesh.geometry.groups.forEach((gr, i) => { gr.materialIndex = r != null && faceNum[i] === r ? 1 : 0; });
-  }
-  function popScale() {
-    if (!popT) return 0;
-    const u = (performance.now() - popT) / (POP * 1000);
-    return u >= 1 ? 0 : 0.09 * Math.sin(u * Math.PI) * (1 - u);
-  }
-  function draw() {
-    if (!tray) return;
-    const s = 1 + 0.26 * lift + popScale();
-    if (mode === '3d') {
-      mesh.position.set(px, -py, 0); mesh.scale.setScalar(rad * s); mesh.quaternion.copy(q);
-      shadow.position.set(px + rad * (0.1 + 0.35 * lift), -(py + rad * (0.16 + 0.5 * lift)), -rad * 4);
-      shadow.scale.setScalar(rad * (1.08 + 0.18 * lift)); shadow.material.opacity = 0.62 - 0.32 * lift;
-      R.render(scene, cam);
-    } else {
-      const n = state === 'rest' && face != null ? face : '', key = tone + '|' + n;   // 平面骰落定才寫上點數
-      if (key !== painted2) { painted2 = key; die2.innerHTML = `${d20Svg(tone)}<b>${n}</b>`; }
-      die2.style.transform = `translate(${(px - rad).toFixed(1)}px,${(py - rad).toFixed(1)}px) rotate(${ang2.toFixed(3)}rad) scale(${s.toFixed(3)})`;
-      sh2.style.transform = `translate(${(px - rad + rad * (0.1 + 0.35 * lift)).toFixed(1)}px,${(py - rad + rad * (0.16 + 0.5 * lift)).toFixed(1)}px) scale(${(1 + 0.18 * lift).toFixed(3)})`;
-      sh2.style.opacity = (0.62 - 0.32 * lift).toFixed(2);
-    }
+    if (shownTone === name) return;
+    plainMat.color.set(BG[name]); numMat.map = atlases[name]; numMat.emissiveMap = emits[name]; numMat.needsUpdate = true;
+    shownTone = name;
   }
 
-  // ---------- 動畫 ----------
-  function kick() { if (!raf) { lastT = 0; raf = requestAnimationFrame(frame); } }
+  // 整個螢幕就是邊框：世界座標以螢幕中心為原點，y 向上
+  function sizeScreen() {
+    const W = window.innerWidth, H = window.innerHeight;
+    R.setSize(W, H, false);
+    cam.left = -W / 2 / PX; cam.right = W / 2 / PX; cam.top = H / 2 / PX; cam.bottom = -H / 2 / PX;
+    cam.updateProjectionMatrix();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    aimC.width = W * dpr; aimC.height = H * dpr; aimG.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function bounds() {
+    const halfW = window.innerWidth / 2 / PX, halfH = window.innerHeight / 2 / PX;
+    return { x: halfW - S * 1.02, y: halfH - S * 1.02 };
+  }
+  // 骰盤中心在世界座標中的位置（骰子靜止時停在這裡）
+  function home() {
+    if (!tray) return new T.Vector2(0, 0);
+    const r = tray.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const px = Math.max(30, r.height / VIEW_H);
+    if (Math.abs(px - PX) > 0.01) { PX = px; sizeScreen(); }
+    return new T.Vector2((cx - window.innerWidth / 2) / PX, -(cy - window.innerHeight / 2) / PX);
+  }
+  function showFace(r) {            // 只有擲出的那一面有數字，其他面保持素面
+    mesh.geometry.groups.forEach((gr, i) => { gr.materialIndex = (r != null && faceNum[i] === r) ? 1 : 0; });
+  }
+  function place() { if (cur) mesh.quaternion.copy(cur); mesh.position.set(pos.x, pos.y, 0); }
+  function renderNow() { place(); R.render(scene, cam); }
+
+  function quatFromSpin(w, dt) {
+    const a = w.length() * dt;
+    if (a < 1e-9) return null;
+    return new T.Quaternion().setFromAxisAngle(w.clone().normalize(), a);
+  }
+
   function frame(now) {
     raf = 0;
-    const dt = Math.min(0.05, lastT ? (now - lastT) / 1000 : 1 / 60);
+    const dt = Math.min(0.033, lastT ? (now - lastT) / 1000 : 0.016);
     lastT = now;
-    let more = false;
-    if (state === 'hold' && hold) { stepHold(dt, now); more = true; }
-    else if (state === 'fly' && path) { stepPath(now); more = true; }
-    if (popT) { if (now - popT < POP * 1000) more = true; else popT = 0; }
-    draw();
-    if (more && tray) raf = requestAnimationFrame(frame);
-  }
-  // 按住：骰子跟著手指、離地、亂轉（搖骰）
-  function stepHold(dt, now) {
-    const k = 1 - Math.exp(-dt * 24), lo = rad * 0.98;
-    px += (cl(hold.x, lo, W - lo) - px) * k; py += (cl(hold.y, lo, H - lo) - py) * k;
-    lift = Math.min(1, lift + dt / 0.12);
-    const calm = reduced();
-    if (now - hold.sw > 85) {
-      hold.sw = now;
-      const a = Math.random() * Math.PI * 2, b = Math.acos(Math.random() * 2 - 1);
-      hold.w = [Math.sin(b) * Math.cos(a), Math.sin(b) * Math.sin(a), Math.cos(b)];
-      hold.ws = calm ? 0 : 11 + Math.random() * 6;
-      hold.w2 = calm ? 0 : (Math.random() - 0.5) * 16;
+    if (anim) {
+      if (anim.phase === 'flight') {
+        // 飛行：移動、摩擦、撞牆回彈，同時旋轉
+        pos.addScaledVector(vel, dt);
+        vel.multiplyScalar(Math.exp(-FRICTION * dt));
+        const b = bounds();
+        if (pos.x > b.x) { pos.x = b.x; vel.x = -Math.abs(vel.x) * RESTITUTION; ang.y += (Math.random() - 0.5) * 6; ang.x += (Math.random() - 0.5) * 6; }
+        if (pos.x < -b.x) { pos.x = -b.x; vel.x = Math.abs(vel.x) * RESTITUTION; ang.y += (Math.random() - 0.5) * 6; ang.x += (Math.random() - 0.5) * 6; }
+        if (pos.y > b.y) { pos.y = b.y; vel.y = -Math.abs(vel.y) * RESTITUTION; ang.x += (Math.random() - 0.5) * 6; ang.z += (Math.random() - 0.5) * 6; }
+        if (pos.y < -b.y) { pos.y = -b.y; vel.y = Math.abs(vel.y) * RESTITUTION; ang.x += (Math.random() - 0.5) * 6; ang.z += (Math.random() - 0.5) * 6; }
+        const dq = quatFromSpin(ang, dt);
+        if (dq) cur = dq.multiply(cur);
+        ang.multiplyScalar(Math.exp(-1.0 * dt));
+        if (now - anim.t0 >= FLIGHT * 1000) { anim.phase = 'settle'; anim.t1 = now; anim.from = cur.clone(); vel.set(0, 0); showFace(anim.r); }
+        mesh.scale.setScalar(S);
+      } else if (anim.phase === 'settle') {
+        // 停在原地，朝向轉到結果那一面
+        const p = Math.min(1, (now - anim.t1) / (SETTLE * 1000));
+        const e = 1 - Math.pow(1 - p, 3);
+        cur = anim.from.clone().slerp(anim.to, e);
+        mesh.scale.setScalar(S * (1 + 0.05 * Math.sin(p * Math.PI) * (1 - p)));
+        if (p >= 1) { cur = anim.to.clone(); if (wantHome) startGlide(now); else { anim = null; away = true; } }
+      } else {
+        // 飛回骰盤：位置滑回中央，朝向轉到結果那一面，落下時微微彈一下
+        const p = Math.min(1, (now - anim.t1) / (GLIDE * 1000));
+        const e = 1 - Math.pow(1 - p, 3);
+        pos.copy(anim.fromPos).lerp(home(), e);
+        cur = anim.from.clone().slerp(anim.to, e);
+        mesh.scale.setScalar(S * (1 + 0.05 * Math.sin(p * Math.PI) * (1 - p)));
+        if (p >= 1) { cur = anim.to.clone(); pos.copy(home()); anim = null; away = false; }
+      }
     }
-    if (mode === '3d' && hold.ws) q.premultiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(...hold.w), hold.ws * dt));
-    else ang2 += hold.w2 * dt;
-    if (!calm) { px += (Math.random() - 0.5) * 2.4; py += (Math.random() - 0.5) * 2.4; }
-  }
-  // 預先模擬整段滾動：減速、撞框回彈、滾動方向決定翻轉軸；最後再把位置與姿態的修正量攤進去
-  function buildFly(vx, vy) {
-    const N = Math.round(FLIGHT / DT), P = new Float32Array((N + 1) * 3), A = new Float32Array(N + 1);
-    const Q = mode === '3d' ? new Float32Array((N + 1) * 4) : null;
-    const v0 = Math.hypot(vx, vy) || 1, h0 = Math.max(lift, 0.7), lo = rad * 0.98;
-    let x = px, y = py, dx = vx / v0, dy = vy / v0, wz = (Math.random() - 0.5) * 10, a = ang2;
-    const qq = Q ? q.clone() : null, dq = Q ? new T.Quaternion() : null, ax = Q ? new T.Vector3() : null;
-    for (let i = 0; i <= N; i++) {
-      const u = i / N, sp = v0 * Math.pow(1 - u, 1.6);
-      P[i * 3] = x; P[i * 3 + 1] = y; P[i * 3 + 2] = h0 * Math.pow(1 - u, 1.8) * Math.abs(Math.cos(Math.PI * 3 * u));
-      A[i] = a;
-      if (Q) { Q[i * 4] = qq.x; Q[i * 4 + 1] = qq.y; Q[i * 4 + 2] = qq.z; Q[i * 4 + 3] = qq.w; }
-      x += dx * sp * DT; y += dy * sp * DT;
-      if (x < lo) { x = lo; dx = Math.abs(dx); wz += (Math.random() - 0.5) * 12; }
-      if (x > W - lo) { x = W - lo; dx = -Math.abs(dx); wz += (Math.random() - 0.5) * 12; }
-      if (y < lo) { y = lo; dy = Math.abs(dy); wz += (Math.random() - 0.5) * 12; }
-      if (y > H - lo) { y = H - lo; dy = -Math.abs(dy); wz += (Math.random() - 0.5) * 12; }
-      const w = sp / rad;
-      if (Q) {
-        ax.set(dy * w, dx * w, wz * (1 - u));        // 畫面 y 向下、世界 y 向上：前進 (dx,dy) 的滾動軸是 (dy,dx,0)
-        const m = ax.length();
-        if (m > 1e-6) { dq.setFromAxisAngle(ax.divideScalar(m), m * DT); qq.premultiply(dq); }
-      } else a += ((dx >= 0 ? 1 : -1) * w * 0.55 + wz * (1 - u)) * DT;
-    }
-    return finishPath({ N, P, Q, A, dur: FLIGHT });
-  }
-  // 跳過投擲、減少動態：原地轉到結果那一面，滑到定位
-  function buildGlide() {
-    const N = Math.round(GLIDE / DT), P = new Float32Array((N + 1) * 3), A = new Float32Array(N + 1).fill(ang2);
-    const Q = mode === '3d' ? new Float32Array((N + 1) * 4) : null;
-    for (let i = 0; i <= N; i++) {
-      P[i * 3] = px; P[i * 3 + 1] = py; P[i * 3 + 2] = reduced() ? 0 : 0.45 * Math.sin(Math.PI * i / N);
-      if (Q) { Q[i * 4] = q.x; Q[i * 4 + 1] = q.y; Q[i * 4 + 2] = q.z; Q[i * 4 + 3] = q.w; }
-    }
-    return finishPath({ N, P, Q, A, dur: GLIDE });
-  }
-  function finishPath(p) {
-    const N = p.N, rp = restPos();
-    p.dX = rp.x - p.P[N * 3]; p.dY = rp.y - p.P[N * 3 + 1];
-    if (p.Q) {
-      const qf = new T.Quaternion(p.Q[N * 4], p.Q[N * 4 + 1], p.Q[N * 4 + 2], p.Q[N * 4 + 3]);
-      p.qt = targetQuat(face);
-      p.C = p.qt.clone().multiply(qf.invert());     // 落點姿態 → 結果姿態的修正
-    }
-    const aEnd = p.A[N]; p.aFix = Math.round(aEnd / (Math.PI * 2)) * Math.PI * 2 - aEnd;
-    p.t0 = performance.now();
-    return p;
-  }
-  const qI = T ? new T.Quaternion() : null, qC = T ? new T.Quaternion() : null;
-  function stepPath(now) {
-    const p = path, u = Math.min(1, (now - p.t0) / (p.dur * 1000)), i = Math.round(u * p.N), s = smooth(u), lo = rad * 0.98;
-    px = cl(p.P[i * 3] + p.dX * s, lo, W - lo); py = cl(p.P[i * 3 + 1] + p.dY * s, lo, H - lo); lift = p.P[i * 3 + 2];
-    if (mode === '3d' && p.Q) {
-      q.set(p.Q[i * 4], p.Q[i * 4 + 1], p.Q[i * 4 + 2], p.Q[i * 4 + 3]);
-      qC.copy(qI).slerp(p.C, s); q.premultiply(qC);
-    } else ang2 = p.A[i] + p.aFix * s;
-    if (u >= 1) land();
-  }
-  function land() {
-    const rp = restPos();
-    state = 'rest'; path = null; lift = 0; px = rp.x; py = rp.y; ang2 = 0;
-    if (mode === '3d') q = targetQuat(face);
-    landed = seq;
-    setTone(endTone); highlight(face);
-    popT = reduced() ? 0 : performance.now();
-    if (tray && +tray.dataset.seq === seq) tray.classList.add('landed');
-  }
-  function toIdle() {
-    state = 'idle'; path = null; hold = null; toss = null; face = null; lift = 0; ang2 = 0; popT = 0;
-    if (mode === '3d') q = idleQuat();
-    setTone('red'); highlight(null);
-    if (W) { const c = center(); px = c.x; py = c.y; }
+    if (cur) mesh.quaternion.copy(cur);
+    mesh.position.set(pos.x, pos.y, 0);
+    R.render(scene, cam);
+    if (anim) raf = requestAnimationFrame(frame);
   }
 
-  // ---------- 操作：按住搖、甩出去（點一下也行） ----------
+  // 攻擊開始後，骰子才飛回骰盤
+  function startGlide(now) {
+    anim = { phase: 'glide', t1: now || performance.now(), fromPos: pos.clone(), from: cur.clone(), to: cur.clone() };
+    away = false;
+    if (!raf) { lastT = 0; raf = requestAnimationFrame(frame); }
+  }
+
+  // 擲出：flight 階段隨機或玩家的揮動速度，settle 階段落到結果那一面
+  function start(r, toss, instant) {
+    if (!cur) cur = mesh.quaternion.clone();
+    if (instant) {
+      anim = { phase: 'glide', t1: performance.now(), fromPos: pos.clone(), from: cur.clone(), to: targetQuat(r), r };
+      showFace(r); vel.set(0, 0); ang.set(0, 0, 0); away = false;
+    } else {
+      if (!away) pos.copy(home());
+      away = false;
+      const v = toss || randomToss();
+      vel.copy(v);
+      ang.set((Math.random() - 0.5) * 16, (Math.random() - 0.5) * 16, (Math.random() - 0.5) * 16);
+      anim = { phase: 'flight', t0: performance.now(), to: targetQuat(r), r };
+      showFace(null);
+    }
+    if (!raf) { lastT = 0; raf = requestAnimationFrame(frame); }
+  }
+
   function randomToss() {
-    const a = (Math.random() < 0.5 ? Math.PI : 0) + (Math.random() - 0.5) * 1.2, sp = 950 + Math.random() * 350;
-    return { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp };
+    const a = Math.random() * Math.PI * 2, sp = 12 + Math.random() * 5;   // 世界單位/秒，約每秒 700~1000px
+    return new T.Vector2(Math.cos(a) * sp, Math.sin(a) * sp);
   }
-  function local(ev) { const r = hold.rect; return { x: (ev.clientX - r.left) * W / (r.width || 1), y: (ev.clientY - r.top) * H / (r.height || 1) }; }
-  function sample(ev) {
-    const p = local(ev), t = performance.now();
-    hold.x = p.x; hold.y = p.y; hold.s.push({ x: p.x, y: p.y, t });
-    if (hold.s.length > 12) hold.s.shift();
+
+  function ensureRenderer(el) {
+    const W = Math.max(160, Math.round(el.clientWidth || 300));
+    if (!R) init();
+    if (!canvasReady) { canvasReady = true; }
+    if (W !== sizeW) { sizeW = W; }
   }
-  function flickVel() {                               // 放手前約 0.1 秒的手指速度（px/秒）
-    const s = hold.s, last = s[s.length - 1];
-    let old = last;
-    for (let i = s.length - 1; i >= 0 && last.t - s[i].t <= 100; i--) old = s[i];
-    const dt = (last.t - old.t) / 1000;
-    return dt < 0.012 ? { x: 0, y: 0 } : { x: (last.x - old.x) / dt, y: (last.y - old.y) / dt };
+
+  // ---- 怪物彈珠式操作：在骰盤上按住往後拉，放開後骰子往反方向彈出去 ----
+  const MAXPULL = 3.2;                                   // 最大拉距（世界單位）
+  function diePx() { const h = home(); return { x: h.x * PX + window.innerWidth / 2, y: -h.y * PX + window.innerHeight / 2 }; }
+  function launchOf(fx, fy) {
+    const d0 = diePx(), px = d0.x - fx, py = d0.y - fy, d = Math.hypot(px, py);
+    if (d < 22) return null;                             // 拉得太短：視為點一下，隨機彈出
+    const power = Math.min(d / PX, MAXPULL), sp = 8 + power * 6;
+    return { dir: [px / d, py / d], power, speed: sp, vel: new T.Vector2(px / d * sp, -py / d * sp), d0, d };
   }
-  function throwDie(t) {
-    toss = t; state = 'wait';
-    if (tray) tray.classList.remove('hold');
-    if (typeof rollBattle === 'function') rollBattle(false);
-    if (state === 'wait') { state = 'idle'; toss = null; const c = center(); px = c.x; py = c.y; lift = 0; draw(); }
+  function aimClear() { if (aimG) aimG.clearRect(0, 0, window.innerWidth, window.innerHeight); }
+  function aimDraw(fx, fy) {
+    aimClear();
+    const d0 = diePx(), L = launchOf(fx, fy), g = aimG;
+    g.save(); g.lineCap = 'round';
+    // 拉繩：從骰子到手指
+    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 4; g.beginPath(); g.moveTo(d0.x, d0.y); g.lineTo(fx, fy); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.arc(fx, fy, 9, 0, 7); g.fill();
+    g.restore();
   }
-  function release(ev) {
-    sample(ev);
-    const v = flickVel(), sp = Math.hypot(v.x, v.y);
-    hold = null;
-    if (sp > 350) { const k = cl(sp * 0.9, 750, 1700) / sp; throwDie({ vx: v.x * k, vy: v.y * k }); }
-    else throwDie(randomToss());                      // 點一下、或按住搖完原地放手：隨機甩出
+  function bindSling(el) {
+    let down = false;
+    el.onpointerdown = e => {
+      if (el.dataset.phase !== 'roll') return;
+      down = true; el.setPointerCapture && el.setPointerCapture(e.pointerId); aimDraw(e.clientX, e.clientY);
+    };
+    el.onpointermove = e => { if (down) aimDraw(e.clientX, e.clientY); };
+    el.onpointercancel = () => { down = false; aimClear(); };
+    el.onpointerup = e => {
+      if (!down) return;
+      down = false; aimClear();
+      const L = launchOf(e.clientX, e.clientY);
+      if (typeof rollBattle === 'function' && UI.ov && UI.ov.phase === 'roll') {
+        pendingToss = L ? L.vel : null;                  // 拉出去的力道決定速度；點一下則隨機
+        rollBattle(false);
+      }
+    };
   }
-  const liveTray = ev => { const t = ev.target && ev.target.closest && ev.target.closest('.tray.live'); return t && t === tray ? t : null; };
-  document.addEventListener('pointerdown', ev => {
-    const t = liveTray(ev);
-    if (!t || (state !== 'idle' && state !== 'hold') || (ev.pointerType === 'mouse' && ev.button !== 0)) return;   // hold：上一次的放手事件遺失時，重新抓起
-    ev.preventDefault();
-    hold = { id: ev.pointerId, rect: t.getBoundingClientRect(), s: [], sw: 0, w: [0, 0, 1], ws: 0, w2: 0, x: px, y: py };
-    sample(ev);
-    try { t.setPointerCapture(ev.pointerId); } catch (e) { /* 不支援時改靠 window 監聽 */ }
-    state = 'hold'; t.classList.add('hold');
-    if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) { /* 無震動 */ }
-    kick();
-  }, { passive: false });
-  window.addEventListener('pointermove', ev => { if (hold && ev.pointerId === hold.id) { sample(ev); ev.preventDefault(); } }, { passive: false });
-  window.addEventListener('pointerup', ev => { if (hold && ev.pointerId === hold.id) release(ev); });
-  window.addEventListener('pointercancel', ev => {          // 被系統手勢打斷：不算擲，骰子放回原位
-    if (!hold || ev.pointerId !== hold.id) return;
-    hold = null; state = 'idle'; lift = 0;
-    if (tray) { tray.classList.remove('hold'); const c = center(); px = c.x; py = c.y; }
-    draw();
-  });
-  // iOS Safari：在骰盤上按住、拖動時不要捲動或縮放頁面
-  const noScroll = ev => { if (liveTray(ev) || hold) ev.preventDefault(); };
-  document.addEventListener('touchstart', noScroll, { passive: false });
-  document.addEventListener('touchmove', noScroll, { passive: false });
-  document.addEventListener('keydown', ev => {
-    if ((ev.key === 'Enter' || ev.key === ' ') && liveTray(ev) && state === 'idle') { ev.preventDefault(); throwDie(randomToss()); }
-  });
-  window.addEventListener('resize', () => { if (tray && tray.isConnected) { resize(); cssVars(); draw(); } });
 
   return {
-    // 離開戰鬥畫面：停掉動畫
+    // 離開戰鬥畫面：藏起骰子與瞄準線，停掉動畫
     hide() {
-      if (raf) { cancelAnimationFrame(raf); raf = 0; }
-      if (!tray) return;
-      tray = null; hold = null; toss = null; seq = -1;
-      if (state !== 'rest') state = 'idle';
+      if (!R) return;
+      R.domElement.style.display = 'none'; aimC.style.display = 'none'; aimClear();
+      anim = null; if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      tray = null; away = false; wantHome = false; showFace(null); cur = targetQuat(20); pos.set(0, 0); vel.set(0, 0);
     },
-    // 掛到戰鬥介面的骰盤；o 為 {seq, roll, phase, tick, tone}
-    mount(el, o) {
-      ensure();
-      tray = el;
-      attach(); resize(); cssVars();
-      if (o.roll == null) {
-        if (state !== 'hold' && (state !== 'idle' || face != null)) toIdle();
-        seq = o.seq;
-      } else if (o.seq !== seq) {
-        seq = o.seq; face = o.roll; endTone = o.tone || 'red';
-        if (state === 'hold') { hold = null; el.classList.remove('hold'); }
-        const t = toss || randomToss(); toss = null;
-        setTone('red'); highlight(null); popT = 0;
-        path = o.phase === 'rolling' && !reduced() ? buildFly(t.vx, t.vy) : buildGlide();   // 跳過投擲（直接開打）只轉面
-        state = 'fly';
-      }
-      if (o.roll != null && landed === seq) el.classList.add('landed', 'shown');
-      if (state === 'hold') el.classList.add('hold');
-      draw();
-      if ((state === 'fly' || state === 'hold' || popT) && !raf) kick();
-    },
-    // 驗證用：目前朝向鏡頭的那一面點數、與結果正對姿態相差的角度、內部狀態
+    // 與結果面正對姿態相差的角度（度，驗證用）
+    tilt() { if (!mesh) return null; const r = this.topFace(); return mesh.quaternion.angleTo(targetQuat(r)) * 180 / Math.PI; },
+    // 目前朝向鏡頭的那一面的數字（驗證用）
     topFace() {
-      if (mode !== '3d') return state === 'rest' ? face : null;
+      if (!mesh) return null;
       let best = -2, bi = 0;
       faceN.forEach((n, i) => { const z = n.clone().applyQuaternion(mesh.quaternion).z; if (z > best) { best = z; bi = i; } });
       return faceNum[bi];
     },
-    tilt() { if (mode !== '3d' || !mesh) return 0; return mesh.quaternion.angleTo(targetQuat(this.topFace())) * 180 / Math.PI; },
-    info() { return { mode, state, seq, landed, face, tone, W, H, rad }; },
-    force2d() { to2d(); },
+    // 掛到戰鬥介面的骰盤元素；o 為 {seq, roll, phase, tone}
+    mount(el, o) {
+      tray = el;
+      ensureRenderer(el);
+      R.domElement.style.display = ''; aimC.style.display = '';
+      el.classList.add('live3d');
+      if (o.phase === 'roll') bindSling(el); else aimClear();
+      setTone(o.tone || 'red');
+      if (o.roll != null && o.seq !== seq) {
+        seq = o.seq;
+        const toss = pendingToss; pendingToss = null;
+        if (o.phase === 'rolling') start(o.roll, toss, false);
+        else start(o.roll, null, true);                       // 跳過投擲：直接落定
+      } else if (!anim && o.roll == null && !cur) {
+        cur = targetQuat(20);
+      }
+      if (!anim && !cur) cur = targetQuat(20);
+      wantHome = o.phase === 'fight' && o.tick > 0;           // 第一下攻擊出手後，骰子才回骰盤
+      if (!anim && away && wantHome) startGlide();
+      if (!anim && !away) pos.copy(home());
+      if (!anim && !raf) renderNow();
+      if (anim && !raf) { lastT = 0; raf = requestAnimationFrame(frame); }
+    },
   };
 })();
 
@@ -7788,31 +7635,24 @@ function foePeekHtml(e) {
 }
 
 function battleView(o) {
-  const known = o.roll != null && o.phase !== 'rolling';   // 骰子還在滾時，不先洩漏戰力與勝算
-  const e = o.e, adv = o.over || o.phase === 'rolling' ? null : advPct(o), pw = power() * (known ? o.mult : 1), bm = basicMove();
+  const e = o.e, adv = o.over ? null : advPct(o), pw = power() * (o.roll ? o.mult : 1), bm = basicMove();
   const fx = [...Object.keys(o.buff || {}).filter(k => o.buff[k]).map(k => `<span class="tag jade">${k === 'atk' ? '活血' : '鐵骨'}</span>`),
     ...[o.fx.bleed ? '流血' : '', o.fx.poison ? '中毒' : '', o.fx.stun ? '震暈' : '', o.fx.weak ? '破勢' : ''].filter(Boolean).map(x => `<span class="tag seal">${x}</span>`)].join('');
   const chips = ids => ids.map(id => `<i class="ac r-${artRole(id)} tier-${SKILLS[id].tier}" title="${SKILLS[id].n}">${ico(artIcon(id))}<small>${SKILLS[id].n.slice(0, 2)}</small></i>`).join('');
   const pop = o.pop || { toE: 0, toP: 0 }, fight = o.phase === 'fight';
-  const pcls = `fgt p${fight && pop.toE ? ' atk' : ''}${fight && pop.toP ? ' hit' : ''}${o.god && known ? ' god' : ''}`;
+  const pcls = `fgt p${fight && pop.toE ? ' atk' : ''}${fight && pop.toP ? ' hit' : ''}${o.god ? ' god' : ''}`;
   const ecls = `fgt e${spriteOf(e) ? ' hasspr' : ''}${o.phase === 'roll' ? ' ready' : ''}${fight && pop.toP ? ' atk' : ''}${fight && pop.toE ? ' hit' : ''}${o.over === 'win' ? ' down' : ''}`;
   const last = o.log[o.log.length - 1];
-  // 骰子（3D 或平面）由 DIE3 在 render 之後掛進骰盤；點數與說明先寫好但藏著，骰子落定時骰盤加上 landed 才顯示
+  // 點數在骰子落定時才揭曉；落定動畫只播一次（之後的重繪不重播）
   const tone = o.roll === 20 ? 'gold' : o.roll === 1 ? 'iron' : 'red';
+  const dieCls = `bigdie${o.roll === 20 ? ' crit' : o.roll === 1 ? ' fumble' : ''}`;
+  // 3D 骰子由 DIE3 掛載（render 之後執行）；沒有 three.js 時退回平面骰
+  const dieInner = DIE3 ? '' : `${d20Svg(tone)}<b>${o.roll == null || o.phase === 'rolling' ? '' : o.roll}</b>`;
   const PB = (label, fn, cls = '') => `<button type="button" class="pxbtn ${cls}"${h(fn)}>${label}</button>`;
   let side;
-  if (o.over) side = PB(o.over === 'win' ? '收招' : '繼續', endBattle, 'go');
-  else if (o.phase === 'roll') side = PB('不擲，以 10 計', () => rollBattle(true), 'skip');
+  if (o.over) side = `<div class="col">${PB(o.over === 'win' ? '收招' : '繼續', endBattle)}</div>`;
+  else if (o.phase === 'roll') side = `<div class="col">${PB('擲骰子（1~20）', () => rollBattle(false))}${PB('跳過投擲（10）', () => rollBattle(true))}</div>`;
   else side = '';
-  let dres = '';
-  if (o.roll != null) {
-    const r = o.roll;
-    const tag = o.skip ? '以 10 計' : r === 20 ? '大吉！' : r === 1 ? '大凶' : r >= 15 ? '手氣正旺' : r >= 11 ? '略佔上風' : r === 10 ? '不偏不倚' : r >= 6 ? '略失先機' : '手氣不佳';
-    dres = `<div class="dres"><b class="dres-n">${r}</b><div class="dres-t"><em>${tag}</em><strong>戰力 ${Math.round(o.mult * 100)}%</strong><small>${o.god ? '無敵・對手傷不了你' : `受傷 ${Math.round(o.take * 100)}%`}</small></div></div>`;
-  }
-  const trayIn = o.phase === 'roll'
-    ? `<i class="tray-ring"></i><div class="tray-tip">按住骰子搖一搖，甩出去<small>輕點也行</small></div>`
-    : dres;
   const PXI = (name, color, n) => `<span class="battle-ic" style="color:${color}">${ico(name)}</span>`;
   const ROLE_COL = { atk: '#C0453D', nei: '#2E8F7D', qing: '#C9A24A', sup: '#A8508A' };
   const slot = (name, color, badge) => `<span class="slot2">${PXI(name, color, 16)}${badge ? `<small>${badge}</small>` : ''}</span>`;
@@ -7839,18 +7679,16 @@ function battleView(o) {
       <div class="arena"><canvas class="art bg" data-battle-bg="${battleBg(o)}" data-seed="${esc(e.n)}" width="800" height="420" aria-hidden="true"></canvas>
         <div class="${pcls}">${hero()}${fight && pop.toP ? `<em class="pop">-${pop.toP}</em>` : ''}</div>
         <div class="${ecls}"${spriteOf(e) ? ` style="--sw:${SPRITES[spriteOf(e)].w}%;--dur:${(0.85 * 0.85 / (o.speed || 1)).toFixed(2)}s"` : ''}>${spriteOf(e) ? spriteHtml(spriteOf(e), o.sprN, fight && pop.toP, o.phase === 'roll') : foeFig(e.style)}${fight && pop.toE ? `<em class="pop">-${pop.toE}</em>` : ''}</div>
-        ${o.god && known ? '<div class="godtag">無敵</div>' : ''}
+        ${o.god ? '<div class="godtag">無敵</div>' : ''}
         ${peek}
       </div>
       <div class="srow"><div class="sl">${mine}</div><div class="sr">${fx}${theirs}</div>
         ${o.over ? '' : `<button type="button" class="spd"${h(battleSpeed)}>▷▷ x${o.speed === 1 ? 1 : 2}</button>`}</div>
     </div>
-    <div class="bdock dock2">
-      <div class="tray${o.phase === 'roll' ? ' live' : ''}${o.roll === 20 ? ' r20' : o.roll === 1 ? ' r1' : ''}"${o.phase === 'roll' ? ' role="button" tabindex="0" aria-label="擲骰子（1 到 20）"' : ''} data-seq="${o.seq || 0}" data-roll="${o.roll == null ? '' : o.roll}" data-phase="${o.phase}" data-tick="${o.tick || 0}" data-tone="${tone}">${trayIn}</div>
-      <div class="brow">
-        <div class="surr">${o.over || o.phase !== 'roll' && o.phase !== 'fight' ? '' : `<button type="button" class="pxbtn"${h(pSurrender)}>${ico('flag')}<span>投降</span></button>`}</div>
-        <div class="side">${side}</div>
-      </div>
+    <div class="bdock">
+      <div class="surr">${o.over || o.phase !== 'roll' && o.phase !== 'fight' ? '' : `<button type="button" class="pxbtn"${h(pSurrender)}>${ico('flag')}<span>投降</span></button>`}</div>
+      <div class="tray ${o.phase === 'roll' ? 'live' : ''}" data-seq="${o.seq || 0}" data-roll="${o.roll == null ? '' : o.roll}" data-phase="${o.phase}" data-tick="${o.tick || 0}" data-tone="${tone}">${DIE3 ? '' : `<div class="${dieCls}">${dieInner}</div>`}</div>
+      <div class="side">${side}</div>
     </div>
     ${gameNav(null, false)}
   </section></div>`;
