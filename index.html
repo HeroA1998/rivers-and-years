@@ -1933,9 +1933,9 @@ html,body{background:#D7C2A1;color:var(--ink)}
 .rel-wrap .card{margin-top:8px}
 
 /* v10.7 主角頭像選擇 */
-.av-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:272px;overflow-y:auto;padding:4px;margin:6px 0 4px;border:1px solid var(--line,#d6c4a0);border-radius:12px;background:rgba(255,255,255,.35)}
-.av-cell{position:relative;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#e9dcc3;aspect-ratio:3/4;cursor:pointer}
-.av-cell img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.av-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:8px;max-height:272px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px;margin:6px 0 4px;border:1px solid var(--line,#d6c4a0);border-radius:12px;background:rgba(255,255,255,.35)}
+.av-cell{position:relative;display:block;width:100%;height:0;padding:0 0 133.33%;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#e9dcc3;cursor:pointer;box-sizing:border-box}
+.av-cell img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .av-cell.on{border-color:#c9962e;box-shadow:0 0 0 2px #fff3c4}
 .av-cell small{position:absolute;left:0;right:0;bottom:0;padding:1px 0;text-align:center;font-size:11px;background:rgba(43,33,22,.7);color:#f7efe0}
 .sheet.lvup .lv-fx{display:block;margin-top:2px;font-size:12px;color:var(--seal,#8a4b2a)}
@@ -1956,7 +1956,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 /* 江湖歲月錄 — 資料：地點、門派、武功、物品、人物 */
 'use strict';
 
-const VERSION = 'v11.1.0';
+const VERSION = 'v11.2.0';
 // 人物立繪：LinXueLian（linxuelian.itch.io）手繪素材，CC BY-SA 4.0，經合成與裁切
 const FACES = ['su', 'hua', 'li', 'gu', 'shen', 'qin', 'elder', 'boss', 'kid', 'pei', 'guojing', 'huangrong', 'yangkang', 'munianci', 'zhoubotong'];
 // 歷史人物頭像（來源與授權見 CREDITS.md，放在 assets/koei/，與 assets/chars/ 的授權分開）
@@ -2860,7 +2860,7 @@ function gain(o) {
   for (const k in o) {
     let v = o[k];
     if (!v) continue;
-    if (k in STAT_N) { S.base[k] = clamp(S.base[k] + v, 1, 30); st = true; out.push(`${STAT_N[k]}${v > 0 ? '+' : ''}${v}`); continue; }
+    if (k in STAT_N) { S.base[k] = baseCap(S.base[k], v); st = true; out.push(`${STAT_N[k]}${v > 0 ? '+' : ''}${v}`); continue; }
     // 氣血、內力的變化只有三種：扣或回一顆、999 為全滿（只用於明確的療傷或睡足）
     if (k === 'hp') { const t = v <= -1 ? hurt(-v >= 999 ? 99 : 1) : v >= 999 ? heal(99) : v > 0 ? heal(1) : ''; if (t) out.push(t.replace(/^〔|〕$/g, '')); continue; }
     if (k === 'mp' || k === 'bonusMp') continue;   // v7：內力已廢除
@@ -2881,13 +2881,18 @@ const has = id => (S.inv[id] || 0) > 0;
 const knows = () => true;   // v9.6：技藝已移除
 const xpNeed = (lv, tier) => Math.round(40 * Math.pow(lv, 1.6) * [1, 1.5, 2.2][tier - 1]);
 // 等級：閱歷來自事件與戰鬥；升一級得三點屬性點數
-const expNeed = lv => 50 + 30 * lv + 6 * lv * lv;
+const expNeed = lv => 180 + 25 * lv;   // v11.2：前期比原本難升（第 1 級要 205，原本 86），9 級大約在故事尾聲才到
+const LV_MAX = 9, STAT_MAX = 20;   // 等級上限 9；單項本身能力上限 20（舊存檔已超過者不調降、也不再增加）
+const lvCapped = () => S.lv >= LV_MAX;
+function baseCap(cur, v) { return v > 0 ? (cur >= STAT_MAX ? cur : Math.min(cur + v, STAT_MAX)) : Math.max(1, cur + v); }
 function gainExp(n) {
   n = Math.round(n);
   if (n <= 0) return '';
+  if (lvCapped()) { S.exp = 0; return ''; }   // 已達等級上限：不再累積閱歷
   S.exp += n;
   let up = 0;
-  while (S.exp >= expNeed(S.lv)) { S.exp -= expNeed(S.lv); S.lv++; S.pts += 3; up++; }
+  while (S.lv < LV_MAX && S.exp >= expNeed(S.lv)) { S.exp -= expNeed(S.lv); S.lv++; S.pts += 3; up++; }
+  if (lvCapped()) S.exp = 0;
   if (up) { S.life = Math.min(lifeMax(), S.life + 1); }   // 氣不再因升級補滿：只能靠歇宿、藥物、事件回復
   return `〔閱歷+${n}〕` + (up ? `〔等級提升至 ${S.lv}！屬性點數+${3 * up}〕` : '') + (up && typeof traitAwaken === 'function' ? traitAwaken() : '');
 }
@@ -3070,7 +3075,7 @@ function lvNext(k) {
   const v = above[0].v, names = [...new Set(above.filter(u => u.v === v).map(u => u.t))];
   return `${STAT_N[k]} ${v}（還差 ${v - cur}）解鎖：${names.slice(0, 2).join('、')}${names.length > 2 ? ` 等 ${names.length} 項` : ''}`;
 }
-function lvAdd(k) { const o = UI.ov, used = Object.values(o.add).reduce((a, b) => a + b, 0); if (used >= S.pts || S.base[k] + (o.add[k] || 0) >= 30) return; o.add[k] = (o.add[k] || 0) + 1; render(); }
+function lvAdd(k) { const o = UI.ov, used = Object.values(o.add).reduce((a, b) => a + b, 0); if (used >= S.pts || S.base[k] + (o.add[k] || 0) >= STAT_MAX) return; o.add[k] = (o.add[k] || 0) + 1; render(); }
 function lvReset() { UI.ov.add = {}; render(); }
 function lvOk() {
   const o = UI.ov;
@@ -7231,7 +7236,7 @@ const REF = {
       <h4>氣血</h4><p>氣血是「命」：起始 3 顆愛心。打輸一場戰鬥扣一顆，事件失敗（檢定沒過、受傷）也扣一顆，歸零就命喪江湖，這一世結束、由後人接續。命不會隨時間自然回復，只靠金創藥（回一顆）、還魂丹（全滿）、客舍或借宿睡足、升級與療傷事件回復。這個江湖沒有內力：勝負只看你的配裝和骰子。</p>
       <h4>氣</h4><p>氣是心力，顯示在命的下方。事件中的檢定失敗會扣氣；氣歸零時心神俱疲，所有檢定難度加二；若在這時再受一次打擊，就會心神崩潰，這一世就此結束。氣只剩一點時，狀態欄會閃動提醒你。詭異、嚇人的事會傷氣，但悟性 14 以上的人看得出門道，反而回氣；戴著辟邪之物的人也不怕。氣不會自己回復：要靠在客舍歇宿、喝酒、聽曲、看戲、過節、服用藥物、與知心人相處，或是溪邊靜坐這類小事。目睹慘事、做了違心的事、趕夜路、斷糧都會傷氣，所以別讓它見底。氣的上限隨悟性、根骨與等級成長。</p>
       <h4>能力的用處</h4><p>根骨每比 6 高 3 點，多一條命；悟性每 3 點，氣的上限加一；魅力每比 6 高一點，商人讓你 1.5% 的價（最多兩成）。六項能力到了 12 和 15 點，還各有一項「能力里程碑」加成。有些選項要能力夠高才開得出來，例如悟性 12 才看得出騙局。</p>
-      <h4>能力值與等級</h4><p>能力值只會因為特質、升級配點、故事中的遭遇，以及裝備改變。事件與戰鬥給閱歷，升一級得三點屬性點數，由你自己分配。</p>
+      <h4>能力值與等級</h4><p>能力值只會因為特質、升級配點、故事中的遭遇，以及裝備改變。事件與戰鬥給閱歷，升一級得三點屬性點數，由你自己分配。等級上限為 9 級，單項能力（本身數值）最高 20；一生最多只有 24 點可分配，實際上至多能把兩項能力練到 20，要想清楚專精哪兩項。</p>
       <h4>兵器與裝備</h4><p>身上有五格裝備，雙手兵器佔兩格。每件兵器標明「主屬性」，威力隨該項能力放大，主屬性差的人用不順手。兵器和護甲都有「詞條」：好處之外常有代價——重甲耐打卻難潛行，輕袍靈活卻怕刀。同一種兵器用得越久越熟練，出手也越重。</p>
       <h4>搭配與組合</h4><p>主兵器與副手搭得巧（劍配盾、弓配箭囊、羽扇配兵書、匕首配短匕）威力另有加成。兩項能力同時夠高，還會觸發「雙屬性組合」，例如臂力＋身法＝兵器熟練、臂力＋根骨＝強韌。能力達到門檻的好處，在人物頁的「能力」裡看。</p>
       <h4>戰鬥</h4><p>選了動手就直接開打，沒有退路，也沒有事後反悔的機會；想避開的話，要在事件開頭就選別的做法。戰鬥自動對打，每隔幾手會使出兵器的絕招，一直打到一方血量歸零。每場新戰鬥開始都是滿血，輸了扣一顆命，打不過可以投降。</p>
@@ -7408,8 +7413,8 @@ function overlay() {
     const used = Object.values(o.add).reduce((a, b) => a + b, 0), left = S.pts - used;
     return `<div class="veil"><div class="sheet lvup">
       <h2>等級提升！</h2><p class="lv">Lv ${S.lv}</p>
-      <p class="desc">屬性點數 <b class="pts">${left}</b>　分配到想要的能力上（下列為本身數值，不含裝備加成）。</p>
-      <div class="lvrows">${Object.keys(STAT_N).map(k => `<div class="lvr"><span>${ico(k, 'lvic')}${STAT_N[k]}<small>${STAT_D[k]}</small><small class="lv-fx">${lvNext(k)}</small></span><b>${S.base[k] + (o.add[k] || 0)}${o.add[k] ? `<em>+${o.add[k]}</em>` : ''}</b>${B('＋', () => lvAdd(k), 'plus', left <= 0 || S.base[k] + (o.add[k] || 0) >= 30)}</div>`).join('')}</div>
+      <p class="desc">屬性點數 <b class="pts">${left}</b>　分配到想要的能力上（下列為本身數值，不含裝備加成；單項最高 ${STAT_MAX}，到頂的能力無法再加）。</p>
+      <div class="lvrows">${Object.keys(STAT_N).map(k => `<div class="lvr"><span>${ico(k, 'lvic')}${STAT_N[k]}<small>${STAT_D[k]}</small><small class="lv-fx">${lvNext(k)}</small></span><b>${S.base[k] + (o.add[k] || 0)}${o.add[k] ? `<em>+${o.add[k]}</em>` : ''}</b>${B('＋', () => lvAdd(k), 'plus', left <= 0 || S.base[k] + (o.add[k] || 0) >= STAT_MAX)}</div>`).join('')}</div>
       <div class="row">${B('重置', lvReset, 'big', !used)}${B('確認', lvOk, 'primary big', left > 0)}</div>
     </div></div>`;
   }
@@ -7534,7 +7539,7 @@ function gameHud(dim) {
     '<div class="hud-core">' + playerAvatar(dim) +
     '<div class="hud-identity">' +
       '<div class="hud-name-row"><span class="hname">' + esc(S.name) + '</span>' +
-      '<span class="hud-level">Lv ' + S.lv + '</span></div>' +
+      '<span class="hud-level">Lv ' + S.lv + (lvCapped() ? ' 滿' : '') + '</span></div>' +
       '<div class="hfame">' + esc(clsName() + '・' + fameTitle()) + '</div>' +
       '<div class="hud-life"><span aria-label="氣血">' +
         '<span class="vital-label">命</span><span class="ico">' + hearts() + '</span></span>' +
@@ -7543,10 +7548,10 @@ function gameHud(dim) {
     '</div>' +
     '<div class="hud-bottom"><span class="hud-date">' +
       dateStr() + ' · ' + season() + '</span>' +
-    '<span class="hud-exp">閱歷 ' + S.exp + '/' + expNeed(S.lv) + '</span></div>' +
+    '<span class="hud-exp">' + (lvCapped() ? '閱歷已圓滿' : '閱歷 ' + S.exp + '/' + expNeed(S.lv)) + '</span></div>' +
     '<div class="hxp" role="progressbar" aria-label="閱歷" aria-valuemin="0" aria-valuemax="' +
-      expNeed(S.lv) + '" aria-valuenow="' + S.exp +
-      '"><i style="width:' + clamp(S.exp / expNeed(S.lv) * 100, 0, 100) + '%"></i></div>' +
+      (lvCapped() ? 1 : expNeed(S.lv)) + '" aria-valuenow="' + (lvCapped() ? 1 : S.exp) +
+      '"><i style="width:' + (lvCapped() ? 100 : clamp(S.exp / expNeed(S.lv) * 100, 0, 100)) + '%"></i></div>' +
     '</header>';
 }
 // 底部導覽：江湖／人物／行囊；戰鬥中同一排圖示壓暗、不能按
