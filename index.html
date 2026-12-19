@@ -1237,6 +1237,9 @@ label.field{cursor:default}
 #app[data-page="world"] .story-stage>.story-choice-block{padding:var(--sp-4) 0 var(--sp-3)}
 #app[data-page="world"] .story-chapter{color:var(--c-ink2);font:400 var(--fs-xs)/1.5 var(--f-text);letter-spacing:.04em}
 #app[data-page="world"] .story-stage h2{color:var(--c-ink);font:700 var(--fs-h)/1.4 var(--f-text)}
+
+/* v12.1：選單內容太長時，分頁與標題不被壓扁（之前「買／賣」分頁會被蓋住） */
+.sheet>*{flex-shrink:0}
 </style>
 <div id="app"></div>
 <script>
@@ -1254,7 +1257,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 /* 江湖歲月錄 — 資料：地點、門派、武功、物品、人物 */
 'use strict';
 
-const VERSION = 'v12.0.0';
+const VERSION = 'v12.1.0';
 // 人物立繪：LinXueLian（linxuelian.itch.io）手繪素材，CC BY-SA 4.0，經合成與裁切
 const FACES = ['su', 'hua', 'li', 'gu', 'shen', 'qin', 'elder', 'boss', 'kid', 'pei', 'guojing', 'huangrong', 'yangkang', 'munianci', 'zhoubotong'];
 // 歷史人物頭像（來源與授權見 CREDITS.md，放在 assets/koei/，與 assets/chars/ 的授權分開）
@@ -4348,7 +4351,7 @@ function townCard(s) {
   const hurtNow = s.life < lifeMax(), restCost = Math.min(s.silver, 10);
   return { title: '回城', art: 'city', text: `你回到${LOCS[s.loc].n}，${hurtNow ? `身上的傷還沒好利索（氣血 ${s.life}/${lifeMax()}），` : ''}先在街上轉了一圈。\n\n你身上有 ${s.silver} 錢。`,
     opts: [
-      $p({ t: '商人（買東西、賣東西）', shop: true }),
+      $p({ t: '進城裡的商店（買、賣）', shop: true }),
       $p(P(`在客舍歇一夜（${restCost} 錢）`, ['你在客舍要了個通鋪，睡了個踏實覺，命與氣都回復了一些。', { silver: -restCost }, () => gain({ hp: 1 }) + gainQi(2)], { req: money(Math.max(1, restCost)), reqT: '需 10 錢' })),
       $p(P('離開', ['你沒再多逛，轉身離開了。']))
     ] };
@@ -4370,7 +4373,7 @@ function shopSell(id) {
   toastRender(`賣出${ITEMS[id].n}，得 ${p} 錢`);
 }
 function openShop() { UI.ov = { k: 'menu', m: 'shop', tab: 'buy' }; render(); }
-function closeShop() { save(); showEvent(cardEvent(townCard(S))); }   // 離開商人，回到回城的三個選項
+function closeShop() { save(); UI.ov = null; pump(true); }   // v12.1：逛完離開即結束這次回城／行商，不回到選項畫面
 
 /* ---------- 買賣 ---------- */
 const chaDisc = () => S && S.stats ? Math.min(0.2, Math.max(0, (S.stats.cha - 6) * 0.015)) : 0;   // v9.3：魅力讓商人肯讓價（每點 1.5%，最多 2 成）
@@ -7175,6 +7178,7 @@ render();
 <script src="han_figures.js"></script>
 <script src="han_people_graph.js"></script>
 <script src="han_faces.js"></script>
+<script src="han_market.js"></script>
 <script src="han_avatar.js"></script>
 <script src="han_masters.js"></script>
 <script src="han_builds.js"></script>
