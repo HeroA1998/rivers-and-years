@@ -91,37 +91,31 @@ save = function () {
 loadSave = function () { return readSlot(CUR_SLOT); };
 wipeSave = function () { lsDel(SLOT_KEY(CUR_SLOT)); cloudPush(CUR_SLOT, '', Date.now()); };
 
-/* ---------- 標題畫面：存檔位置 ---------- */
-(() => {
-  const css = document.createElement('style');
-  css.textContent = '.slotcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:9px;text-align:left}' +
-    '.slotcard .sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.slotcard .sh b{font:600 17px var(--f-brush)}' +
-    '.slotcard .sm{color:var(--ink2);font-size:13px;line-height:1.5}.slotcard.empty{border-style:dashed}.slotcard .row .btn{flex:1}' +
-    '.cloudnote{font-size:12px;color:var(--ink2);text-align:center}.bkbox{width:100%;min-height:150px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:12px/1.5 monospace;word-break:break-all}';
-  document.head.appendChild(css);
-})();
-
+/* ---------- 標題畫面：存檔位置（樣式在 index.html 的 v12 第二批區塊） ---------- */
 const slotSummary = o => `${esc(o.name)}・${reign((o.y0 || 178) + o.date.y - 1)}・Lv ${o.lv || 1}・${cnNum(15 + o.date.y + (o.age0 || 0))}歲` + (o.gen > 1 ? `・第${cnNum(o.gen)}代` : '');
 const cloudLine = () => CLOUD_STATE === 'ok' ? '進度已同步備份到你的帳號（換裝置也能繼續）' : CLOUD_STATE === 'pending' ? '正在連線帳號備份……' : '目前沒有帳號備份：進度只存在這個瀏覽器。建議到「備份與還原」留一份代碼。';
 
 SCREENS.title = function () {
-  const cards = [];
-  for (let i = 1; i <= SLOT_N; i++) {
-    const o = readSlot(i);
-    cards.push(o
-      ? `<div class="slotcard"><div class="sh"><b>存檔 ${i}</b><span class="sm">${slotSummary(o)}</span></div>
-          <div class="row">${B('繼續前緣', () => { setCurSlot(i); S = migrate(o); recalc(); UI = { screen: 'game', tab: 'world', ov: null }; Q = []; continueStory(); }, 'primary')}
-          ${B('刪除', () => confirmBox(`刪除存檔 ${i}？`, `「${esc(o.name)}」的進度將無法復原。`, () => { const keep = CUR_SLOT; CUR_SLOT = i; lsDel(SLOT_KEY(i)); cloudPush(i, '', Date.now()); CUR_SLOT = keep; render(); }), 'surr')}</div></div>`
-      : `<div class="slotcard empty"><div class="sh"><b>存檔 ${i}</b><span class="sm">空位</span></div>
-          <div class="row">${B('初入江湖', () => { setCurSlot(i); UI.screen = 'create'; UI.create = { name: '', gender: '男', origin: 0, stats: rollStats(), year: ERAS[0].y, cls: 'swordsman' }; render(); }, 'primary')}</div></div>`);
-  }
+  const saves = [];
+  for (let i = 1; i <= SLOT_N; i++) saves.push(readSlot(i));
+  // 只有一顆實心主按鈕：最近存過的那一格；一格都沒有時是存檔 1 的「初入江湖」
+  let lead = 1, best = -1;
+  saves.forEach((o, k) => { if (o && (o.savedAt || 0) > best) { best = o.savedAt || 0; lead = k + 1; } });
+  const cards = saves.map((o, k) => {
+    const i = k + 1, cls = i === lead ? 'primary' : 'secondary';
+    return o
+      ? `<div class="slotcard${i === lead ? ' is-lead' : ''}"><div class="sh"><b>存檔 ${i}</b><span class="sm">${slotSummary(o)}</span></div>
+          <div class="row">${B('繼續前緣', () => { setCurSlot(i); S = migrate(o); recalc(); UI = { screen: 'game', tab: 'world', ov: null }; Q = []; continueStory(); }, cls)}
+          ${B('刪除', () => confirmBox(`刪除存檔 ${i}？`, `「${esc(o.name)}」的進度將無法復原。`, () => { const keep = CUR_SLOT; CUR_SLOT = i; lsDel(SLOT_KEY(i)); cloudPush(i, '', Date.now()); CUR_SLOT = keep; render(); }), 'danger')}</div></div>`
+      : `<div class="slotcard empty${i === lead ? ' is-lead' : ''}"><div class="sh"><b>存檔 ${i}</b><span class="sm">空位</span></div>
+          <div class="row">${B('初入江湖', () => { setCurSlot(i); UI.screen = 'create'; UI.create = { name: '', gender: '男', origin: 0, stats: rollStats(), year: ERAS[0].y, cls: 'swordsman' }; render(); }, cls)}</div></div>`;
+  });
   return `<div class="title-screen">
       ${art('title', 'title', 'hero')}
       <h1>江湖歲月錄</h1>
       <p class="lead">你不是劉備，也不是關羽、張飛。你只是那個亂世裡的一個小人物——親眼看著英雄起於草莽，也過著自己的一生。</p>
-      <div class="col">${cards.join('')}
-        ${B('備份與還原', () => { UI.screen = 'backup'; UI.bk = { slot: CUR_SLOT, code: '' }; render(); }, 'mini')}
-      </div>
+      <div class="col slots-col">${cards.join('')}</div>
+      ${B('備份與還原', () => { UI.screen = 'backup'; UI.bk = { slot: CUR_SLOT, code: '' }; render(); }, 'linkbtn')}
       <p class="cloudnote">${cloudLine()}</p>
       <p class="ver">${VERSION}</p></div>`;
 };

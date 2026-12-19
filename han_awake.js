@@ -67,7 +67,7 @@ const AWAKE_EV = [
   { id: 'aw_strong', type: '奇遇', title: '舉鼎', ctx: ['city'], w: 12, art: 'city', cond: s => hasT('strong') && s.lv >= 2,
     text: '縣城祠廟前立著一口三百斤的銅鼎。鄉人傳說，誰能把它舉離地面，誰就是真正的力士。幾個少年試了好幾回，連鼎耳都沒搬動，只換來滿場鬨笑。',
     choices: () => [
-      OPT('n', '雙手抓住鼎耳，一口氣舉起' + ODDS('str', 13), () => { const r = ROLLT('str', 13); return r.line + (r.ok ? '你腰背一挺，銅鼎離地三尺。圍觀的人倒吸一口冷氣，隨後爆出一片喝采。老人們說，上一個舉起它的人，是三十年前的亭長。' + gain({ fame: 5, qi: 1 }) + awakeNow('strong') : '鼎紋絲不動，你的腰倒先閃了一下。' + gain({ fame: -1 }) + qiLoss(1)); }),
+      OPT('n', ODDS('雙手抓住鼎耳，一口氣舉起', 'str', 13), () => { const r = ROLLT('str', 13); return r.line + (r.ok ? '你腰背一挺，銅鼎離地三尺。圍觀的人倒吸一口冷氣，隨後爆出一片喝采。老人們說，上一個舉起它的人，是三十年前的亭長。' + gain({ fame: 5, qi: 1 }) + awakeNow('strong') : '鼎紋絲不動，你的腰倒先閃了一下。' + gain({ fame: -1 }) + qiLoss(1)); }),
       OPT('n', '先花兩天練腰力，下回再來', () => { advance(2); return '你在祠後的空地上扛石頭、拉牛車，練了兩天。鼎還在原地，你覺得自己離它近了一點。' + (battleXp(80) || '') + gain({ qi: 1 }); }),
       OPT('e', '趁夜割下鼎上的銅環去賣', () => '銅環在銅匠舖換了六十錢。第二天，祠廟的老廟祝坐在鼎前罵了一整天。' + gain({ silver: 60, moral: -4 })),
       OPT('n', '看看就走', () => '你搖搖頭走開了。')] },
@@ -75,15 +75,15 @@ const AWAKE_EV = [
   { id: 'aw_nimble', type: '奇遇', title: '屋頂上的賊', ctx: ['city'], w: 12, art: 'night', cond: s => hasT('nimble') && s.lv >= 2,
     text: '一個賊從首飾舖裡衝出來，懷裡抱著一個錦盒，翻上屋頂就跑。屋瓦嘩啦啦地響，街上的人只會喊：「抓賊！」',
     choices: () => [
-      OPT('g', '翻上屋頂追他' + ODDS('agi', 13), () => { const r = ROLLT('agi', 13); return r.line + (r.ok ? '你踩著屋脊追了三條街，在一座鐘樓邊把他堵住。他腳下一滑，錦盒掉了下來——被你一把接住。你還給舖主時，舖主的手都在抖。' + gain({ fame: 6, moral: 3, silver: 30, qi: 1 }) + awakeNow('nimble') : '你剛踩上屋簷，瓦片就碎了，整個人摔了下來。賊早已不見蹤影。' + hurt(1) + qiLoss(1)); }),
+      OPT('g', ODDS('翻上屋頂追他', 'agi', 13), () => { const r = ROLLT('agi', 13); return r.line + (r.ok ? '你踩著屋脊追了三條街，在一座鐘樓邊把他堵住。他腳下一滑，錦盒掉了下來——被你一把接住。你還給舖主時，舖主的手都在抖。' + gain({ fame: 6, moral: 3, silver: 30, qi: 1 }) + awakeNow('nimble') : '你剛踩上屋簷，瓦片就碎了，整個人摔了下來。賊早已不見蹤影。' + hurt(1) + qiLoss(1)); }),
       OPT('n', '在街口堵他', () => '你在巷口等了半天，賊從另一條巷子溜走了。街上的人看你的眼神有點失望。' + gain({ fame: -1 })),
-      OPT('e', '追上他：「錦盒分我一半。」' + ODDS('agi', 12), () => { const r = ROLLT('agi', 12); return r.line + (r.ok ? '賊嚇得腿軟，乖乖分了你一半。' + gain({ silver: 80, moral: -5 }) : '你沒追上。'); }),
+      OPT('e', ODDS('追上他：「錦盒分我一半。」', 'agi', 12), () => { const r = ROLLT('agi', 12); return r.line + (r.ok ? '賊嚇得腿軟，乖乖分了你一半。' + gain({ silver: 80, moral: -5 }) : '你沒追上。'); }),
       OPT('n', '不管閒事', () => '你看著那個身影越過一個又一個屋頂，直到看不見。')] },
 
   { id: 'aw_clever', type: '奇遇', title: '太學門前的辯難', ctx: ['city'], w: 12, art: 'city', cond: s => hasT('clever') && s.lv >= 2,
     text: '書院門口，兩個書生為「天道有常，還是人事可為」吵得面紅耳赤，圍觀的人越聚越多。一個老儒生捋著鬍子看向你：「這位後生，你怎麼看？」',
     choices: () => [
-      OPT('n', '引《荀子》「天行有常」，駁倒兩邊' + ODDS('int', 13), () => { const r = ROLLT('int', 13); return r.line + (r.ok ? '你先肯定了兩人的長處，再一句一句剖開他們的漏洞。吵嚷的人群漸漸靜下來，老儒生撫掌大笑：「後生可畏！」他送了你一卷自己的筆記。' + gain({ fame: 5, qi: 1 }) + addItem('xinde') + awakeNow('clever') : '你張嘴說了幾句，被其中一個書生引《春秋》駁得啞口無言，場面一陣哄笑。' + gain({ fame: -1 }) + qiLoss(1)); }),
+      OPT('n', ODDS('引《荀子》「天行有常」，駁倒兩邊', 'int', 13), () => { const r = ROLLT('int', 13); return r.line + (r.ok ? '你先肯定了兩人的長處，再一句一句剖開他們的漏洞。吵嚷的人群漸漸靜下來，老儒生撫掌大笑：「後生可畏！」他送了你一卷自己的筆記。' + gain({ fame: 5, qi: 1 }) + addItem('xinde') + awakeNow('clever') : '你張嘴說了幾句，被其中一個書生引《春秋》駁得啞口無言，場面一陣哄笑。' + gain({ fame: -1 }) + qiLoss(1)); }),
       OPT('n', '「兩位都有道理。」和稀泥', () => '兩個書生互相瞪了一眼，各自拂袖而去。老儒生搖頭：「圓滑有餘，鋒芒不足。」' + gain({ qi: 1 })),
       OPT('e', '偷偷把他們的辯詞抄下來，賣給別的書生', () => '一份辯詞賣了三十錢。你賺得很快，也走得很快。' + gain({ silver: 30, moral: -2 })),
       OPT('n', '擠出人群走開', () => '你在人群外聽了半刻鐘，覺得兩個人都沒說到點子上。')] },
@@ -91,7 +91,7 @@ const AWAKE_EV = [
   { id: 'aw_vigor', type: '奇遇', title: '漲水的河', ctx: ['travel', 'wild'], w: 12, art: 'river', cond: s => hasT('vigor') && s.lv >= 2,
     text: '春汛剛過，河水暴漲，渡船早被沖走了。對岸的村子有人急病，等著一包救命的藥材，可河面渾黃一片，連漁夫都不敢下水。',
     choices: () => [
-      OPT('g', '把藥簍綁在頭頂，泅水過河' + ODDS('con', 13), () => { const r = ROLLT('con', 13); return r.line + (r.ok ? '你在激流裡撐了一刻鐘，爬上對岸時渾身凍得發紫。藥材送到了，病人在天黑前退了燒。村裡人給你煮了一鍋薑湯。' + gain({ moral: 6, fame: 5, qi: 1 }) + awakeNow('vigor') : '浪頭打來，你嗆了好幾口水，被沖下了幾十丈才爬上岸。藥簍丟了。' + hurt(1) + qiLoss(1)); }),
+      OPT('g', ODDS('把藥簍綁在頭頂，泅水過河', 'con', 13), () => { const r = ROLLT('con', 13); return r.line + (r.ok ? '你在激流裡撐了一刻鐘，爬上對岸時渾身凍得發紫。藥材送到了，病人在天黑前退了燒。村裡人給你煮了一鍋薑湯。' + gain({ moral: 6, fame: 5, qi: 1 }) + awakeNow('vigor') : '浪頭打來，你嗆了好幾口水，被沖下了幾十丈才爬上岸。藥簍丟了。' + hurt(1) + qiLoss(1)); }),
       OPT('n', '繞到上游的橋，多走兩天', () => { advance(2); return '你繞了兩天的路。藥送到時，病人已經沒氣了。' + gain({ qi: -1 }); }),
       OPT('e', '把藥材賣給岸邊出高價的商人', () => '商人給了你一百錢，把藥材塞進了自己的貨箱。你說不清自己是什麼滋味。' + gain({ silver: 100, moral: -7 }) + qiLoss(1)),
       OPT('n', '等水退', () => '你在岸邊坐了一夜。第二天水退了，可有人已經等不及了。' + gain({ qi: -1 }))] },
@@ -99,7 +99,7 @@ const AWAKE_EV = [
   { id: 'aw_charming', type: '奇遇', title: '席上調停', ctx: ['city'], w: 12, art: 'love', cond: s => hasT('charming') && s.lv >= 2,
     text: '兩家人為了一樁婚事在酒席上吵了起來，案几都翻了。新娘縮在角落裡哭，兩家的長輩互相指著鼻子罵。主人一眼看見你，眼睛一亮：「這位客人，能不能幫忙說句話？」',
     choices: () => [
-      OPT('g', '走到中間，把兩邊的話一句一句說開' + ODDS('cha', 13), () => { const r = ROLLT('cha', 13); return r.line + (r.ok ? '你先給兩邊的長輩各遞了一碗酒，再慢慢把話題引到了孩子們身上。吵嚷的聲音一點點小下去，新娘擦乾了眼淚。兩家人臨走硬是塞給你一包喜餅和謝禮。' + gain({ fame: 5, silver: 30, qi: 1 }) + awakeNow('charming') : '你一開口，兩邊的長輩同時轉向你：「你是誰家的人，也來插嘴？」你被轟出了門外。' + gain({ fame: -1 }) + qiLoss(1)); }),
+      OPT('g', ODDS('走到中間，把兩邊的話一句一句說開', 'cha', 13), () => { const r = ROLLT('cha', 13); return r.line + (r.ok ? '你先給兩邊的長輩各遞了一碗酒，再慢慢把話題引到了孩子們身上。吵嚷的聲音一點點小下去，新娘擦乾了眼淚。兩家人臨走硬是塞給你一包喜餅和謝禮。' + gain({ fame: 5, silver: 30, qi: 1 }) + awakeNow('charming') : '你一開口，兩邊的長輩同時轉向你：「你是誰家的人，也來插嘴？」你被轟出了門外。' + gain({ fame: -1 }) + qiLoss(1)); }),
       OPT('n', '陪新娘說幾句話，讓她別哭', () => '你搬了張凳子坐在她身旁，什麼也沒說，只是陪著。她哭完了，輕輕說了聲謝謝。' + gain({ qi: 1, moral: 1 })),
       OPT('e', '趁亂摸走案上的賀禮', () => '亂成一團的席面上，沒人看你的手。' + gain({ silver: 45, moral: -4 })),
       OPT('n', '「與我無關。」走開', () => '你在門口聽見裡面又吵了起來。')] },
@@ -107,23 +107,23 @@ const AWAKE_EV = [
   { id: 'aw_lucky', type: '奇遇', title: '投壺', ctx: ['city'], w: 12, art: 'city', cond: s => hasT('lucky') && s.lv >= 2,
     text: '客舍裡的客人在玩投壺，壺口細得像針眼，一支矢要投得又輕又準。莊家把二十錢拍在案上：「連中三矢者，賠十倍！」旁邊圍著看熱鬧的人，沒有一個敢上來。',
     choices: s => [
-      OPT('n', '押二十錢，投三矢' + ODDS('luck', 12), () => { const r = ROLLT('luck', 12); return r.line + (r.ok ? '第一矢進了壺口，第二矢蹭著壺耳彈進去，第三矢——在空中打了個旋，穩穩地落進壺裡。滿堂叫好，莊家的臉色綠了。' + gain({ silver: 180, fame: 4, qi: 1 }) + awakeNow('lucky') : '第一矢就偏了。你輸了二十錢。' + gain({ silver: -20 }) + qiLoss(1)); }, { req: money(20), reqT: '需 20 錢' }),
-      OPT('e', '偷偷把壺口蠟高一點' + ODDS('agi', 12), () => { const r = ROLLT('agi', 12); return r.line + (r.ok ? '你的矢三矢全中。莊家看了看壺口，什麼也沒說，付了錢。' + gain({ silver: 120, moral: -3 }) : '莊家一把抓住你的手腕：「蠟是你抹的？」你被轟了出去。' + gain({ fame: -3 })); }),
+      OPT('n', ODDS('押二十錢，投三矢', 'luck', 12), () => { const r = ROLLT('luck', 12); return r.line + (r.ok ? '第一矢進了壺口，第二矢蹭著壺耳彈進去，第三矢——在空中打了個旋，穩穩地落進壺裡。滿堂叫好，莊家的臉色綠了。' + gain({ silver: 180, fame: 4, qi: 1 }) + awakeNow('lucky') : '第一矢就偏了。你輸了二十錢。' + gain({ silver: -20 }) + qiLoss(1)); }, { req: money(20), reqT: '需 20 錢' }),
+      OPT('e', ODDS('偷偷把壺口蠟高一點', 'agi', 12), () => { const r = ROLLT('agi', 12); return r.line + (r.ok ? '你的矢三矢全中。莊家看了看壺口，什麼也沒說，付了錢。' + gain({ silver: 120, moral: -3 }) : '莊家一把抓住你的手腕：「蠟是你抹的？」你被轟了出去。' + gain({ fame: -3 })); }),
       OPT('n', '在一旁看', () => '你看了半天，沒見誰投中過三矢。')] },
 
   { id: 'aw_good', type: '奇遇', title: '饑村', ctx: ['travel', 'city'], w: 12, art: 'road', cond: s => hasT('good') && s.moral >= 30 && s.lv >= 2,
     text: '村口躺著三十幾個流民，一個婦人把最後一點糠粥分給孩子，自己舔著空碗。你身上的錢不多，可這會兒，只有你能幫他們。',
     choices: () => [
       OPT('g', '花 100 錢買糧，連夜熬粥', () => '你敲開糧店的門，把錢拍在櫃上。那一夜，三口大鍋在村口冒著熱氣，流民們一碗一碗地接著，沒有一個人說話。天亮時，那個婦人跪下來，你把她扶了起來。' + gain({ silver: -100, moral: 10, fame: 8, qi: 2 }) + awakeNow('good'), { req: money(100), reqT: '需 100 錢' }),
-      OPT('g', '把草藥和乾糧全分出去（草藥 3 株）', () => { addItem('herb', -3); return '你把行囊裡能吃的、能入藥的都倒了出來。婦人捧著一株草藥，不知道該說什麼，只是一直點頭。' + gain({ moral: 8, fame: 5, qi: 1 }) + awakeNow('good'); }, { req: s => (s.inv.herb || 0) >= 3, reqT: '需草藥 3 株' }),
+      OPT('g', '把草藥和乾糧全分出去', () => { addItem('herb', -3); return '你把行囊裡能吃的、能入藥的都倒了出來。婦人捧著一株草藥，不知道該說什麼，只是一直點頭。' + gain({ moral: 8, fame: 5, qi: 1 }) + awakeNow('good'); }, { req: s => (s.inv.herb || 0) >= 3, reqT: '需 草藥 3 株', need: '草藥 3 株' }),
       OPT('e', '趁他們餓得沒力氣，搜走幾個人身上僅有的東西', () => '你搜走了十幾枚錢。一個孩子睜著大眼睛看你，你轉開了視線。' + gain({ silver: 15, moral: -8 }) + qiLoss(2)),
       OPT('n', '繞開走，裝作沒看見', () => '你加快腳步，把一片微弱的呻吟聲甩在身後。' + gain({ moral: -3 }) + qiLoss(1))] },
 
   { id: 'aw_evil', type: '奇遇', title: '血夜', ctx: ['travel', 'wild'], w: 12, art: 'night', cond: s => hasT('evil') && s.moral <= -30 && s.lv >= 2,
     text: '夜路上遇見一夥押送災民的差役，火把照得四下通紅。他們正把不肯交錢的百姓往河裡推，岸邊的哭聲連成一片。領頭的差役回頭，看見了你的兵刃：「走開，不關你的事。」',
     choices: () => [
-      OPT('e', '殺了差役，搶走他們押送的錢', () => win(foe('押送差役', 3, 0.6, 'blade'), () => '你踩著差役的屍體，把押送的錢袋一個個割了下來。河裡的百姓有人爬上了岸，卻沒人敢看你一眼。火光裡，你覺得自己的影子比平時長了一些。' + gain({ silver: 120, moral: -8, fame: 5 }) + awakeNow('evil'), () => '你被差役們打倒在地，扔進了河邊的蘆葦叢。血順著水流飄遠了。' + qiLoss(1), { noFlee: true })),
-      OPT('g', '出手制止差役', () => win(foe('押送差役', 3, 0.6, 'blade'), () => '差役們被你打退，百姓一個個爬上了岸。一個老人拉著你的衣襬，不停地磕頭。你有點不習慣這種被人感謝的感覺。' + gain({ moral: 10, fame: 8 }), () => '你寡不敵眾，被打得滿身是傷。差役們押著人走了。' + qiLoss(1), { noFlee: true })),
+      OPTF('e', '殺了差役，搶走他們押送的錢', () => win(foe('押送差役', 3, 0.6, 'blade'), () => '你踩著差役的屍體，把押送的錢袋一個個割了下來。河裡的百姓有人爬上了岸，卻沒人敢看你一眼。火光裡，你覺得自己的影子比平時長了一些。' + gain({ silver: 120, moral: -8, fame: 5 }) + awakeNow('evil'), () => '你被差役們打倒在地，扔進了河邊的蘆葦叢。血順著水流飄遠了。' + qiLoss(1), { noFlee: true })),
+      OPTF('g', '出手制止差役', () => win(foe('押送差役', 3, 0.6, 'blade'), () => '差役們被你打退，百姓一個個爬上了岸。一個老人拉著你的衣襬，不停地磕頭。你有點不習慣這種被人感謝的感覺。' + gain({ moral: 10, fame: 8 }), () => '你寡不敵眾，被打得滿身是傷。差役們押著人走了。' + qiLoss(1), { noFlee: true })),
       OPT('n', '袖手旁觀，看他們走遠', () => '火把一點一點消失在夜裡。你站了很久，才發現自己的手一直攥著刀柄。')] },
 ];
 EVENTS.push(...AWAKE_EV);
@@ -134,14 +134,14 @@ EVENTS.push(...AWAKE_EV);
 {
   const addOpt = (id, opt) => { const e = EVENTS.find(x => x.id === id); if (!e) return; if (Array.isArray(e.choices)) e.choices.push(opt); else if (typeof e.choices === 'function') { const orig = e.choices; e.choices = s => [...orig(s), opt]; } };
   const addCardOpt = (id, opt) => { const c = CARDS.find(x => x.id === id); if (c && c.opts) c.opts.push(opt); };
-  addOpt('hn_tax', OPT('g', '以口才說服亭長寬限（魅力 12）', () => '你引《漢律》，一條一條說給亭長聽，說到最後，連旁邊的亭卒都在點頭。亭長咳了一聲，勉強答應寬限到秋收。老農拉著你的手，說不出話。' + gain({ moral: 4, fame: 4, qi: 1 }), { req: s => s.stats.cha >= 12, reqT: '需魅力 12' }));
-  addOpt('hn_mart', OPT('g', '一眼看出馬是偷來的，報給市吏（悟性 12）', () => '你繞著馬走了一圈，指出馬蹄上的鐵掌是北邊部落才打的樣式，漢商卻咬定是自己養大的。市吏一查，馬真是偷來的。你因此得了五十錢的賞。' + gain({ silver: 50, fame: 5, moral: 2 }), { req: s => s.stats.int >= 12, reqT: '需悟性 12' }));
-  addOpt('j_bully', OPT('g', '正色斥責，讓家奴自己退下（魅力 12）', () => '你上前一步，聲音不高，可句句像釘子：「光天化日，逼良為賤，你家主人是想讓縣令來問話？」家奴們你看我、我看你，悻悻地走了。老人拉著孫女，向你深深一揖。' + gain({ moral: 5, fame: 6, qi: 1 }), { req: s => s.stats.cha >= 12, reqT: '需魅力 12' }));
-  addOpt('b_bandit', OPT('g', '單手把攔路的樹幹推回去（臂力 12）', () => '你走上前，單手抓住那根碗口粗的樹幹，往旁邊一推。山賊們看呆了，領頭的乾笑一聲，帶著人讓開了路。' + gain({ fame: 4 }) + (battleXp(40) || ''), { req: s => s.stats.str >= 12, reqT: '需臂力 12' }));
-  addOpt('hx_toll', OPT('g', '單手搬開樹幹，凜然而過（臂力 12）', () => '你把那根樹幹拎起來扔在路邊。流民們面面相覷，其中一個小聲說：「這位是好漢。」他們什麼也沒要，還給你讓出了一條道。' + gain({ fame: 3, qi: 1 }), { req: s => s.stats.str >= 12, reqT: '需臂力 12' }));
-  addOpt('hx_scholar', OPT('g', '陪他對弈一局（悟性 12）', () => '他醉眼惺忪地擺開棋子，你們你來我往殺了三十手。他忽然清醒過來，拍著大腿：「好棋！」他把一卷自己抄的兵書塞給了你。' + gain({ int: 1, qi: 1 }) + addItem('xinde'), { req: s => s.stats.int >= 12, reqT: '需悟性 12' }));
-  addCardOpt('a_river', Object.assign($g(P('下水拉纖，幫船夫把船推過淺灘（臂力 12）', ['你和船夫一起把船推過了淺灘。船夫笑得見牙不見眼，不但不收你的錢，還送了你一條熏魚。', { moral: 3, fame: 2, hp: 0 }, XPN(60)])), { plain: true, req: s => s.stats.str >= 12, reqT: '需臂力 12' }));
-  addCardOpt('c_guard', Object.assign($g(P('報上姓名來意，亭卒肅然放行（魅力 12）', ['亭卒聽完你的來歷，肅然行了個禮，還替你指了最近的客舍。'])), { plain: true, req: s => s.stats.cha >= 12, reqT: '需魅力 12' }));
+  addOpt('hn_tax', OPT('g', '以口才說服亭長寬限', () => '你引《漢律》，一條一條說給亭長聽，說到最後，連旁邊的亭卒都在點頭。亭長咳了一聲，勉強答應寬限到秋收。老農拉著你的手，說不出話。' + gain({ moral: 4, fame: 4, qi: 1 }), { req: s => s.stats.cha >= 12, reqT: '需 魅力 12', need: '魅力 12' }));
+  addOpt('hn_mart', OPT('g', '一眼看出馬是偷來的，報給市吏', () => '你繞著馬走了一圈，指出馬蹄上的鐵掌是北邊部落才打的樣式，漢商卻咬定是自己養大的。市吏一查，馬真是偷來的。你因此得了五十錢的賞。' + gain({ silver: 50, fame: 5, moral: 2 }), { req: s => s.stats.int >= 12, reqT: '需 悟性 12', need: '悟性 12' }));
+  addOpt('j_bully', OPT('g', '正色斥責，讓家奴自己退下', () => '你上前一步，聲音不高，可句句像釘子：「光天化日，逼良為賤，你家主人是想讓縣令來問話？」家奴們你看我、我看你，悻悻地走了。老人拉著孫女，向你深深一揖。' + gain({ moral: 5, fame: 6, qi: 1 }), { req: s => s.stats.cha >= 12, reqT: '需 魅力 12', need: '魅力 12' }));
+  addOpt('b_bandit', OPT('g', '單手把攔路的樹幹推回去', () => '你走上前，單手抓住那根碗口粗的樹幹，往旁邊一推。山賊們看呆了，領頭的乾笑一聲，帶著人讓開了路。' + gain({ fame: 4 }) + (battleXp(40) || ''), { req: s => s.stats.str >= 12, reqT: '需 臂力 12', need: '臂力 12' }));
+  addOpt('hx_toll', OPT('g', '單手搬開樹幹，凜然而過', () => '你把那根樹幹拎起來扔在路邊。流民們面面相覷，其中一個小聲說：「這位是好漢。」他們什麼也沒要，還給你讓出了一條道。' + gain({ fame: 3, qi: 1 }), { req: s => s.stats.str >= 12, reqT: '需 臂力 12', need: '臂力 12' }));
+  addOpt('hx_scholar', OPT('g', '陪他對弈一局', () => '他醉眼惺忪地擺開棋子，你們你來我往殺了三十手。他忽然清醒過來，拍著大腿：「好棋！」他把一卷自己抄的兵書塞給了你。' + gain({ int: 1, qi: 1 }) + addItem('xinde'), { req: s => s.stats.int >= 12, reqT: '需 悟性 12', need: '悟性 12' }));
+  addCardOpt('a_river', Object.assign($g(P('下水拉纖，幫船夫把船推過淺灘', ['你和船夫一起把船推過了淺灘。船夫笑得見牙不見眼，不但不收你的錢，還送了你一條熏魚。', { moral: 3, fame: 2, hp: 0 }, XPN(60)])), { plain: true, req: s => s.stats.str >= 12, reqT: '需 臂力 12', need: '臂力 12' }));
+  addCardOpt('c_guard', Object.assign($g(P('報上姓名來意，亭卒肅然放行', ['亭卒聽完你的來歷，肅然行了個禮，還替你指了最近的客舍。'])), { plain: true, req: s => s.stats.cha >= 12, reqT: '需 魅力 12', need: '魅力 12' }));
 }
 
 /* ================================================================

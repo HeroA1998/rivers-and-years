@@ -79,14 +79,14 @@ EVENTS.push(
     choices: () => [
       OPT('g', '交給太平道（得符甲，官府記你一筆）', () => { addItem('lg_tp_scrap', -1); lgSet('lgTp', 'hj'); return '傳道人捧著甲片，紅了眼眶。三天後，他們送來一整件修復好的符甲：「這是用信物重新縫的，穿上它，疫鬼不近身。」' + LG('lg_tp_armor') + gain({ moral: 3, fame: -6 }); }),
       OPT('n', '交給縣尉（得官印，黃巾視你為敵）', () => { addItem('lg_tp_scrap', -1); lgSet('lgTp', 'han'); return '縣尉看著甲片，點頭：「有這個，順藤摸瓜，能端掉一窩。」他賞了一枚新刻的官印給你，說有它在，城門不攔你。' + LG('lg_tp_seal') + gain({ fame: 12, moral: -4, silver: 60 }); }),
-      OPT('n', '誰也不給，自己找針線補綴（悟性檢定）' + ODDS('int', 13), () => { const r = ROLLT('int', 13); addItem('lg_tp_scrap', -1); lgSet('lgTp', 'self'); return r.line + (r.ok ? '你把甲片拼進一件舊皮甲裡，符文竟然對上了。兩撥人都沒再找你，也許誰都沒想到。' : '你縫得一塌糊塗，符文全歪了。但兩邊都以為你已經毀了它，總算沒人再糾纏。') + LG('lg_tp_patch') + gain({ moral: 2 }); }),
+      OPT('n', ODDS('誰也不給，自己找針線補綴（悟性檢定）', 'int', 13), () => { const r = ROLLT('int', 13); addItem('lg_tp_scrap', -1); lgSet('lgTp', 'self'); return r.line + (r.ok ? '你把甲片拼進一件舊皮甲裡，符文竟然對上了。兩撥人都沒再找你，也許誰都沒想到。' : '你縫得一塌糊塗，符文全歪了。但兩邊都以為你已經毀了它，總算沒人再糾纏。') + LG('lg_tp_patch') + gain({ moral: 2 }); }),
       OPT('n', '「我什麼也沒有。」轉身離開', () => { addItem('lg_tp_scrap', -1); lgSet('lgTp', 'none'); return '你把甲片扔進了河裡。兩撥人互相看了一眼，各自走了。' + gain({ qi: 1 }); })] },
 
   /* 二、赤怨札甲 */
   { id: 'lg_cr1', type: '奇遇', title: '古戰場的赤甲', ctx: ['wild', 'travel'], w: 8, once: true, art: 'night',
     text: '這片荒野二十年前打過一場大仗，白骨半埋在草裡。草叢中有一點紅，是一具札甲，甲片紅得發暗，像被血浸過又晾乾。\n\n你剛走近，頭就開始發暈，耳邊隱隱有人喊殺。穿著它的屍骨早就沒了，甲裡卻莫名還有點溫度。',
     choices: () => [
-      OPT('e', '穿上它' + ODDS('con', 13), () => { lgSet('lgCr', 'red'); const r = ROLLT('con', 13); return r.line + (r.ok ? '你咬牙穿上，耳邊的喊殺聲漸漸低下去，變成了一個聲音在說：「你很強。」甲片貼緊了你的身體，像是本來就屬於你。' : '穿上去的一瞬間你眼前全紅了，耳朵裡全是慘叫。你硬撐著不脫，甲片貼緊了身體，卻留下了很深的寒意。' + shock(1, '')) + LG('lg_cr_red') + gain({ moral: -2 }); }),
+      OPT('e', ODDS('穿上它', 'con', 13), () => { lgSet('lgCr', 'red'); const r = ROLLT('con', 13); return r.line + (r.ok ? '你咬牙穿上，耳邊的喊殺聲漸漸低下去，變成了一個聲音在說：「你很強。」甲片貼緊了你的身體，像是本來就屬於你。' : '穿上去的一瞬間你眼前全紅了，耳朵裡全是慘叫。你硬撐著不脫，甲片貼緊了身體，卻留下了很深的寒意。' + shock(1, '')) + LG('lg_cr_red') + gain({ moral: -2 }); }),
       OPT('n', '用麻繩拖回城裡，找人看看', () => { lgSet('lgCrAt'); lgSet('lgCr', 1); return '你連拖帶拽，把甲裝進麻袋。一路上，麻袋隔著衣服都在發燙。' + addItem('lg_cr_shell') + qiLoss(1); }, { req: () => has('rope'), reqT: '需要麻繩' }),
       OPT('n', '把甲埋了，立一塊石頭', () => '你挖了坑，把它埋進去，壓上石頭。耳邊的喊殺聲慢慢遠了。' + gain({ moral: 3, qi: 1 })),
       OPT('n', '不碰，離開', () => '你遠遠繞開了那一點紅。走了很久，耳朵還在嗡嗡響。')] },
@@ -105,24 +105,24 @@ EVENTS.push(
     text: '三個滿身泥土的漢子在城外的亭子裡爭得面紅耳赤。中間的草蓆上擺著一把斷成兩截的青色長劍，劍身青得像一泓水，斷口光亮如新。\n\n「是前朝大將的陪葬，」其中一個壓低聲音，「我們掘了三個月，就這一件。鐵匠說修不好，我們想賣個人情價。」',
     choices: () => [
       OPT('n', '出八十錢買下', () => { lgSet('lgSwAt'); lgSet('lgSw', 1); return '三人樂得合不攏嘴，連草蓆一起捲了送你。' + addItem('lg_sw_shard') + gain({ silver: -80 }); }, { req: money(80), reqT: '需 80 錢' }),
-      OPT('e', '「墓裡的東西，官府說了算。」（動手奪下）', () => win(foe('盜墓賊', 4, 0.6, 'thug'), () => { lgSet('lgSwAt'); lgSet('lgSw', 1); return '你打翻了三個盜墓賊，把斷劍連同草蓆捲了走。其中一個爬著喊：「那劍有主！你拿不穩！」' + addItem('lg_sw_shard') + gain({ moral: -3, fame: 4 }); }, null)),
-      OPT('n', '「我只看看。」摸了摸斷口（悟性檢定）' + ODDS('int', 12), () => { const r = ROLLT('int', 12); return r.line + (r.ok ? '你指腹劃過斷口，竟沒有一點崩裂的痕跡——這不是被砍斷的，是被人用手生生折斷的。盜墓賊們一臉茫然。你付了二十錢，換走了斷劍。' + (lgSet('lgSwAt'), lgSet('lgSw', 1), addItem('lg_sw_shard') + gain({ silver: -20, int: 1 })) : '你什麼也沒看出來，只覺得劍涼得瘮人。你放下它走了。'); }, { req: money(20), reqT: '需 20 錢' }),
+      OPTF('e', '「墓裡的東西，官府說了算。」（動手奪下）', () => win(foe('盜墓賊', 4, 0.6, 'thug'), () => { lgSet('lgSwAt'); lgSet('lgSw', 1); return '你打翻了三個盜墓賊，把斷劍連同草蓆捲了走。其中一個爬著喊：「那劍有主！你拿不穩！」' + addItem('lg_sw_shard') + gain({ moral: -3, fame: 4 }); }, null)),
+      OPT('n', ODDS('「我只看看。」摸了摸斷口（悟性檢定）', 'int', 12), () => { const r = ROLLT('int', 12); return r.line + (r.ok ? '你指腹劃過斷口，竟沒有一點崩裂的痕跡——這不是被砍斷的，是被人用手生生折斷的。盜墓賊們一臉茫然。你付了二十錢，換走了斷劍。' + (lgSet('lgSwAt'), lgSet('lgSw', 1), addItem('lg_sw_shard') + gain({ silver: -20, int: 1 })) : '你什麼也沒看出來，只覺得劍涼得瘮人。你放下它走了。'); }, { req: money(20), reqT: '需 20 錢' }),
       OPT('n', '走開', () => '你繼續走自己的路。身後的爭吵聲，漸漸被風吹遠了。')] },
 
   { id: 'lg_sw2', type: '奇遇', title: '鐵匠爐前', ctx: ['city'], w: 40, art: 'city',
     cond: s => s.flags.lgSw === 1 && has('lg_sw_shard') && lgSince('lgSwAt') >= 40,
     text: '城西最老的鐵匠看了斷劍許久，把手心在鐵砧上拍了拍：「好鋼，是前朝百鍊的料。能重鑄，只是熔了以後，只夠打一把長劍，或是兩把短匕。」\n\n「長劍堂堂正正，可樹大招風。雙匕輕巧，一出手就是命。」他抬起眼：「你想要哪一種？一百錢工錢。」',
     choices: () => [
-      OPT('g', '重鑄成長劍（一百錢）', () => { addItem('lg_sw_shard', -1); lgSet('lgSw', 'long'); advance(4); return '七日爐火，老鐵匠一錘一錘地敲，叮噹聲響了整個西城。劍出爐的一刻，爐邊的鐵屑都靜了。' + LG('lg_sw_long') + gain({ silver: -100, fame: 5 }); }, { req: money(100), reqT: '需 100 錢' }),
-      OPT('n', '重鑄成雙匕（一百錢）', () => { addItem('lg_sw_shard', -1); lgSet('lgSw', 'dag'); advance(3); return '老鐵匠把斷劍熔成兩條細長的青水，倒進模裡。三日後，兩柄細薄的短匕躺在鐵砧上，像兩條青蛇。' + LG('lg_sw_dag') + gain({ silver: -100 }); }, { req: money(100), reqT: '需 100 錢' }),
-      OPT('n', '「我自己動手。」（身法檢定）' + ODDS('agi', 14), () => { const r = ROLLT('agi', 14); if (r.ok) { addItem('lg_sw_shard', -1); lgSet('lgSw', 'long'); return r.line + '你借了鐵匠的爐，守了三天三夜，竟真的把斷劍接了起來。老鐵匠看了半天：「後生，你這雙手，白白放著可惜。」' + LG('lg_sw_long') + gain({ agi: 1, fame: 5 }); } return r.line + '你把爐火燒得太旺，劍身差點燒穿。老鐵匠一把按住了你的手：「別毀了好料。」'; }),
+      OPT('g', '重鑄成長劍', () => { addItem('lg_sw_shard', -1); lgSet('lgSw', 'long'); advance(4); return '七日爐火，老鐵匠一錘一錘地敲，叮噹聲響了整個西城。劍出爐的一刻，爐邊的鐵屑都靜了。' + LG('lg_sw_long') + gain({ silver: -100, fame: 5 }); }, { req: money(100), reqT: '需 100 錢', need: '100 錢' }),
+      OPT('n', '重鑄成雙匕', () => { addItem('lg_sw_shard', -1); lgSet('lgSw', 'dag'); advance(3); return '老鐵匠把斷劍熔成兩條細長的青水，倒進模裡。三日後，兩柄細薄的短匕躺在鐵砧上，像兩條青蛇。' + LG('lg_sw_dag') + gain({ silver: -100 }); }, { req: money(100), reqT: '需 100 錢', need: '100 錢' }),
+      OPT('n', ODDS('「我自己動手。」（身法檢定）', 'agi', 14), () => { const r = ROLLT('agi', 14); if (r.ok) { addItem('lg_sw_shard', -1); lgSet('lgSw', 'long'); return r.line + '你借了鐵匠的爐，守了三天三夜，竟真的把斷劍接了起來。老鐵匠看了半天：「後生，你這雙手，白白放著可惜。」' + LG('lg_sw_long') + gain({ agi: 1, fame: 5 }); } return r.line + '你把爐火燒得太旺，劍身差點燒穿。老鐵匠一把按住了你的手：「別毀了好料。」'; }),
       OPT('n', '「我再想想。」', () => '老鐵匠擺擺手：「斷劍不會長腿跑。」')] },
 
   /* 四、羌女與弓 */
   { id: 'lg_bw1', type: '奇遇', title: '山道上的獵手', ctx: ['wild', 'travel'], w: 9, once: true, art: 'mountain',
     text: '山道轉彎處，一頭黑熊正人立而起，面前縮著一個羌人打扮的女子，小腿被捕獸夾咬著，滿地是血。她的長弓掉在三尺外，弓背上繫著幾根白色羽毛。\n\n她看見你，用生硬的漢話喊：「救我，弓給你！」',
     choices: () => [
-      OPT('g', '衝上去引開黑熊', () => win(foe('黑熊', 5, 0.65, 'beast'), () => { lgSet('lgBwAt'); lgSet('lgBw', 'saved'); return '黑熊負傷逃進林子。你撬開捕獸夾，用布條給她紮緊傷口。她躺在地上喘了很久，才用羌語說了一句什麼，然後指指自己的胸口，又指指你。' + gain({ moral: 6, fame: 8 }); }, () => { lgSet('lgBwAt'); lgSet('lgBw', 'saved'); return '你被熊掌拍飛，好在牠被女子拚命射出的最後一箭驚走了。她爬過來扶你，滿臉是淚。' + gain({ moral: 3 }); })),
+      OPTF('g', '衝上去引開黑熊', () => win(foe('黑熊', 5, 0.65, 'beast'), () => { lgSet('lgBwAt'); lgSet('lgBw', 'saved'); return '黑熊負傷逃進林子。你撬開捕獸夾，用布條給她紮緊傷口。她躺在地上喘了很久，才用羌語說了一句什麼，然後指指自己的胸口，又指指你。' + gain({ moral: 6, fame: 8 }); }, () => { lgSet('lgBwAt'); lgSet('lgBw', 'saved'); return '你被熊掌拍飛，好在牠被女子拚命射出的最後一箭驚走了。她爬過來扶你，滿臉是淚。' + gain({ moral: 3 }); })),
       OPT('e', '趁她動彈不得，撿起弓就走', () => { lgSet('lgBw', 'grab'); return '黑熊吼了一聲，轉身逃了。你撿起了那張長弓，女子在身後喊了一句你聽不懂的話，聲音嘶啞。' + addItem('lg_bw_grab') + autoGear('lg_bw_grab') + gain({ moral: -10 }); }),
       OPT('n', '遠遠射一箭驚走黑熊，再替她紮傷', () => { lgSet('lgBwAt'); lgSet('lgBw', 'saved'); return '你搭起自己的弓，一箭釘在黑熊腳前。黑熊哼了一聲退走了。你替她紮了傷口，她用羌語連連道謝。' + gain({ moral: 4, fame: 5 }); }, { req: () => curWt() === 'bow', reqT: '需要手持弓' }),
       OPT('n', '「官道不遠，自己爬出去。」', () => '你頭也不回地走了。身後傳來黑熊的咆哮，和一聲短促的尖叫。' + gain({ moral: -6 }))] },
@@ -140,7 +140,7 @@ EVENTS.push(
     text: '街角的鐵匠舖正在拆爐子。老鐵匠坐在門檻上，膝蓋上橫著一桿長槍，槍桿烏黑發亮，槍尖三寸，像一條盤著的蛇。\n\n「我兒子跑了，沒人接我的手藝，」他嘆氣，「這桿槍是我打的最後一桿。七探盤蛇槍，槍頭七個轉折，專破重甲。要價三百錢。」',
     choices: () => [
       OPT('g', '付三百錢買下', () => { lgSet('lgSp', 'bought'); return '老鐵匠數了錢，用袖子擦了擦槍桿，遞給你。「好好用它。」' + LG('lg_sp_snake') + gain({ silver: -300 }); }, { req: money(300), reqT: '需 300 錢' }),
-      OPT('n', '「沒那麼多錢。替您看三天爐，換這桿槍（力量檢定）」' + ODDS('str', 12), () => { const r = ROLLT('str', 12); if (!r.ok) return r.line + '你掄了半天錘，連一條直線都鍛不出來。老鐵匠搖搖頭：「你不是這塊料。」'; lgSet('lgSpAt'); lgSet('lgSp', 'work'); advance(3); return r.line + '三天，你掄大錘掄到雙臂發抖。第四天老鐵匠說：「我過幾個月回來，那時候看你還想不想要。槍，我給你留著。」'; }),
+      OPT('n', ODDS('「沒那麼多錢。替您看三天爐，換這桿槍（力量檢定）」', 'str', 12), () => { const r = ROLLT('str', 12); if (!r.ok) return r.line + '你掄了半天錘，連一條直線都鍛不出來。老鐵匠搖搖頭：「你不是這塊料。」'; lgSet('lgSpAt'); lgSet('lgSp', 'work'); advance(3); return r.line + '三天，你掄大錘掄到雙臂發抖。第四天老鐵匠說：「我過幾個月回來，那時候看你還想不想要。槍，我給你留著。」'; }),
       OPT('e', '搶了槍，趁他不備跑', () => { lgSet('lgSp', 'stolen'); return '你扛著槍跑出三條街，身後傳來老鐵匠沙啞的喊聲：「那是我的命啊！」' + addItem('lg_sp_snake') + autoGear('lg_sp_snake') + gain({ moral: -12, fame: -8 }); }),
       OPT('n', '走開', () => '你搖搖頭走了。身後響起鐵錘拆爐的聲音。')] },
 
@@ -167,7 +167,7 @@ EVENTS.push(
     choices: () => [
       OPT('g', '把刀還給舊部', () => { addItem('lg_dr_scroll', -1); lgSet('lgDr', 'returned'); return '兩個軍侯對著刀跪了下來，眼淚落在刀身上。三日後，他們送來一枚半邊虎符：「憑這個，到邊軍中不會有人為難你。」' + LG('lg_dr_tally') + gain({ moral: 8, fame: 15 }); }),
       OPT('e', '「它既然交給了我，我就留著。」', () => { addItem('lg_dr_scroll', -1); lgSet('lgDr', 'kept'); return '兩個軍侯對視一眼，一個黯然低頭，另一個握緊了拳。你收好刀，轉身時感到背後有兩道目光，像刀一樣沉。' + LG('lg_dr_blade') + gain({ moral: -8, fame: -10 }); }),
-      OPT('n', '「刀留一半給你們，我帶刀鞘就夠。」（魅力檢定）' + ODDS('cha', 13), () => { const r = ROLLT('cha', 13); addItem('lg_dr_scroll', -1); lgSet('lgDr', 'split'); return r.line + (r.ok ? '軍侯愣住了，隨後大笑：「有意思！」他們留下刀身，把刀鞘送你，還送了一塊虎符。' + addItem('lg_dr_tally') + autoGear('lg_dr_tally') + gain({ moral: 4, fame: 8, cha: 1 }) : '軍侯們臉色一變，抽出刀來。「你敢糊弄我們？」你賠了禮才被放走，刀被收回了。' + gain({ moral: -2, fame: -5 })); })] },
+      OPT('n', ODDS('「刀留一半給你們，我帶刀鞘就夠。」（魅力檢定）', 'cha', 13), () => { const r = ROLLT('cha', 13); addItem('lg_dr_scroll', -1); lgSet('lgDr', 'split'); return r.line + (r.ok ? '軍侯愣住了，隨後大笑：「有意思！」他們留下刀身，把刀鞘送你，還送了一塊虎符。' + addItem('lg_dr_tally') + autoGear('lg_dr_tally') + gain({ moral: 4, fame: 8, cha: 1 }) : '軍侯們臉色一變，抽出刀來。「你敢糊弄我們？」你賠了禮才被放走，刀被收回了。' + gain({ moral: -2, fame: -5 })); })] },
 );
 
 // 老將的刀：中間信物（避免新增裝備，只需要一個臨時物件）

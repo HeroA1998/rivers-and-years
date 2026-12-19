@@ -36,13 +36,13 @@ for (const id of Object.keys(GEAR_REQ)) {
 }
 
 /* ---------- 二、專屬選項 ---------- */
-const bReq = (stat, v) => ({ req: s => s.stats[stat] >= v, reqT: `需${STAT_N[stat]} ${v}` });
+const bReq = (stat, v) => ({ req: s => s.stats[stat] >= v, reqT: `需 ${STAT_N[stat]} ${v}`, need: `${STAT_N[stat]} ${v}` });
 // 給卡片加一個「能力夠才有」的選項。side：g 正派、e 反派、n 無視。ok = [結果文字, 獲得, 額外函式]
 const bCard = (cardId, side, stat, v, label, ok) => {
   const c = CARDS.find(x => x.id === cardId);
   if (!c) return;
   const mk = { g: $g, e: $e, n: $n }[side];
-  c.opts.push(mk(P(`${label}（${STAT_N[stat]} ${v}）`, ok, bReq(stat, v))));
+  c.opts.push(mk(P(label, ok, bReq(stat, v))));   // 門檻不寫進文字：need／reqT 交給畫面畫成膠囊
   addUnlock(stat, v, '選項「' + label.replace(/，.*$/, '') + '」');
 };
 

@@ -84,18 +84,18 @@ const forceOk = fn => {
   const wrap = (id, f) => { const e = EVENTS.find(x => x.id === id); if (!e) return; const arr = e.choices, orig = typeof arr === 'function' ? arr : () => arr; e.choices = s => f(orig(s).slice(), s); };
   const has_ = id => s => (s.inv[id] || 0) > 0;
   // 古井：繩子拴好，穩穩下井，不必檢定
-  wrap('hx_well', (c) => { c.push(OPT('n', '拴上麻繩，穩穩當當下井（麻繩）', () => forceOk(() => c[0].go(S)), { req: has_('rope'), reqT: '需要麻繩' })); return c; });
+  wrap('hx_well', (c) => { c.push(OPT('n', '拴上麻繩，穩穩當當下井', () => forceOk(() => c[0].go(S)), { req: has_('rope'), reqT: '需 麻繩', need: '麻繩' })); return c; });
   // 岔路：有繩子，山徑也走得穩
-  wrap('hx_fork', (c) => { c.push(OPT('n', '走山徑，用麻繩溜下陡坡（麻繩）', () => '你在崖邊拴好麻繩，一段一段溜了下去。比預計早到了一天，連手都沒磨破。' + (battleXp(40) || ''), { req: has_('rope'), reqT: '需要麻繩' })); return c; });
+  wrap('hx_fork', (c) => { c.push(OPT('n', '走山徑，用麻繩溜下陡坡', () => '你在崖邊拴好麻繩，一段一段溜了下去。比預計早到了一天，連手都沒磨破。' + (battleXp(40) || ''), { req: has_('rope'), reqT: '需 麻繩', need: '麻繩' })); return c; });
   // 蝗災：火把燒蝗
   wrap('hn_locust', (c) => { c.push(OPT('g', '點起火把，沿田埂放火驅蝗（用掉火把）', () => { addItem('torch', -1); return '你沿著田埂點起一道火牆，蝗蟲見火就散。村民跟著你把火線一路拉過去，最後幾畝地保住了。村長端來一碗稀粥，說這是全村今天唯一的一碗。' + gain({ moral: 4, fame: 5, qi: 1 }); }, { req: has_('torch'), reqT: '需要火把' })); return c; });
   // 古墓：鐵鎬撬開兵器架，不驚動銅人
-  wrap('a_tomb', (c) => { c.push(OPT('n', '用鐵鎬撬下兵器架上的寶物，避開銅人（鐵鎬）' + ODDS('agi', 12), () => { const r = ROLLT('agi', 12); if (!r.ok) return win(foe('守墓銅人', 8, 0.55, 'puppet'), () => { const id = atkArts().some(a => SKILLS[a].type === 'blade') ? 'w_blade3' : 'w_sword3'; return '銅人轟然倒地。你握住兵器，一股涼意直透掌心。' + addItem(id) + autoGear(id); }, null, { intro: r.line + '鐵鎬磕在石架上，「噹」的一聲！銅人的眼窩亮了起來。' }); const id = atkArts().some(a => SKILLS[a].type === 'blade') ? 'w_blade3' : 'w_sword3'; return r.line + '你貼著牆根摸到兵器架，鐵鎬卡進榫縫，一點一點把寶物撬了下來。銅人的紅光始終沒有亮起。' + addItem(id) + autoGear(id); }, { req: has_('pickaxe'), reqT: '需要鐵鎬' })); return c; });
+  wrap('a_tomb', (c) => { c.push(OPT('n', ODDS('用鐵鎬撬下兵器架上的寶物，避開銅人', 'agi', 12), () => { const r = ROLLT('agi', 12); if (!r.ok) return win(foe('守墓銅人', 8, 0.55, 'puppet'), () => { const id = atkArts().some(a => SKILLS[a].type === 'blade') ? 'w_blade3' : 'w_sword3'; return '銅人轟然倒地。你握住兵器，一股涼意直透掌心。' + addItem(id) + autoGear(id); }, null, { intro: r.line + '鐵鎬磕在石架上，「噹」的一聲！銅人的眼窩亮了起來。' }); const id = atkArts().some(a => SKILLS[a].type === 'blade') ? 'w_blade3' : 'w_sword3'; return r.line + '你貼著牆根摸到兵器架，鐵鎬卡進榫縫，一點一點把寶物撬了下來。銅人的紅光始終沒有亮起。' + addItem(id) + autoGear(id); }, { req: has_('pickaxe'), reqT: '需 鐵鎬', need: '鐵鎬' })); return c; });
   // 三碗猜珠：識謊，一眼看穿
-  wrap('hx_shells', (c) => { c.push(OPT('n', '你一眼看穿他的把戲（識謊）', () => forceOk(() => c[1].go(S)), { req: s => gearFx('lie') >= 1, reqT: '需要「識謊」（裝備銅鏡）' })); return c; });
+  wrap('hx_shells', (c) => { c.push(OPT('n', '你一眼看穿他的把戲', () => forceOk(() => c[1].go(S)), { req: s => gearFx('lie') >= 1, reqT: '需要「識謊」（裝備銅鏡）', need: '識謊' })); return c; });
 }
 {
   // 賭坊卡：識謊的人直接揭穿莊家
   const c = CARDS.find(x => x.id === 'c_gamble');
-  if (c) c.opts.push(Object.assign({}, c.opts[0], { t: '一眼看穿莊家的手法，當眾揭穿（識謊）', stat: undefined, dc: undefined, no: undefined, plain: true, s: 'g', req: s => gearFx('lie') >= 1, reqT: '需要「識謊」（裝備銅鏡）' }));
+  if (c) c.opts.push(Object.assign({}, c.opts[0], { t: '一眼看穿莊家的手法，當眾揭穿', stat: undefined, dc: undefined, no: undefined, plain: true, s: 'g', req: s => gearFx('lie') >= 1, reqT: '需要「識謊」（裝備銅鏡）', need: '識謊' }));
 }
