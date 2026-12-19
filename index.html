@@ -2008,6 +2008,7 @@ html,body{background:#D7C2A1;color:var(--ink)}
 .av-cell.on{border-color:#c9962e;box-shadow:0 0 0 2px #fff3c4}
 .av-cell small{position:absolute;left:0;right:0;bottom:0;padding:1px 0;text-align:center;font-size:11px;background:rgba(43,33,22,.7);color:#f7efe0}
 .sheet.lvup .lv-fx{display:block;margin-top:2px;font-size:12px;color:var(--seal,#8a4b2a)}
+.tray-motion{position:absolute;right:10px;top:10px;z-index:3;border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:6px 12px;background:rgba(0,0,0,.28);color:#fff;font:600 13px/1.2 'Noto Sans TC',sans-serif;cursor:pointer}
 </style>
 <div id="app"></div>
 <script>
@@ -2025,7 +2026,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 /* 江湖歲月錄 — 資料：地點、門派、武功、物品、人物 */
 'use strict';
 
-const VERSION = 'v11.2.1';
+const VERSION = 'v11.3.0';
 // 人物立繪：LinXueLian（linxuelian.itch.io）手繪素材，CC BY-SA 4.0，經合成與裁切
 const FACES = ['su', 'hua', 'li', 'gu', 'shen', 'qin', 'elder', 'boss', 'kid', 'pei', 'guojing', 'huangrong', 'yangkang', 'munianci', 'zhoubotong'];
 // 歷史人物頭像（來源與授權見 CREDITS.md，放在 assets/koei/，與 assets/chars/ 的授權分開）
@@ -6904,7 +6905,7 @@ const DIE3 = (function () {
     if (sp > 350) { const k = cl(sp * 0.9, 750, 1700) / sp; throwDie({ vx: v.x * k, vy: v.y * k }); }
     else throwDie(randomToss());                      // 點一下、或按住搖完原地放手：隨機甩出
   }
-  const liveTray = ev => { const t = ev.target && ev.target.closest && ev.target.closest('.tray.live'); return t && t === tray ? t : null; };
+  const liveTray = ev => { if (ev.target && ev.target.closest && ev.target.closest('.tray-motion')) return null; const t = ev.target && ev.target.closest && ev.target.closest('.tray.live'); return t && t === tray ? t : null; };
   document.addEventListener('pointerdown', ev => {
     const t = liveTray(ev);
     if (!t || (state !== 'idle' && state !== 'hold') || (ev.pointerType === 'mouse' && ev.button !== 0)) return;   // hold：上一次的放手事件遺失時，重新抓起
@@ -6933,7 +6934,48 @@ const DIE3 = (function () {
   });
   window.addEventListener('resize', () => { if (tray && tray.isConnected) { resize(); cssVars(); draw(); } });
 
+  // ---------- 搖手機擲骰 ----------
+  // 規則：只在骰盤待命（還沒擲）時有效；兩次夠猛的晃動在 0.7 秒內出現才算，走路、拿起手機不會誤觸。
+  // 甩出的方向與力道跟著晃動走。iOS 要先按一次「開啟搖手機擲骰」授權；Android 不用。
+  const MOTION_TH = 16, MOTION_GAP = 120, MOTION_WIN = 700, MOTION_COOL = 1500;   // 門檻 m/s²（猛搖約 20～40）
+  let motionOn = typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission !== 'function';
+  let motionPeaks = [], motionLast = 0, gPrev = null;
+  function onMotion(ev) {
+    if (!tray || !tray.classList.contains('live') || state !== 'idle' || hold) { motionPeaks.length = 0; gPrev = null; return; }
+    let ax, ay, az; const a = ev.acceleration;
+    if (a && a.x != null) { ax = a.x; ay = a.y; az = a.z; }
+    else {                                              // 沒有去除重力的資料：用相鄰兩次含重力的差
+      const g = ev.accelerationIncludingGravity; if (!g || g.x == null) return;
+      if (!gPrev) { gPrev = { x: g.x, y: g.y, z: g.z }; return; }
+      ax = g.x - gPrev.x; ay = g.y - gPrev.y; az = g.z - gPrev.z; gPrev = { x: g.x, y: g.y, z: g.z };
+    }
+    const mag = Math.hypot(ax, ay, az), now = performance.now();
+    if (mag < MOTION_TH || now - motionLast < MOTION_COOL) return;
+    const lastPk = motionPeaks[motionPeaks.length - 1];
+    if (lastPk && now - lastPk.t < MOTION_GAP) { if (mag > lastPk.mag) { lastPk.mag = mag; lastPk.ax = ax; lastPk.ay = ay; } return; }
+    motionPeaks.push({ t: now, mag, ax, ay });
+    motionPeaks = motionPeaks.filter(x => now - x.t <= MOTION_WIN);
+    if (motionPeaks.length < 2) return;
+    const best = motionPeaks.reduce((m, x) => (x.mag > m.mag ? x : m), motionPeaks[0]);
+    motionPeaks.length = 0; motionLast = now;
+    const sp = cl(best.mag * 45, 950, 1700), n = Math.hypot(best.ax, best.ay);
+    throwDie(n < 3 ? randomToss() : { vx: best.ax / n * sp, vy: -best.ay / n * sp });   // 螢幕 y 向下，與感應器 y 相反
+    if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) { /* 無震動 */ }
+  }
+  window.addEventListener('devicemotion', onMotion);
+  async function askMotion() {
+    try {
+      const r = await DeviceMotionEvent.requestPermission();
+      if (r === 'granted') motionOn = true;
+    } catch (e) { /* 使用者拒絕或不支援 */ }
+    if (typeof render === 'function') render();
+  }
+
   return {
+    // 搖手機擲骰：iOS 尚未授權時要顯示按鈕
+    needAsk() { return typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function' && !motionOn; },
+    shakeReady() { return motionOn; },
+    askMotion,
     // 離開戰鬥畫面：停掉動畫
     hide() {
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
@@ -7811,7 +7853,7 @@ function battleView(o) {
     dres = `<div class="dres"><b class="dres-n">${r}</b><div class="dres-t"><em>${tag}</em><strong>戰力 ${Math.round(o.mult * 100)}%</strong><small>${o.god ? '無敵・對手傷不了你' : `受傷 ${Math.round(o.take * 100)}%`}</small></div></div>`;
   }
   const trayIn = o.phase === 'roll'
-    ? `<i class="tray-ring"></i><div class="tray-tip">按住骰子搖一搖，甩出去<small>輕點也行</small></div>`
+    ? `<i class="tray-ring"></i><div class="tray-tip">按住骰子甩出去<small>輕點、${DIE3 && DIE3.shakeReady && DIE3.shakeReady() ? '搖手機' : '放手'}也行</small></div>${DIE3 && DIE3.needAsk && DIE3.needAsk() ? `<button type="button" class="tray-motion"${h(() => DIE3.askMotion())}>開啟搖手機擲骰</button>` : ''}`
     : dres;
   const PXI = (name, color, n) => `<span class="battle-ic" style="color:${color}">${ico(name)}</span>`;
   const ROLE_COL = { atk: '#C0453D', nei: '#2E8F7D', qing: '#C9A24A', sup: '#A8508A' };
