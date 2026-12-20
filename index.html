@@ -58,7 +58,7 @@ h1,h2,h3,h4,.story,.place,.lead,.log{font-family:var(--f-brush)}
 h1{font-size:clamp(32px,8vw,45px);line-height:1.3;letter-spacing:.07em}
 h2{font-size:clamp(23px,6vw,28px);line-height:1.35}
 h3{font-size:20px;line-height:1.45;font-weight:600;color:var(--ink)}
-h4{font-size:17px;color:var(--seal)}
+h4{font-size:17px;color:var(--c-teal-deep)}
 a{color:var(--jade)}
 small{line-height:1.5}
 .ver{font-size:11px;color:var(--ink2);text-align:center}
@@ -69,10 +69,6 @@ small{line-height:1.5}
 .story{font-size:17px;line-height:1.95;white-space:pre-line;overflow-wrap:anywhere}
 main{display:flex;flex-direction:column;gap:16px;flex:1;min-width:0}
 .group{display:flex;flex-direction:column;gap:12px}
-.group h3{padding:0 0 8px;border-bottom:1px solid var(--line)}
-.credits{padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
-.credits li{display:flex;flex-direction:column;overflow-wrap:anywhere}
-.credits span{font-size:12px;color:var(--ink2)}
 /* 高清通用元件 */
 .btn,.act,.opt,.pxbtn,.mv{background:var(--card);border:1px solid var(--line);border-radius:10px;
   color:var(--ink);box-shadow:0 2px 5px rgba(66,44,23,.045);transition:transform .14s ease,background-color .14s ease,border-color .14s ease}
@@ -89,23 +85,14 @@ main{display:flex;flex-direction:column;gap:16px;flex:1;min-width:0}
 .btn.on,.btn.mini.on{border-color:var(--jade);background:var(--soft-jade);color:var(--jade)}
 .btn.danger,.act.danger{background:var(--c-card);border:1.5px solid var(--c-bad);color:var(--c-bad);box-shadow:none}
 .act.danger b{color:var(--c-bad)}
-.act{text-align:left;min-height:64px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
-.act b{font:600 18px var(--f-brush)}
-.act small{font:13px var(--f-ui);color:var(--ink2)}
 .opt{display:flex;flex-direction:column;width:100%;text-align:left;gap:5px;padding:14px}
 .opt b{font:600 17px var(--f-brush);display:flex;gap:8px;justify-content:space-between}
 .opt b i{font:normal 12px var(--f-ui);color:var(--ink2)}
 .opt span{color:var(--ink2);font-size:13px}
 .opt.on{border-color:var(--jade);box-shadow:inset 0 0 0 1px var(--jade);background:var(--soft-jade)}
 .opt.sealed{border-style:dashed}
-.tag{display:inline-flex;align-items:center;align-self:flex-start;border:1px solid currentColor;
-  border-radius:5px;padding:4px 8px;font:600 11px/1.2 var(--f-ui);letter-spacing:.05em;white-space:nowrap}
-.tag.jade{color:var(--jade)}.tag.seal{color:var(--seal)}.tag.gold{color:#896A31}
-.tag.rose{color:var(--rose)}.tag.grey{color:var(--ink2)}
-.card,.stats>div,.codex div,.guide,.quest,.log,.paper-panel,.lvr,.insight,.slot{
+.stats>div,.codex div,.guide,.quest,.paper-panel,.lvr,.insight,.slot{
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 10px rgba(67,47,26,.045)}
-.card{padding:14px;display:flex;flex-direction:column;gap:8px;color:var(--ink2);font-size:14px;min-width:0}
-.card b{color:var(--ink);font:600 18px var(--f-brush)}
 .card-h{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
 .card-h .btn{margin-left:auto}
 .row-card{display:flex;flex-direction:row;align-items:center;gap:12px}
@@ -124,9 +111,6 @@ main{display:flex;flex-direction:column;gap:16px;flex:1;min-width:0}
 .ic.gearic{width:25px;height:25px}
 .lvrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:13px;color:var(--ink)}
 .lvrow em{font-size:12px;font-style:normal;color:var(--ink2)}
-.bar{display:inline-block;height:9px;min-width:46px;flex:1;overflow:hidden;border-radius:100px;background:#E7DFD1}
-.bar i{display:block;height:100%;background:var(--jade);border-radius:100px;transition:width .22s}
-.bar.xp i{background:var(--gold)}.bar.fav i{background:var(--rose)}
 .props{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:13px}
 .props b{font:600 13px var(--f-ui)}
 .moves .locked{opacity:.48}
@@ -222,10 +206,6 @@ svg.orb.off{opacity:.35}svg.orb.off path{fill:none}
 .quest small.rum b{color:var(--seal);font-weight:600}
 .quest small.rum.now{color:var(--seal)}
 .quest small.side{display:block;color:var(--ink2);font-size:13px}
-.log{list-style:none;display:flex;flex-direction:column;gap:9px;padding:15px;font:15px/1.7 var(--f-brush)}
-.log li{border-bottom:1px solid #E8E0D3;padding-bottom:8px}
-.log li:last-child{border-bottom:0;padding-bottom:0}
-.log time{display:block;color:var(--ink2);font:12px/1.4 var(--f-ui);margin-bottom:2px}
 .brief{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px}
 .brief summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;
   font:600 18px var(--f-brush);min-height:30px}
@@ -254,15 +234,9 @@ svg.orb.off{opacity:.35}svg.orb.off path{fill:none}
 .pick:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
 label.field{cursor:default}
 .create .stats{margin:5px 0 10px}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--card);
-  border:1px solid var(--line);border-radius:11px;overflow:hidden}
-.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.seg button{border:0;background:none;color:var(--ink2);padding:11px 5px;min-height:46px;font:600 15px var(--f-brush)}
-.seg button.on{background:var(--soft-jade);color:var(--jade);box-shadow:inset 0 -3px var(--jade)}
-.seg button+button{border-left:1px solid var(--line)}
 /* 對話、選項、設定、升級 */
 .veil{position:fixed;inset:0;z-index:20;display:flex;justify-content:center;align-items:flex-end;
-  background:rgba(34,28,22,.64);padding-top:env(safe-area-inset-top)}
+  background:var(--c-scrim);padding-top:env(safe-area-inset-top)}
 .sheet{display:flex;flex-direction:column;gap:12px;width:100%;max-width:680px;max-height:95dvh;
   overflow-y:auto;overscroll-behavior:contain;background:var(--paper);
   border:1px solid var(--line);border-radius:18px 18px 0 0;
@@ -279,9 +253,6 @@ label.field{cursor:default}
 .sheet.event .scene .place{display:none}
 .face.on-art{position:absolute;bottom:-5px;right:3%;height:105%;width:auto;max-width:52%;object-fit:contain;
   object-position:bottom;filter:drop-shadow(0 4px 10px rgba(36,26,15,.26));image-rendering:auto}
-.sheet.lvup{text-align:center}
-.sheet.lvup h2{color:var(--gold)}
-.sheet.lvup .pts{font-size:21px;color:var(--seal)}
 .lvrows{display:flex;flex-direction:column;gap:7px;text-align:left}
 .lvr{display:grid;grid-template-columns:minmax(0,1fr) 64px 56px;gap:8px;align-items:center;padding:9px}
 .lvr span{font:600 15px var(--f-brush)}
@@ -289,10 +260,7 @@ label.field{cursor:default}
 .lvr b{text-align:right;font:600 21px var(--f-brush)}
 .lvr b em{font:12px var(--f-ui);color:var(--jade);margin-left:3px}
 .btn.plus{font-size:22px;min-height:44px}
-.sheet.lvup .row{display:grid;grid-template-columns:1fr 1fr}
-.refnav{display:flex;flex-wrap:wrap;gap:7px}
 .help{display:flex;flex-direction:column;gap:8px}
-.help h4{margin-top:10px}
 .codex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .codex div{padding:9px 2px;display:flex;align-items:center;flex-direction:column}
 .codex b{font:600 14px var(--f-brush)}
@@ -808,87 +776,6 @@ label.field{cursor:default}
   .dock2 .tray.r20.landed:not(.shown)::after,.dock2 .tray.r1.landed:not(.shown){animation:none}
 }
 
-/* v14 背包：參考手遊的裝備與背包——道具詳情卡＋深褐撕紙背包面板＋方格物品欄。只影響背包分頁。 */
-.bk-card, .bk-panel { --bk-ink: #4A4236; }
-/* 詳情卡：羊皮紙、撕邊 */
-.bk-card { position: relative; margin: 0 0 12px; padding: 14px 14px 12px; color: var(--bk-ink); border: 3px solid #B9A67E; border-radius: 4px;
-  background: radial-gradient(120% 90% at 50% 0, #F3ECDA, #E8DFC8); box-shadow: inset 0 0 0 2px #F7F1E1, 0 3px 8px rgba(60,40,20,.25);
-  clip-path: polygon(0 3px, 4% 0, 12% 2px, 24% 0, 38% 3px, 52% 0, 66% 2px, 80% 0, 92% 3px, 100% 1px, 100% calc(100% - 3px), 94% 100%, 82% calc(100% - 2px), 68% 100%, 52% calc(100% - 3px), 36% 100%, 22% calc(100% - 2px), 8% 100%, 0 calc(100% - 3px)); }
-.bk-idle { min-height: 96px; display: flex; align-items: center; justify-content: center; text-align: center; color: #8A7C66; font: 15px var(--f-reading, serif); }
-.bk-head { display: flex; align-items: center; gap: 12px; padding-bottom: 8px; border-bottom: 2px solid rgba(138,124,102,.35); }
-.bk-big { width: 64px; height: 64px; flex: none; display: flex; align-items: center; justify-content: center; border: 3px solid #5B4F3F; background: #6E6455; border-radius: 3px; }
-.bk-big .bk-ico { width: 40px; height: 40px; }
-.bk-title { flex: 1; min-width: 0; text-align: center; }
-.bk-title h3 { margin: 0; font: 600 22px/1.25 var(--f-reading, serif); color: var(--bk-ink); letter-spacing: .06em; }
-.bk-title h3 em { margin-left: 8px; padding: 1px 8px; font: 600 12px var(--f-ui, sans-serif); font-style: normal; color: #fff; background: #4E8C6E; border-radius: 3px; vertical-align: middle; }
-.bk-kind { display: block; margin-top: 2px; font: 13px var(--f-ui, sans-serif); color: #8A7C66; text-align: right; }
-.bk-main { display: flex; align-items: baseline; justify-content: center; gap: 8px; padding: 10px 0 2px; font: 18px var(--f-reading, serif); }
-.bk-main b { font-weight: 600; color: #3B342A; } .bk-main small { font: 13px var(--f-ui, sans-serif); color: #8A7C66; }
-.bk-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 6px 0 2px; }
-.bk-chip { padding: 2px 10px; font: 600 14px var(--f-ui, sans-serif); color: #3B6E55; background: rgba(78,140,110,.14); border: 1px solid rgba(78,140,110,.4); border-radius: 3px; }
-.bk-chip.warn { color: #8A5A1E; background: rgba(176,130,40,.14); border-color: rgba(176,130,40,.45); } .bk-chip.bad { color: #A8433C; background: rgba(168,67,60,.12); border-color: rgba(168,67,60,.45); }
-.bk-trait { display: flex; align-items: flex-start; gap: 8px; margin: 8px 4px 0; padding: 8px 10px; background: rgba(176,130,40,.10); border-left: 4px solid #C9A24A; }
-.bk-tico { width: 22px; height: 22px; flex: none; color: #B08A3E; } .bk-trait p { margin: 0; font: 14px/1.6 var(--f-ui, sans-serif); color: #4A4236; }
-.bk-desc { margin: 8px 4px 0; text-align: center; font: 15px/1.7 var(--f-reading, serif); color: #6B6050; }
-.bk-price { margin: 10px 0 8px; text-align: center; font: 14px var(--f-ui, sans-serif); color: #7A6E5A; }
-.bk-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.bk-btn { min-height: 44px; font: 600 17px var(--f-reading, serif); color: #5A5042; background: linear-gradient(180deg, #E9DFC6, #D9CCAC); border: 2px solid #B9A67E; border-radius: 3px; box-shadow: inset 0 1px 0 rgba(255,255,255,.6); }
-.bk-btn:active { transform: translateY(2px); filter: brightness(.95); }
-
-/* 背包面板：深褐色、橘色撕紙邊 */
-.bk-panel { padding: 14px 10px 14px; color: #F0E4D0; background: linear-gradient(180deg, #43281A, #2E1B10); border: 3px solid #C86F28;
-  box-shadow: inset 0 0 0 2px #5A3622, inset 0 0 18px rgba(0,0,0,.45), 0 4px 10px rgba(60,30,10,.35);
-  clip-path: polygon(0 6px, 3% 0, 9% 5px, 17% 1px, 27% 6px, 40% 0, 55% 5px, 68% 1px, 80% 6px, 92% 0, 100% 5px, 100% calc(100% - 6px), 95% 100%, 84% calc(100% - 5px), 70% 100%, 56% calc(100% - 6px), 41% 100%, 27% calc(100% - 5px), 13% 100%, 4% calc(100% - 6px), 0 calc(100% - 3px)); }
-.bk-top { display: grid; grid-template-columns: minmax(0, 1.15fr) repeat(5, minmax(0, 1fr)); gap: 6px; }
-.bk-top > * { min-width: 0; }
-.bk-sum span { white-space: nowrap; }
-.bk-sum { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 4px 6px; background: #20202C; border: 2px solid #55586B; border-radius: 3px; }
-.bk-sum span { display: flex; align-items: center; gap: 5px; font: 600 14px var(--f-ui, sans-serif); color: #E8E4D8; } .bk-sum .bk-sico { width: 16px; height: 16px; color: #C9D3E0; }
-.bk-cell { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 0; background: #1D2233; border: 2px solid #3A4058; border-radius: 3px; box-shadow: inset 0 0 8px rgba(0,0,0,.55); color: #C9D3E0; }
-.bk-cell .bk-ico { width: 62%; height: 62%; }
-.bk-cell small { position: absolute; right: 3px; bottom: 1px; font: 700 12px var(--f-ui, sans-serif); color: #fff; text-shadow: 0 1px 0 #000, 1px 0 0 #000, -1px 0 0 #000; }
-.bk-eq { border-color: #C9A24A; background: #232A40; } .bk-cell.on { outline: 3px solid #F2D27A; outline-offset: -1px; }
-.bk-empty { border-style: dashed; color: #4B5270; background: #181C2A; } .bk-ghost { width: 52%; height: 52%; opacity: .45; }
-.bk-slotn { left: 0; right: 0; bottom: 2px !important; text-align: center; font: 11px var(--f-ui, sans-serif) !important; color: #7C84A5 !important; text-shadow: none !important; }
-.bk-blank { background: #1A1613; border-color: #2E2620; box-shadow: none; }
-.bk-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0; padding: 6px; background: #20202C; border: 2px solid #3A4058; border-radius: 3px; }
-.bk-stat { display: flex; align-items: center; gap: 4px; font: 600 14px var(--f-ui, sans-serif); color: #EADFC8; min-width: 0; } .bk-stat small { display: none; }
-.bk-stat .bk-sico { width: 18px; height: 18px; flex: none; color: #E0884A; } .bk-stat:nth-child(2) .bk-sico { color: #E05A4A; } .bk-stat:nth-child(3) .bk-sico { color: #6FA0D0; } .bk-stat:nth-child(4) .bk-sico { color: #E0B84A; }
-.bk-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-/* 物品圖示依類別上色 */
-.bk-weapon { color: #CFD8E3; } .bk-off { color: #B7C4D4; } .bk-armor { color: #D8C9A8; } .bk-acc { color: #E8C45A; } .bk-relic { color: #D9A0E0; }
-.bk-med, .bk-tonic { color: #E5736A; } .bk-manual { color: #8FD0A8; } .bk-gift, .bk-misc { color: #E0B07A; }
-.bk-big.bk-weapon, .bk-big.bk-off { color: #E8EEF5; } .bk-big { color: #EFE3C8; }
-@media (max-width: 380px) { .bk-title h3 { font-size: 19px; } .bk-top { gap: 4px; } }
-
-/* v15 武功：沿用背包的參考版型（詳情卡＋深褐面板＋方格），顏色依武功類別區分。只影響武功分頁。 */
-.sk-cell .bk-ico { color: #EFE3C8; }
-.sk-atk .bk-ico, .sk-atk.bk-big { color: #F2B49E; }
-.sk-nei .bk-ico, .sk-nei.bk-big { color: #9FD8C2; }
-.sk-qing .bk-ico, .sk-qing.bk-big { color: #A9C7EC; }
-.sk-sup .bk-ico, .sk-sup.bk-big { color: #E9C6E0; }
-.sk-atk { box-shadow: inset 0 0 0 1px rgba(224,88,74,.35), inset 0 0 8px rgba(0,0,0,.55); }
-.sk-nei { box-shadow: inset 0 0 0 1px rgba(78,140,110,.4), inset 0 0 8px rgba(0,0,0,.55); }
-.sk-qing { box-shadow: inset 0 0 0 1px rgba(111,160,208,.4), inset 0 0 8px rgba(0,0,0,.55); }
-.sk-sup { box-shadow: inset 0 0 0 1px rgba(192,120,170,.4), inset 0 0 8px rgba(0,0,0,.55); }
-.sk-cell small { font-variant-numeric: tabular-nums; }
-.sk-card .bk-title h3 { font-size: 21px; }
-.sk-lv { display: flex; align-items: center; gap: 8px; justify-content: center; padding: 6px 0 2px; font: 14px var(--f-ui, sans-serif); color: #6B6050; }
-.sk-lv em { font-style: normal; color: #B08A3E; font-weight: 600; }
-.sk-bar { position: relative; flex: 1; max-width: 240px; height: 10px; background: #D9CCAC; border: 2px solid #B9A67E; border-radius: 2px; overflow: hidden; }
-.sk-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #D6A032, #F5D77C); }
-.sk-moves { margin: 8px 0 0; display: flex; flex-direction: column; gap: 6px; }
-.sk-row { display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: rgba(176,130,40,.08); border-left: 3px solid #C9A24A; font: 15px var(--f-reading, serif); color: #3B342A; }
-.sk-row span { font-weight: 600; }
-.sk-row small { margin-left: auto; font: 13px var(--f-ui, sans-serif); color: #7A6E5A; white-space: nowrap; }
-.sk-row em.sk-fx { font: 600 12px var(--f-ui, sans-serif); font-style: normal; color: #fff; background: #A8433C; padding: 1px 6px; border-radius: 3px; }
-.sk-row.locked { opacity: .5; border-left-color: #B9A67E; }
-.sk-panel { --bk-ink: #F0E4D0; }
-.sk-combo { margin: 10px 4px 0; text-align: center; font: 14px var(--f-ui, sans-serif); color: #F2D27A; }
-.sk-panel .bk-stat { min-width: 0; overflow: hidden; }
-.sk-panel .bk-stat b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
-
-
 /* v17 事件頁：隱藏標題上方的「身世 · 臨安城 · 日期」一行，只留事件名稱。 */
 #app[data-page="world"] .event-reader .story-heading .story-chapter{display:none!important}
 
@@ -981,7 +868,6 @@ label.field{cursor:default}
 .av-cell img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .av-cell.on{border-color:#c9962e;box-shadow:0 0 0 2px #fff3c4}
 .av-cell small{position:absolute;left:0;right:0;bottom:0;padding:1px 0;text-align:center;font-size:11px;background:rgba(43,33,22,.7);color:#f7efe0}
-.sheet.lvup .lv-fx{display:block;margin-top:2px;font-size:12px;color:var(--seal,#8a4b2a)}
 .tray-motion{position:absolute;right:10px;top:10px;z-index:3;border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:6px 12px;background:rgba(0,0,0,.28);color:#fff;font:600 13px/1.2 'Noto Sans TC',sans-serif;cursor:pointer}
 /* ==================================================================
    v12 UI — batch 1（江湖卡牌）：頂部狀態列、底部導覽、資源膠囊、頁面底色與故事卡。
@@ -1129,14 +1015,14 @@ label.field{cursor:default}
 #app[data-page="world"] .choice-badge.is-mid{background:var(--c-amber);color:var(--c-ink)}
 #app[data-page="world"] .choice-badge.is-lo{background:var(--c-bad)}
 #app[data-page="world"] .choice-badge.is-fight{background:var(--c-fight);font-family:var(--f-text);letter-spacing:.08em}
-/* 門檻膠囊：上鎖時「🔒 需 根骨 14」，已達到時「臂力 13 ✓」 */
-#app[data-page="world"] .choice-chip{
+/* 門檻膠囊：上鎖時「🔒 需 根骨 14」，已達到時「臂力 13 ✓」（事件選項與行囊的物品詳情共用） */
+.choice-chip{
   display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:3px 11px;border-radius:var(--r-pill);
   font:700 var(--fs-xs)/1.25 var(--f-text);white-space:nowrap;
 }
-#app[data-page="world"] .choice-chip.is-locked{background:var(--c-locked-chip-bg);color:var(--c-locked-chip-ink);box-shadow:0 0 0 1px rgba(210,65,60,.22)}
-#app[data-page="world"] .choice-chip.is-met{background:var(--c-teal-soft);color:var(--c-teal-deep)}
-#app[data-page="world"] .choice-chip .lock-ic{
+.choice-chip.is-locked{background:var(--c-locked-chip-bg);color:var(--c-locked-chip-ink);box-shadow:0 0 0 1px rgba(210,65,60,.22)}
+.choice-chip.is-met{background:var(--c-teal-soft);color:var(--c-teal-deep)}
+.choice-chip .lock-ic{
   width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
 }
 /* 上鎖：文字只出現一次，灰底深灰字（不再半透明）；不顯示成功率 */
@@ -1267,6 +1153,291 @@ label.field{cursor:default}
 .slotcard.is-lead .row .btn.primary{min-height:52px;padding:0 22px}
 .cloudnote{max-width:30em;margin:0 auto;font:400 var(--fs-xs)/1.6 var(--f-text);color:var(--c-ink2);text-align:center}
 .bkbox{width:100%;min-height:150px;padding:10px;border:1px solid var(--c-line);border-radius:var(--r-sm);background:var(--c-card);color:var(--c-ink);font:12px/1.5 monospace;word-break:break-all}
+/* ==================================================================
+   v12 UI — batch 3（江湖卡牌）：升級視窗、人物頁、行囊、參考與設定、通用卡片／標籤／進度條。
+   取代：舊的升級表（置中、紅字提示）、v14 深褐撕紙背包與 v15 武功面板（武功分頁已併入人物頁，
+   樣式已刪除）、gear.js 動態注入的深色「搭配效果」、三欄的 .seg、舊 .card/.tag/.bar/.log/.act。
+   尺寸一律寫死，不用 aspect-ratio；按鈕至少 44px。
+================================================================== */
+
+/* ---- 通用：卡片、標籤、進度條、清單、行動卡 ---- */
+.card{
+  display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-4);
+  background:var(--c-card);border:0;border-radius:var(--r-lg);box-shadow:var(--sh-card);
+  color:var(--c-ink2);font:400 var(--fs-sm)/1.65 var(--f-text);
+}
+.card b{color:var(--c-ink);font:700 var(--fs-lg)/1.35 var(--f-text)}
+.card.row-card{flex-direction:row;align-items:center;gap:var(--sp-3)}
+.artic,.itemic{background:var(--c-surface);border:0;box-shadow:inset 0 0 0 1px var(--c-line);border-radius:var(--r-sm);color:var(--c-teal)}
+.card.equipped{box-shadow:0 0 0 2px var(--c-teal-soft),var(--sh-card);background:var(--c-card)}
+.card.tier-3{background:linear-gradient(135deg,#FFFFFF,var(--c-orange-soft));box-shadow:0 0 0 1px #EBC9A4,var(--sh-card)}
+.group h3{padding:0;border:0;font:700 var(--fs-lg)/1.35 var(--f-text);color:var(--c-ink)}
+.tag{
+  display:inline-flex;align-items:center;align-self:flex-start;min-height:24px;padding:2px 10px;
+  border:0;border-radius:var(--r-pill);background:var(--c-track);color:var(--c-ink2);
+  font:700 var(--fs-xs)/1.3 var(--f-text);letter-spacing:.02em;white-space:nowrap;
+}
+.tag.jade{background:var(--c-teal-soft);color:var(--c-teal-deep)}
+.tag.seal{background:var(--c-bad-soft);color:#A92D29}
+.tag.gold{background:var(--c-orange-soft);color:#8A4A0F}
+.tag.rose{background:#F8E4EC;color:#8E3D63}
+.tag.grey{background:var(--c-track);color:var(--c-ink2)}
+.bar{display:inline-block;flex:1;min-width:46px;height:8px;overflow:hidden;border-radius:var(--r-pill);background:var(--c-track)}
+.bar i{display:block;height:100%;border-radius:var(--r-pill);background:var(--c-teal);transition:width .22s}
+.bar.xp i{background:var(--c-xp)}
+.bar.fav i{background:var(--c-life)}
+.lvrow{gap:var(--sp-2);font:400 var(--fs-sm)/1.4 var(--f-text);color:var(--c-ink)}
+.lvrow em{font:700 var(--fs-xs)/1 var(--f-num);color:var(--c-ink2)}
+.log{
+  list-style:none;margin:0;display:flex;flex-direction:column;gap:0;padding:var(--sp-1) var(--sp-4);
+  background:var(--c-card);border:0;border-radius:var(--r-lg);box-shadow:var(--sh-card);
+  font:400 var(--fs-body)/1.7 var(--f-text);color:var(--c-ink);
+}
+.log li{padding:var(--sp-3) 0;border-bottom:1px solid var(--c-line)}
+.log li:last-child{border-bottom:0}
+.log time{display:block;margin-bottom:2px;font:400 var(--fs-xs)/1.4 var(--f-text);color:var(--c-ink2)}
+.act{
+  display:flex;flex-direction:column;gap:2px;min-height:64px;padding:var(--sp-3) var(--sp-4);text-align:left;
+  background:var(--c-card);border:0;border-radius:var(--r-lg);box-shadow:var(--sh-card);color:var(--c-ink);
+}
+.act b{font:700 var(--fs-lg)/1.35 var(--f-text)}
+.act small{font:400 var(--fs-sm)/1.45 var(--f-text);color:var(--c-ink2)}
+.act.danger{box-shadow:inset 0 0 0 1.5px var(--c-bad)}
+.act.danger small{color:var(--c-ink2)}
+.act:hover:not(:disabled),.act.danger:hover:not(:disabled){border:0}
+.credits{list-style:none;margin:0;padding:var(--sp-1) var(--sp-4);display:flex;flex-direction:column;
+  background:var(--c-card);border-radius:var(--r-lg);box-shadow:var(--sh-card)}
+.credits li{display:flex;flex-direction:column;padding:var(--sp-2) 0;border-bottom:1px solid var(--c-line);overflow-wrap:anywhere;font:400 var(--fs-sm)/1.5 var(--f-text)}
+.credits li:last-child{border-bottom:0}
+.credits span{font:400 var(--fs-xs)/1.4 var(--f-text);color:var(--c-ink2)}
+
+/* ---- 分段切換（人物：狀態／人脈；商人：買／賣）：一顆白色膠囊，選中的實心青綠 ---- */
+.seg{display:flex;gap:4px;padding:4px;margin:0;background:var(--c-card);border:0;border-radius:var(--r-lg);box-shadow:var(--sh-card)}
+.seg button{
+  flex:1 1 0;min-width:0;min-height:44px;padding:8px;border:0;border-radius:var(--r-md);
+  background:none;box-shadow:none;color:var(--c-ink2);font:700 var(--fs-body)/1.2 var(--f-text);
+}
+.seg button.on{background:var(--c-teal);color:var(--c-on-teal)}
+
+/* ---- 升級視窗：頭尾固定，只有六項能力捲動 ---- */
+.sheet.lvup{
+  gap:0;padding:0;overflow:hidden;border:0;border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--c-bg);
+  max-height:calc(100dvh - 12px - env(safe-area-inset-top));
+}
+/* 清單裡的每一列都不可被壓扁（列有 min-height，flex 預設會把它壓到 72px 以下的內容高度） */
+.lv-list>*{flex-shrink:0}
+.sheet.lvup>.lv-list{
+  flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  display:flex;flex-direction:column;gap:var(--sp-2);
+  padding:var(--sp-3) max(var(--sp-4),env(safe-area-inset-right)) var(--sp-3) max(var(--sp-4),env(safe-area-inset-left));
+}
+.lv-head{padding:var(--sp-5) max(var(--sp-4),env(safe-area-inset-right)) var(--sp-3) max(var(--sp-4),env(safe-area-inset-left));
+  background:var(--c-card);box-shadow:0 1px 0 var(--c-line)}
+.lv-top{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2)}
+.lv-top h2{font:700 var(--fs-h)/1.3 var(--f-text);color:var(--c-ink)}
+.lv-badge{padding:2px 10px;border-radius:var(--r-pill);background:var(--c-teal-soft);color:var(--c-teal-deep);font:700 13px/1.5 var(--f-num);white-space:nowrap}
+.lv-left{margin-left:auto;display:inline-flex;align-items:baseline;gap:6px;font:400 var(--fs-sm)/1 var(--f-text);color:var(--c-ink2);white-space:nowrap}
+.lv-left b{font:700 30px/1 var(--f-num);font-variant-numeric:tabular-nums;color:var(--c-orange)}
+.lv-note{margin-top:6px;font:400 var(--fs-sm)/1.55 var(--f-text);color:var(--c-ink2)}
+.lv-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto 52px;grid-template-areas:"name val btn" "fx fx fx";
+  align-items:center;column-gap:var(--sp-3);row-gap:var(--sp-2);min-height:72px;
+  padding:var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);background:var(--c-card);border-radius:var(--r-lg);box-shadow:var(--sh-card);
+}
+.lv-row.is-up{box-shadow:0 0 0 2px var(--c-teal),var(--sh-card)}
+.lv-name{grid-area:name;display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;min-width:0}
+.lv-name .lv-ic{width:24px;height:24px;color:var(--c-teal)}
+.lv-name b{font:700 var(--fs-lg)/1.3 var(--f-text);color:var(--c-ink)}
+.lv-name small{flex-basis:100%;padding-left:30px;font:400 var(--fs-xs)/1.4 var(--f-text);color:var(--c-ink2)}
+.lv-val{grid-area:val;display:flex;align-items:center;gap:6px}
+.lv-val b{font:700 30px/1 var(--f-num);font-variant-numeric:tabular-nums;color:var(--c-ink)}
+.lv-val em{padding:4px 8px;border-radius:var(--r-pill);background:var(--c-teal);color:var(--c-on-teal);font:700 var(--fs-xs)/1 var(--f-num);font-style:normal}
+.lv-plus{
+  grid-area:btn;display:grid;place-items:center;width:52px;height:52px;padding:0;margin:0;
+  border:0;border-radius:50%;background:var(--c-teal);color:var(--c-on-teal);box-shadow:var(--sh-primary);
+}
+.lv-plus svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.lv-plus:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--c-teal-deep)}
+.lv-plus:disabled{opacity:1;background:var(--c-disabled-bg);color:var(--c-disabled-ink);box-shadow:none}
+.lv-plus:focus-visible{outline:3px solid var(--c-teal);outline-offset:3px}
+.lv-fx{
+  grid-area:fx;display:flex;align-items:flex-start;gap:6px;padding:6px 10px;border-radius:var(--r-sm);
+  background:var(--c-teal-soft);color:var(--c-teal-deep);font:400 14px/1.5 var(--f-text);overflow-wrap:anywhere;
+}
+.lv-fx .lock-ic{width:14px;height:14px;flex:none;margin-top:3px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lv-fx.is-cap{background:var(--c-orange-soft);color:#8A4A0F;font-weight:700}
+.lv-fx.is-done{background:var(--c-surface);color:var(--c-ink2)}
+.lv-foot{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--sp-3);
+  padding:var(--sp-3) max(var(--sp-4),env(safe-area-inset-right)) calc(var(--sp-3) + env(safe-area-inset-bottom)) max(var(--sp-4),env(safe-area-inset-left));
+  background:var(--c-card);box-shadow:0 -1px 0 var(--c-line);
+}
+.lv-foot .btn.big{min-height:52px;border-radius:var(--r-md);font:700 var(--fs-lg)/1.2 var(--f-text)}
+.lv-foot .btn.big:not(.primary){background:var(--c-surface);border:0;box-shadow:none;color:var(--c-ink)}
+.lv-foot .btn.primary:disabled{opacity:1;background:var(--c-disabled-bg);border-color:var(--c-disabled-bg);color:var(--c-disabled-ink);box-shadow:none}
+@media (min-width:760px){.sheet.lvup{max-height:90dvh;border-radius:var(--r-xl)}}
+
+/* ---- 人物頁 ---- */
+#app[data-page="me"] main>*+*{margin-top:var(--sp-3)}
+.me-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
+.me-stat{display:flex;flex-direction:column;gap:2px;min-width:0;padding:var(--sp-3);background:var(--c-card);border-radius:var(--r-lg);box-shadow:var(--sh-card)}
+.me-stat-h{display:flex;align-items:center;gap:5px;font:700 var(--fs-sm)/1.3 var(--f-text);color:var(--c-ink)}
+.me-stat-h .ic{width:18px;height:18px;color:var(--c-teal)}
+.me-stat>b{margin:2px 0;font:700 30px/1.15 var(--f-num);font-variant-numeric:tabular-nums;color:var(--c-ink)}
+#app[data-page="me"] .me-stat small{font:400 var(--fs-xs)/1.45 var(--f-text);color:var(--c-ink2)}
+#app[data-page="me"] .me-stat small.me-stat-src{font-family:var(--f-num)}
+.me-stat-src span{display:inline-block}
+.me-card{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-4);background:var(--c-card);border-radius:var(--r-lg);box-shadow:var(--sh-card)}
+.me-vitals{gap:var(--sp-2)}
+.me-vitals .icorow>span:first-child{min-width:2em;font:700 var(--fs-body)/1 var(--f-text);color:var(--c-ink)}
+.me-vitals .icorow em{margin-left:auto;font:700 var(--fs-sm)/1 var(--f-num);font-style:normal;color:var(--c-ink2)}
+.me-h{display:flex;align-items:center;gap:var(--sp-2);font:700 var(--fs-lg)/1.3 var(--f-text);color:var(--c-ink)}
+.me-facts{display:flex;flex-direction:column;gap:6px;margin:0}
+.me-facts>div{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:var(--sp-3);align-items:baseline}
+.me-facts dt{font:400 var(--fs-sm)/1.5 var(--f-text);color:var(--c-ink2)}
+.me-facts dd{margin:0;font:400 var(--fs-body)/1.5 var(--f-text);color:var(--c-ink);overflow-wrap:anywhere}
+.me-power{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
+.me-power>div{display:flex;flex-direction:column;min-width:0;padding:8px 12px;border-radius:var(--r-sm);background:var(--c-surface)}
+.me-power span{font:400 var(--fs-xs)/1.4 var(--f-text);color:var(--c-ink2)}
+.me-power b{font:700 22px/1.2 var(--f-num);font-variant-numeric:tabular-nums;color:var(--c-ink)}
+.tr-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.tr-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:var(--sp-3);align-items:start}
+.tr-tag{display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:2px 4px;border-radius:var(--r-pill);
+  background:var(--c-surface);color:var(--c-ink2);font:700 var(--fs-xs)/1.2 var(--f-text);white-space:nowrap}
+.tr-row>div{display:flex;flex-direction:column;min-width:0}
+.tr-row b{font:700 var(--fs-body)/1.45 var(--f-text);color:var(--c-ink)}
+.tr-row>div>span{font:400 var(--fs-sm)/1.55 var(--f-text);color:var(--c-ink2);overflow-wrap:anywhere}
+#app[data-page="me"] .tr-row small{margin-top:2px;font:400 var(--fs-xs)/1.5 var(--f-text);color:var(--c-ink2)}
+.tr-row.is-trait .tr-tag{background:var(--c-orange-soft);color:#8A4A0F}
+.tr-row.is-got .tr-tag{background:var(--c-teal-soft);color:var(--c-teal-deep)}
+.tr-row.is-next .tr-tag{background:var(--c-card);color:var(--c-ink);box-shadow:inset 0 0 0 1.5px var(--c-line-strong)}
+.tr-row.is-bad .tr-tag{background:var(--c-bad-soft);color:#A92D29}
+.tr-row.is-bad b{color:#A92D29}
+.tr-bonus{padding-top:var(--sp-3);border-top:1px solid var(--c-line)}
+.tr-bonus.is-collapsed .tr-row.more{display:none}
+.tr-more{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-6px 0 -8px;padding:0 4px;
+  border:0;background:none;box-shadow:none;color:var(--c-teal-deep);font:700 var(--fs-sm)/1 var(--f-text)}
+.tr-more::after{content:"⌄";font-size:16px}
+.tr-more[aria-expanded="true"]::after{content:"⌃"}
+#app[data-page="me"] main>.note{padding:0 var(--sp-1);font:400 var(--fs-xs)/1.6 var(--f-text);color:var(--c-ink2)}
+#app[data-page="me"] .group{padding:var(--sp-4);background:var(--c-card);border-radius:var(--r-lg);box-shadow:var(--sh-card);gap:var(--sp-2)}
+#app[data-page="me"] .group .desc{font:400 var(--fs-body)/1.6 var(--f-text);color:var(--c-ink)}
+
+/* ---- 行囊：白卡、虛線空格、有名字的物品格、底部詳情面板 ---- */
+.bag-card{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-4);background:var(--c-card);border-radius:var(--r-lg);box-shadow:var(--sh-card)}
+.bk-sum{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);font:400 var(--fs-sm)/1.3 var(--f-text);color:var(--c-ink2)}
+.bk-sum>span{display:inline-flex;align-items:center;gap:6px}
+.bk-sum b{font:700 var(--fs-lg)/1 var(--f-num);font-variant-numeric:tabular-nums;color:var(--c-ink)}
+.bk-sico{width:18px;height:18px;color:var(--c-orange)}
+.bk-sico.is-def{color:var(--c-teal)}
+.bk-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px var(--sp-2);margin:var(--sp-1) 0 0;font:700 var(--fs-body)/1.3 var(--f-text);color:var(--c-ink)}
+#app[data-page="bag"] .bk-h small{font:400 var(--fs-xs)/1.3 var(--f-text);color:var(--c-ink2)}
+.bk-slots,.bk-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-2)}
+.bk-cell{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  min-width:0;height:88px;margin:0;padding:6px 3px;border:0;border-radius:var(--r-md);
+  background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);color:var(--c-ink);font:inherit;
+}
+.bk-slots .bk-cell{height:84px}
+.bk-icw{position:relative;display:block;flex:none;width:32px;height:32px}
+.bk-cell .bk-ico{display:block;width:32px;height:32px}
+.bk-n{position:absolute;top:-7px;right:-12px;min-width:20px;height:20px;padding:0 5px;border-radius:var(--r-pill);
+  background:var(--c-ink);color:#fff;font:700 12px/20px var(--f-num);text-align:center}
+/* 名字最多兩行，長名（百煉青鋼劍）不被截斷 */
+.bk-nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;overflow:hidden;text-align:center;word-break:break-all;font:400 var(--fs-xs)/1.25 var(--f-text);color:var(--c-ink)}
+.bk-cell.bk-eq{background:var(--c-card);box-shadow:inset 0 0 0 1.5px var(--c-line-strong)}
+.bk-cell.bk-hand{box-shadow:inset 0 0 0 2.5px var(--c-orange)}
+.bk-cell.on{background:var(--c-teal-soft);box-shadow:inset 0 0 0 2.5px var(--c-teal)}
+.bk-cell.bk-hand.on{box-shadow:inset 0 0 0 2.5px var(--c-orange),0 0 0 3px var(--c-teal)}
+.bk-cell:focus-visible{outline:3px solid var(--c-teal);outline-offset:2px}
+.bk-cell.bk-empty{background:transparent;box-shadow:none;border:2px dashed var(--c-line-strong)}
+.bk-cell.bk-empty.is-two{border-style:dotted;background:var(--c-surface)}
+.bk-slotn{font:400 var(--fs-xs)/1.2 var(--f-text);color:var(--c-ink2)}
+.bk-none{padding:var(--sp-3);border-radius:var(--r-md);background:var(--c-surface);font:400 var(--fs-sm)/1.5 var(--f-text);color:var(--c-ink2);text-align:center}
+/* 物品圖示依類別上色（白底上的深色） */
+.bk-weapon .bk-ico{color:#46637F}.bk-off .bk-ico{color:#5A6E8C}.bk-armor .bk-ico{color:#7E6236}
+.bk-acc .bk-ico{color:#A9741A}.bk-relic .bk-ico{color:#83489A}
+.bk-med .bk-ico,.bk-tonic .bk-ico,.bk-buff .bk-ico{color:#C2403A}
+.bk-manual .bk-ico,.bk-page .bk-ico{color:#2A7E58}.bk-gift .bk-ico,.bk-misc .bk-ico{color:#A8622A}
+.bk-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2)}
+.bk-stat{display:flex;flex-direction:column;gap:2px;min-width:0;padding:8px 10px;border-radius:var(--r-sm);background:var(--c-surface)}
+.bk-stat span{font:400 var(--fs-xs)/1.3 var(--f-text);color:var(--c-ink2)}
+.bk-stat b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 var(--fs-body)/1.2 var(--f-num);font-variant-numeric:tabular-nums;color:var(--c-ink)}
+/* 搭配效果：左側青綠細條的提示框 */
+.bk-bonus{padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);background:var(--c-surface);box-shadow:inset 4px 0 0 var(--c-teal);
+  font:400 var(--fs-sm)/1.6 var(--f-text);color:var(--c-ink)}
+.bk-bonus b{display:block;margin-bottom:2px;font:700 var(--fs-body)/1.4 var(--f-text);color:var(--c-ink)}
+.bk-bonus ul{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none}
+.bk-bonus li.on{font-weight:700;color:var(--c-teal-deep)}
+.bk-bonus li.next{color:var(--c-ink2)}
+.bk-prep{padding:var(--sp-2) var(--sp-3);border-radius:var(--r-sm);background:var(--c-orange-soft);font:400 var(--fs-sm)/1.55 var(--f-text);color:#6E3A0C}
+/* 物品詳情：底部導覽正上方的面板（在版面流裡，不蓋住導覽；底部安全區由導覽處理） */
+.bk-sheet{
+  position:relative;z-index:12;flex:none;display:flex;flex-direction:column;box-sizing:border-box;width:100%;
+  max-height:min(56dvh,480px);margin:0;
+  padding:var(--sp-4) max(var(--sp-4),env(safe-area-inset-right)) var(--sp-3) max(var(--sp-4),env(safe-area-inset-left));
+  background:var(--c-card);border-radius:var(--r-xl) var(--r-xl) 0 0;box-shadow:0 -8px 24px rgba(31,42,48,.16);
+  animation:bkUp .2s ease-out;
+}
+@keyframes bkUp{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+.bk-sheet+.bnav.live{border-radius:0;box-shadow:0 -1px 0 var(--c-line)}
+.bk-sheet .bk-head{flex:none;display:flex;align-items:center;gap:var(--sp-3)}
+.bk-big{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:var(--r-md);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line)}
+.bk-big .bk-ico{width:36px;height:36px}
+.bk-title{flex:1;min-width:0}
+.bk-title h3{font:700 var(--fs-h)/1.3 var(--f-text);color:var(--c-ink);overflow-wrap:anywhere}
+.bk-title h3 small{font:400 var(--fs-sm)/1 var(--f-num);color:var(--c-ink2)}
+.bk-title p{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:2px}
+.bk-kind{font:400 var(--fs-sm)/1.4 var(--f-text);color:var(--c-ink2)}
+.bk-on{padding:1px 10px;border-radius:var(--r-pill);background:var(--c-teal);color:var(--c-on-teal);font:700 var(--fs-xs)/1.6 var(--f-text)}
+.bk-x{flex:none;align-self:flex-start;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--c-surface);color:var(--c-ink2)}
+.bk-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.bk-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3) 0 var(--sp-2)}
+.bk-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--sp-2);font:400 var(--fs-body)/1.5 var(--f-text);color:var(--c-ink)}
+.bk-main b{font:700 var(--fs-lg)/1.35 var(--f-text)}
+.bk-main small{font:400 var(--fs-sm)/1.4 var(--f-text);color:var(--c-ink2)}
+.bk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.bk-chip{display:inline-flex;align-items:center;min-height:28px;padding:3px 11px;border-radius:var(--r-pill);
+  background:var(--c-teal-soft);color:var(--c-teal-deep);font:700 var(--fs-xs)/1.25 var(--f-text);white-space:nowrap}
+.bk-chip.is-tag{background:var(--c-orange-soft);color:#8A4A0F}
+.bk-trait{display:flex;align-items:flex-start;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-sm);background:var(--c-surface);
+  font:400 var(--fs-sm)/1.6 var(--f-text);color:var(--c-ink)}
+.bk-tico{flex:none;width:18px;height:18px;margin-top:3px;color:var(--c-amber)}
+.bk-desc{font:400 var(--fs-sm)/1.65 var(--f-text);color:var(--c-ink2)}
+.bk-price{font:400 var(--fs-sm)/1.4 var(--f-text);color:var(--c-ink2)}
+.bk-acts{flex:none;display:flex;gap:var(--sp-2);padding-top:var(--sp-2);border-top:1px solid var(--c-line)}
+.bk-acts .btn{flex:1 1 0;min-width:0;min-height:50px;padding:8px 10px;border-radius:var(--r-md);font:700 var(--fs-body)/1.2 var(--f-text)}
+.bk-acts .btn:not(.primary):not(.secondary){background:var(--c-surface);border:0;box-shadow:none;color:var(--c-ink)}
+@media (max-width:359px){
+  .bag-card{padding:var(--sp-3)}
+  .bk-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bk-slots{gap:6px}
+  .bk-stat{padding:8px 7px}
+  .bk-stat b{font-size:var(--fs-sm)}
+}
+@media (max-height:700px){.bk-sheet{max-height:50dvh}}
+
+/* ---- 參考：返回＋五分頁排成 3×2；內容沿用通用卡片與清單 ---- */
+.refnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
+.refnav .btn.mini{min-width:0;min-height:44px;padding:6px 4px;border:0;border-radius:var(--r-md);background:var(--c-card);box-shadow:var(--sh-card);
+  color:var(--c-ink);font:700 var(--fs-sm)/1.2 var(--f-text);white-space:nowrap}
+.refnav .btn.mini.on{background:var(--c-teal);color:var(--c-on-teal)}
+.refnav .btn.ref-back{background:transparent;box-shadow:inset 0 0 0 1.5px var(--c-line-strong);color:var(--c-ink2)}
+.ref-body{display:flex;flex-direction:column;gap:var(--sp-3)}
+.ref-body h4{margin-top:var(--sp-2);font:700 var(--fs-lg)/1.35 var(--f-text);color:var(--c-ink)}
+.ref-body .desc{font:400 var(--fs-sm)/1.65 var(--f-text);color:var(--c-ink2)}
+.ref-body .log b{font-weight:700}
+.help{padding:var(--sp-2) var(--sp-4) var(--sp-4);background:var(--c-card);border-radius:var(--r-lg);box-shadow:var(--sh-card)}
+.help h4{margin-top:var(--sp-3);padding-left:10px;box-shadow:inset 3px 0 0 var(--c-teal);font:700 var(--fs-body)/1.4 var(--f-text);color:var(--c-ink)}
+.help p{font:400 var(--fs-body)/1.75 var(--f-text);color:var(--c-ink)}
+
+/* ---- 設定：一般項目在上，「無法復原」另成一組 ---- */
+.sheet-h h2{font:700 var(--fs-h)/1.3 var(--f-text);color:var(--c-ink)}
+.sheet-h .btn.mini{min-height:44px;padding:0 16px;border:0;border-radius:var(--r-pill);background:var(--c-card);box-shadow:var(--sh-card);color:var(--c-ink);font:700 var(--fs-sm)/1 var(--f-text)}
+.setlist{gap:var(--sp-3)}
+.set-danger{margin-top:var(--sp-2);padding-top:var(--sp-3);border-top:1px solid var(--c-line)}
+.set-h{font:700 var(--fs-sm)/1.4 var(--f-text);color:var(--c-bad);letter-spacing:.04em}
 </style>
 <div id="app"></div>
 <script>
@@ -2399,12 +2570,20 @@ function handleResult(r) {
 function closeEvent() { UI.ov = null; pump(true); }
 /* 升級配點 */
 /* 升級預覽：這項能力接下來會解鎖什麼（資料在 han_builds.js 的 BUILD_UNLOCKS） */
-function lvNext(k) {
-  const list = (typeof BUILD_UNLOCKS !== 'undefined' && BUILD_UNLOCKS[k]) || [], cur = S.stats[k];
+// 回傳 { v 門檻, gap 還差幾點, names 解鎖內容 } ；全部開放時 { done: true }；沒有資料時 null
+function lvNextParts(k, extra = 0) {   // extra：升級視窗裡還沒確認的點數
+  const list = (typeof BUILD_UNLOCKS !== 'undefined' && BUILD_UNLOCKS[k]) || [], cur = S.stats[k] + extra;
   const above = list.filter(u => u.v > cur).sort((x, y) => x.v - y.v);
-  if (!above.length) return list.length ? '目前的內容已經全部開放' : '';
+  if (!above.length) return list.length ? { done: true } : null;
   const v = above[0].v, names = [...new Set(above.filter(u => u.v === v).map(u => u.t))];
-  return `${STAT_N[k]} ${v}（還差 ${v - cur}）解鎖：${names.slice(0, 2).join('、')}${names.length > 2 ? ` 等 ${names.length} 項` : ''}`;
+  return { v, gap: v - cur, names };
+}
+const lvNames = names => `${names.slice(0, 2).join('、')}${names.length > 2 ? ` 等 ${names.length} 項` : ''}`;
+function lvNext(k) {
+  const p = lvNextParts(k);
+  if (!p) return '';
+  if (p.done) return '目前的內容已經全部開放';
+  return `${STAT_N[k]} ${p.v}（還差 ${p.gap}）解鎖：${lvNames(p.names)}`;
 }
 function lvAdd(k) { const o = UI.ov, used = Object.values(o.add).reduce((a, b) => a + b, 0); if (used >= S.pts || S.base[k] + (o.add[k] || 0) >= STAT_MAX) return; o.add[k] = (o.add[k] || 0) + 1; render(); }
 function lvReset() { UI.ov.add = {}; render(); }
@@ -6326,6 +6505,8 @@ function render() {
   const root = document.getElementById('app');
   const sc = document.querySelector('.sheet');
   const keep = sc && UI.ov && UI.ov.k === 'menu' ? sc.scrollTop : 0;
+  // 標了 data-keep 的捲動區（升級清單、行囊、人物頁）重繪後捲回原處，按「＋」或點物品不會跳回頂端
+  const kept = [...document.querySelectorAll('[data-keep]')].map(el => [el.dataset.keep, el.scrollTop]);
   let html = SCREENS[UI.screen]();
   // 事件內容直接呈現在江湖頁，不再以全螢幕彈窗覆蓋故事。
   if (UI.ov && UI.ov.k !== 'event') html += overlay();
@@ -6346,6 +6527,10 @@ function render() {
   document.querySelectorAll('canvas[data-battle-bg]').forEach(c => paintBattleBg(c, c.dataset.battleBg, c.dataset.seed));
   const bl = document.querySelector('.blog:not(.recap)'); if (bl) bl.scrollTop = bl.scrollHeight;
   const ns = document.querySelector('.sheet'); if (ns && keep) ns.scrollTop = keep;
+  kept.forEach(([k, t]) => { const el = document.querySelector(`[data-keep="${k}"]`); if (el && t) el.scrollTop = t; });
+  // 行囊：詳情面板打開後，選中的格子若被擋到就捲進可見範圍
+  const pickedCell = UI.screen === 'game' && UI.tab === 'bag' && document.querySelector('.bk-sheet') && document.querySelector('.bag-card .bk-cell.on');
+  if (pickedCell) pickedCell.scrollIntoView({ block: 'nearest' });
   activateStoryAnimation(root);
 }
 
@@ -6404,7 +6589,8 @@ const SCREENS = {
     </div>`;
     return `${gameHud(false)}
       ${resources}
-      <main id="main-content">${TABS[UI.tab]()}</main>
+      <main id="main-content"${UI.tab === 'bag' || UI.tab === 'me' ? ` data-keep="main-${UI.tab === 'me' ? 'me-' + (UI.sub || 'status') : 'bag'}"` : ''}>${TABS[UI.tab]()}</main>
+      ${UI.tab === 'bag' ? bagSheet() : ''}
       ${gameNav(UI.tab, true)}`;
   },
   end() {
@@ -6480,11 +6666,68 @@ function eraOptions(c) {
   for (const e of ERAS) if (e.y > SEAL_YEAR) out.push(Object.assign({}, e, { sealed: true }));
   return out;
 }
+const bagSelId = () => UI.bagSel && ITEMS[UI.bagSel] && (S.inv[UI.bagSel] || GEAR_SLOTS.some(x => S[x[0]] === UI.bagSel)) ? UI.bagSel : null;
+const bkKindCls = k => 'bk-' + (k || 'misc');
+const bkKindName = it => it.kind === 'weapon' ? (it.hand === 2 ? '雙手' : '單手') + ' ' + TYPE_N[it.wt]
+  : { armor: '護甲', acc: '飾品', off: '副手', relic: '奇物', med: '藥品', buff: '戰前藥', tonic: '補品', page: '心得', manual: '兵器圖譜', gift: '禮物' }[it.kind] || '物品';
+// 需求膠囊：沒達到「🔒 需 臂力 11」，達到了「臂力 11 ✓」（與事件選項的上鎖標籤同一套樣式）
+const reqChips = it => Object.keys(it.req || {}).map(k => S.stats[k] >= it.req[k]
+  ? `<span class="choice-chip is-met">${STAT_N[k]} ${it.req[k]} ✓</span>`
+  : `<span class="choice-chip is-locked">${LOCK_SVG}<span>需 ${STAT_N[k]} ${it.req[k]}</span></span>`).join('');
+// 行囊的物品詳情：固定在底部導覽上方的面板；行囊照樣可以捲動、點別的物品
+function bagSheet() {
+  const sel = bagSelId();
+  if (!sel) return '';
+  const it = ITEMS[sel], eqd = GEAR_SLOTS.some(x => S[x[0]] === sel), close = () => { UI.bagSel = null; render(); };
+  const main = it.kind === 'weapon' ? '<b>威力 ' + it.atk + '</b><small>' + ATK_TN[ATK_T[it.wt]] + '擊・看' + STAT_N[it.stat || ART_ST[it.wt]] + '</small>'
+    : it.kind === 'armor' ? '<b>防禦 ' + it.def + '</b>'
+    : ['med', 'tonic', 'buff', 'page', 'gift'].includes(it.kind) ? '<span>' + esc(it.d || '') + '</span>' : it.kind === 'manual' ? '<b>可習得「' + esc(techName(it.skill)) + '」</b>' : '';
+  const stats = Object.keys(it.st || {}).map(k => '<span class="bk-chip">' + esc(STAT_N[k]) + (it.st[k] > 0 ? ' +' : ' ') + it.st[k] + '</span>').join('');
+  const gtl = GEAR_KIND[it.kind] ? gearTagList(it) : [], sub = eqd && it.kind === 'weapon' && S.weapon !== sel;
+  const chips = stats + reqChips(it) + gtl.map(t => '<span class="bk-chip is-tag">' + esc(t) + '</span>').join('');
+  const lab = { med: '服用', buff: '備戰', tonic: '服用', page: '研讀', manual: '研讀', weapon: '裝備', off: '裝備', armor: '穿上', acc: '戴上', relic: '佩帶' }[it.kind];
+  const desc = it.d && (GEAR_KIND[it.kind] || !['med', 'tonic', 'buff', 'page', 'gift'].includes(it.kind)) ? it.d : '';
+  return '<section class="bk-sheet" role="region" aria-label="物品詳情：' + esc(it.n) + '">' +
+    '<div class="bk-head"><span class="bk-big ' + bkKindCls(it.kind) + '">' + ico(itemIc(it), 'bk-ico') + '</span>' +
+      '<div class="bk-title"><h3>' + esc(it.n) + (S.inv[sel] > 1 ? '<small> ×' + S.inv[sel] + '</small>' : '') + '</h3>' +
+      '<p><span class="bk-kind">' + esc(bkKindName(it)) + '</span>' + (eqd ? '<span class="bk-on">' + (sub ? '副兵器' : '使用中') + '</span>' : '') + '</p></div>' +
+      '<button type="button" class="bk-x" aria-label="關閉物品詳情"' + h(close) + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+    '<div class="bk-body">' +
+      (main ? '<p class="bk-main">' + main + '</p>' : '') +
+      (chips ? '<div class="bk-chips">' + chips + '</div>' : '') +
+      (it.fx && it.fx.d ? '<p class="bk-trait">' + ico('star', 'bk-tico') + '<span>' + esc(it.fx.d) + '</span></p>' : '') +
+      (sub ? '<p class="bk-desc">副兵器：只加能力值與詞條。設為主手才會用它出招。</p>' : '') +
+      (desc ? '<p class="bk-desc">' + esc(desc) + '</p>' : '') +
+      '<p class="bk-price">' + (it.price ? '收購價：' + sellPrice(sel) + ' 錢' : '無價之寶') + '</p>' +
+    '</div>' +
+    '<div class="bk-acts">' +
+      (sub ? B('設為主手', () => { const m = setMainGear(sel); UI.bagSel = null; save(); toastRender(m); }, 'secondary') : '') +
+      (lab ? B(eqd ? '卸下' : lab, () => { UI.bagSel = null; useItem(sel); }, eqd ? 'secondary' : 'primary') : '') +
+      B('取消', close, '') + '</div></section>';
+}
+// 人物頁「特質與加成」：特質一律顯示；里程碑、雙屬性組合、快要得到的加成與過低懲罰排成短列
+function traitRows() {
+  const traits = (typeof traitList === 'function' ? traitList() : []).map(id => {
+    const t = TRAITS[id];
+    return `<li class="tr-row is-trait"><span class="tr-tag">特質</span><div><b>${esc(t.n)}</b><span>${esc(t.d)}</span>${t.to ? `<small>覺醒條件：${esc(t.needT)}（覺醒為「${esc(TRAITS[t.to].n)}」）</small>` : ''}</div></li>`;
+  }).join('') || '<li class="tr-row is-trait"><span class="tr-tag">特質</span><div><b>無</b></div></li>';
+  const ms = typeof milestoneData === 'function' ? milestoneData() : { got: [], next: [] };
+  const cb = typeof comboData === 'function' ? comboData() : { got: [], next: [], bad: [] };
+  const row = (cls, tag, name, d) => `<li class="tr-row ${cls}"><span class="tr-tag">${tag}</span><div><b>${name}</b><span>${d}</span></div></li>`;
+  const next = ms.next.map(t => ({ gap: t.gap, html: row('is-next', `差 ${t.gap}`, `「${esc(t.n)}」`, `${STAT_N[t.k]}到 ${t.at}：${esc(t.d)}`) }))
+    .concat(cb.next.map(c => ({ gap: c.gap, html: row('is-next', `差 ${c.gap}`, `「${esc(c.n)}」`, `${STAT_N[c.a]}、${STAT_N[c.b]}都到 ${c.at}：${esc(c.d)}`) })))
+    .sort((a, b) => a.gap - b.gap).map(x => x.html);
+  const rows = cb.bad.map(f => row('is-bad', '過低', `${STAT_N[f.k]}過低`, esc(f.d)))
+    .concat(ms.got.map(t => row('is-got', '已得', esc(t.n), `能力里程碑・${STAT_N[t.k]} ${t.at}：${esc(t.d)}`)))
+    .concat(cb.got.map(c => row('is-got', '已得', esc(c.n), `雙屬性組合・${STAT_N[c.a]}＋${STAT_N[c.b]} 皆 ${c.at}：${esc(c.d)}`)))
+    .concat(next);
+  return { traits, rows };
+}
 const SUBS = [['status', '狀態'], ['people', '人脈']];
 const TABS = {
   me() {
     const sub = SUBS.some(x => x[0] === UI.sub) ? UI.sub : 'status';
-    return `<div class="seg">${SUBS.map(x => `<button type="button" class="${sub === x[0] ? 'on' : ''}"${h(() => { UI.sub = x[0]; render(); window.scrollTo(0, 0); })}>${x[1]}</button>`).join('')}</div>` + TABS[sub]();
+    return `<div class="seg" role="group" aria-label="人物分頁">${SUBS.map(x => `<button type="button" class="${sub === x[0] ? 'on' : ''}" aria-pressed="${sub === x[0]}"${h(() => { UI.sub = x[0]; render(); window.scrollTo(0, 0); })}>${x[1]}</button>`).join('')}</div>` + TABS[sub]();
   },
   world() {
     // 每個事件都在同一個閱讀區呈現。情節結果的「繼續」由
@@ -6508,15 +6751,33 @@ const TABS = {
     </section>`;
   },
   status() {
-    return `<section class="group"><h3>${esc(S.name)}・Lv ${S.lv}</h3>
-      <p class="desc">${S.gender}・${S.birth || S.origin}・${cnNum(age())}歲${S.gen > 1 ? `・第${cnNum(S.gen)}代（承${esc(S.legacyFrom)}遺澤）` : ''}<br>
-      稱號：${fameTitle()}　心性：${moralName()}（${S.moral}）<br>
-      出身行頭：${clsName()}　戰績：${S.wins} 勝 ${S.losses} 負<br>
-      戰力 ${Math.round(power())}　閃避 ${Math.round(pDodge())}　防禦 ${Math.round(pDef())}</p>
-      <div class="icorow big"><span>命</span><span class="ico">${hearts()}</span></div><div class="icorow big"><span>氣</span><span class="ico">${orbs(S.qi, qiMax())}</span></div>
-      <p class="desc">${traitHtml()}</p>
-      <div class="stats">${Object.keys(STAT_N).map(k => `<div><span>${ico(k)}${STAT_N[k]}</span><b>${S.stats[k]}</b><small>本身 ${S.base[k]}${S.bonus[k] ? `　裝備 +${S.bonus[k]}` : ''}<br>${STAT_D[k]}</small></div>`).join('')}</div>
-      <p class="desc">能力值只會因為特質、升級配點、故事中的遭遇，以及裝備的兵刃、護甲與飾品而改變。</p></section>`;
+    // 順序：六項能力 → 命／氣 → 人物資料 → 特質與加成（長的提示收成清單，超過三行可展開）
+    const statCard = k => `<div class="me-stat"><span class="me-stat-h">${ico(k)}${STAT_N[k]}</span><b>${S.stats[k]}</b>
+      <small class="me-stat-src"><span>本身 ${S.base[k]}</span>${S.bonus[k] ? `<span>／裝備 ${S.bonus[k] > 0 ? '+' : ''}${S.bonus[k]}</span>` : ''}</small><small class="me-stat-d">${STAT_D[k]}</small></div>`;
+    const fact = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+    const tr = traitRows();
+    const more = tr.rows.length - 3, open = !!UI.meMore;
+    return `<section class="me-stats" aria-label="能力">${Object.keys(STAT_N).map(statCard).join('')}</section>
+      <section class="me-card me-vitals" aria-label="命與氣">
+        <div class="icorow big"><span>命</span><span class="ico">${hearts()}</span><em>${S.life}/${lifeMax()}</em></div>
+        <div class="icorow big"><span>氣</span><span class="ico">${orbs(S.qi, qiMax())}</span><em>${S.qi}/${qiMax()}</em></div>
+      </section>
+      <section class="me-card">
+        <h3 class="me-h">${esc(S.name)}<span class="hud-level">Lv ${S.lv}</span></h3>
+        <dl class="me-facts">
+          ${fact('出身', `${S.gender}・${S.birth || S.origin}・${cnNum(age())}歲${S.gen > 1 ? `・第${cnNum(S.gen)}代（承${esc(S.legacyFrom)}遺澤）` : ''}`)}
+          ${fact('稱號', fameTitle())}${fact('心性', `${moralName()}（${S.moral}）`)}
+          ${fact('行頭', clsName())}${fact('戰績', `${S.wins} 勝 ${S.losses} 負`)}
+        </dl>
+        <div class="me-power"><div><span>戰力</span><b>${Math.round(power())}</b></div><div><span>閃避</span><b>${Math.round(pDodge())}</b></div><div><span>防禦</span><b>${Math.round(pDef())}</b></div></div>
+      </section>
+      <section class="me-card me-traits">
+        <h3 class="me-h">特質與加成</h3>
+        <ul class="tr-list">${tr.traits}</ul>
+        ${tr.rows.length ? `<ul class="tr-list tr-bonus${open ? '' : ' is-collapsed'}" id="tr-bonus">${tr.rows.map((r, i) => i >= 3 ? r.replace('<li class="tr-row', '<li class="tr-row more') : r).join('')}</ul>
+        ${more > 0 ? `<button type="button" class="tr-more" aria-expanded="${open}" aria-controls="tr-bonus"${h(() => { UI.meMore = !open; render(); })}>${open ? '收起' : `展開（還有 ${more} 項）`}</button>` : ''}` : ''}
+      </section>
+      <p class="note">能力值只會因為特質、升級配點、故事中的遭遇，以及裝備的兵刃、護甲與飾品而改變。</p>`;
   },
   skill() {
     // 參考背包的版型：上方武功詳情卡，下方深褐面板（摘要、五格武學、狀態條、武功方格）
@@ -6580,60 +6841,38 @@ const TABS = {
       (cb ? '<p class="sk-combo">兵器配合：' + esc(cb.n) + '，威力 +' + Math.round(cb.mul * 100 - 100) + '%</p>' : '') + '</section>';
   },
   bag() {
-    // 參考手遊的背包：上方道具詳情卡、深褐色背包面板（總覽＋裝備欄＋屬性條＋物品格）
-    const sel = UI.bagSel && ITEMS[UI.bagSel] && (S.inv[UI.bagSel] || GEAR_SLOTS.some(x => S[x[0]] === UI.bagSel)) ? UI.bagSel : null;
-    const kindName = it => it.kind === 'weapon' ? (it.hand === 2 ? '雙手' : '單手') + ' ' + TYPE_N[it.wt]
-      : { armor: '護甲', acc: '飾品', off: '副手', relic: '奇物', med: '藥品', buff: '戰前藥', tonic: '補品', page: '心得', manual: '兵器圖譜', gift: '禮物' }[it.kind] || '物品';
-    const stClass = k => 'bk-' + (k || 'misc');
-    const cell = (id, extra, fn, badge) => '<button type="button" class="bk-cell ' + stClass(ITEMS[id].kind) + (extra || '') + '"' + h(fn) + ' aria-label="' + esc(ITEMS[id].n) + '">' +
-      ico(itemIc(ITEMS[id]), 'bk-ico') + (badge > 1 ? '<small>' + badge + '</small>' : '') + '</button>';
-    const pick = (id) => () => { UI.bagSel = UI.bagSel === id ? null : id; render(); };
+    // 行囊：一張白卡（戰力／防禦、五格裝備、四項數值、搭配效果、物品格）；點物品後詳情從底部滑出（bagSheet）
+    const sel = bagSelId();
+    const cell = (id, extra, fn, badge) => '<button type="button" class="bk-cell ' + bkKindCls(ITEMS[id].kind) + (extra || '') + '"' + h(fn) +
+      ' aria-label="' + esc(ITEMS[id].n) + (badge > 1 ? ' ×' + badge : '') + '" aria-pressed="' + (sel === id) + '">' +
+      '<span class="bk-icw">' + ico(itemIc(ITEMS[id]), 'bk-ico') + (badge > 1 ? '<small class="bk-n">' + badge + '</small>' : '') + '</span>' +
+      '<span class="bk-nm">' + esc(ITEMS[id].n) + '</span></button>';
+    const pick = id => () => { UI.bagSel = UI.bagSel === id ? null : id; render(); };
 
-    // 詳情卡
-    let card;
-    if (sel) {
-      const it = ITEMS[sel], eqd = GEAR_SLOTS.some(x => S[x[0]] === sel);
-      const main = it.kind === 'weapon' ? '<b>威力 ' + it.atk + '</b><small>' + ATK_TN[ATK_T[it.wt]] + '擊・看' + STAT_N[it.stat || ART_ST[it.wt]] + '</small>'
-        : it.kind === 'armor' ? '<b>防禦 ' + it.def + '</b>'
-        : ['med', 'tonic', 'buff', 'page', 'gift'].includes(it.kind) ? '<b>' + esc(it.d || '') + '</b>' : it.kind === 'manual' ? '<b>可習得「' + esc(techName(it.skill)) + '」</b>' : '';
-      const stats = Object.keys(it.st || {}).map(k => '<span class="bk-chip">' + esc(STAT_N[k]) + (it.st[k] > 0 ? ' +' : ' ') + it.st[k] + '</span>').join('');
-      const req = it.req ? '<span class="bk-chip warn' + (reqOk(it) ? '' : ' bad') + '">' + esc(reqText(it)) + '</span>' : '';
-      const trait = it.fx && it.fx.d ? '<div class="bk-trait">' + ico('star', 'bk-tico') + '<p>' + esc(it.fx.d) + '</p></div>' : '';
-      const gtl = GEAR_KIND[it.kind] ? gearTagList(it) : [], sub = eqd && it.kind === 'weapon' && S.weapon !== sel;
-      const gtag = (gtl.length ? '<div class="bk-chips">' + gtl.map(t => '<span class="bk-chip warn">' + esc(t) + '</span>').join('') + '</div>' : '') +
-        (sub ? '<p class="bk-desc">副兵器：只加能力值與詞條。設為主手才會用它出招。</p>' : '');
-      const lab = { med: '服用', buff: '備戰', tonic: '服用', page: '研讀', manual: '研讀', weapon: '裝備', off: '裝備', armor: '穿上', acc: '戴上', relic: '佩帶' }[it.kind];
-      card = '<section class="bk-card"><div class="bk-head"><span class="bk-big ' + stClass(it.kind) + '">' + ico(itemIc(it), 'bk-ico') + '</span>' +
-        '<div class="bk-title"><h3>' + esc(it.n) + (S.inv[sel] > 1 ? ' ×' + S.inv[sel] : '') + (eqd ? '<em>使用中</em>' : '') + '</h3><span class="bk-kind">' + esc(kindName(it)) + '</span></div></div>' +
-        (main ? '<div class="bk-main">' + main + '</div>' : '') + ((stats || req) ? '<div class="bk-chips">' + stats + req + '</div>' : '') + trait + gtag +
-        (it.d && GEAR_KIND[it.kind] ? '<p class="bk-desc">' + esc(it.d) + '</p>' : '') +
-        '<div class="bk-price">' + (it.price ? '收購價：' + sellPrice(sel) + ' 錢' : '無價之寶') + '</div>' +
-        '<div class="bk-acts">' + (sub ? B('設為主手', () => { const m = setMainGear(sel); UI.bagSel = null; save(); toastRender(m); }, 'bk-btn') : '') + (lab ? B(eqd ? '卸下' : lab, () => { UI.bagSel = null; useItem(sel); }, 'bk-btn') : '<span></span>') + B('取消', () => { UI.bagSel = null; render(); }, 'bk-btn') + '</div></section>';
-    } else {
-      card = '<section class="bk-card bk-idle"><p>點選下方的裝備或物品，查看詳情。</p>' + (prepText() ? '<p class="bk-desc">' + esc(prepText()) + '</p>' : '') + '</section>';
-    }
-
-    // 背包面板：總覽＋裝備欄
     // 裝備欄：五格不分種類；主手框橘邊，雙手兵器多佔一格
     const slotCells = [];
     for (const id of gearList()) {
       slotCells.push(cell(id, (sel === id ? ' on' : '') + ' bk-eq' + (id === S.weapon ? ' bk-hand' : ''), pick(id)));
-      if (ITEMS[id].hand === 2) slotCells.push('<span class="bk-cell bk-empty" title="雙手"><small class="bk-slotn">雙手</small></span>');
+      if (ITEMS[id].hand === 2) slotCells.push('<span class="bk-cell bk-empty is-two" title="雙手兵器佔用"><span class="bk-slotn">雙手</span></span>');
     }
-    while (slotCells.length < GEAR_N) slotCells.push('<span class="bk-cell bk-empty" title="空格">' + ico('star', 'bk-ghost') + '<small class="bk-slotn">空格</small></span>');
+    while (slotCells.length < GEAR_N) slotCells.push('<span class="bk-cell bk-empty" title="空格"><span class="bk-slotn">空格</span></span>');
     const slots = slotCells.slice(0, GEAR_N).join('');
     const crit = clamp(S.stats.luck * 1.3 + fxSum('crit'), 0, 100), red = Math.min(50, (fxSum('dmgRed') + fxSum('guard') * 0.15) * 100);
-    const strip = [['agi', '閃避', Math.round(pDodge())], ['luck', '暴擊', crit.toFixed(1) + '%'], ['shield', '減傷', red.toFixed(1) + '%'], ['coin', '錢', S.silver]]
-      .map(x => '<span class="bk-stat" title="' + x[1] + '">' + ico(x[0], 'bk-sico') + '<b>' + x[2] + '</b><small>' + x[1] + '</small></span>').join('');
+    const strip = [['閃避', Math.round(pDodge())], ['暴擊', crit.toFixed(1) + '%'], ['減傷', red.toFixed(1) + '%'], ['錢', S.silver]]
+      .map(x => '<div class="bk-stat"><span>' + x[0] + '</span><b>' + x[1] + '</b></div>').join('');
     // 物品格：已穿戴且只有一件的不重複顯示
     const order = ['weapon', 'off', 'armor', 'acc', 'relic', 'med', 'buff', 'tonic', 'page', 'manual', 'gift'];
     const ids = Object.keys(S.inv).filter(id => ITEMS[id] && !(GEAR_SLOTS.some(x => S[x[0]] === id) && S.inv[id] === 1))
       .sort((x, y) => (order.indexOf(ITEMS[x].kind) + 1 || 99) - (order.indexOf(ITEMS[y].kind) + 1 || 99));
-    const total = Math.max(14, Math.ceil(ids.length / 7) * 7 + (ids.length % 7 === 0 && ids.length ? 0 : 0));
-    const grid = ids.map(id => cell(id, sel === id ? ' on' : '', pick(id), S.inv[id] - (GEAR_SLOTS.some(x => S[x[0]] === id) ? 1 : 0)))
-      .concat(Array.from({ length: Math.max(0, total - ids.length) }, () => '<span class="bk-cell bk-blank"></span>')).join('');
-    return card + '<section class="bk-panel"><div class="bk-top"><div class="bk-sum"><span>' + ico('sword', 'bk-sico') + '<b>' + power().toFixed(1) + '</b></span><span>' + ico('shield', 'bk-sico') + '<b>' + pDef().toFixed(1) + '</b></span></div>' + slots + '</div>' +
-      '<div class="bk-strip">' + strip + '</div>' + gearBonusHtml() + '<div class="bk-grid">' + grid + '</div></section>';
+    const grid = ids.length ? '<div class="bk-grid">' + ids.map(id => cell(id, sel === id ? ' on' : '', pick(id), S.inv[id] - (GEAR_SLOTS.some(x => S[x[0]] === id) ? 1 : 0))).join('') + '</div>'
+      : '<p class="bk-none">行囊裡還沒有東西。</p>';
+    const prep = prepText();
+    return '<section class="bag-card" aria-label="行囊">' +
+      '<div class="bk-sum"><span>' + ico('sword', 'bk-sico') + '戰力 <b>' + power().toFixed(1) + '</b></span><span>' + ico('shield', 'bk-sico is-def') + '防禦 <b>' + pDef().toFixed(1) + '</b></span></div>' +
+      '<h3 class="bk-h">裝備<small>五格，雙手兵器佔兩格</small></h3><div class="bk-slots">' + slots + '</div>' +
+      '<div class="bk-strip">' + strip + '</div>' + gearBonusHtml() +
+      (prep ? '<p class="bk-prep">' + esc(prep) + '</p>' : '') +
+      '<h3 class="bk-h">物品<small>點一下看詳情</small></h3>' + grid + '</section>';
   },
   people() {
     const met = Object.keys(NPCS).filter(id => S.npcs[id] && S.npcs[id].met);
@@ -6710,15 +6949,19 @@ const REF = {
   credits: () => `<div class="credits-wrap">${CRED_HTML()}</div>`,
 };
 const MENU_EXTRA = {
+  // 一般項目在上；會結束這一世或刪檔的放在下方「無法復原」區（han_save.js 在 <!--setlist-end--> 補上切換存檔）
   settings: () => ['設定', `<div class="col setlist">
       ${A('參考', '神兵譜、江湖記事、大事年表、玩法說明、美術出處', () => openMenu('ref', 'arms'))}
+      <!--setlist-end--></div>
+    <div class="col setlist set-danger" role="group" aria-labelledby="set-danger-h"><p class="set-h" id="set-danger-h">無法復原</p>
       ${A('歸隱江湖', '結算一生並傳承', () => confirmBox('封劍歸隱？', '這一世的故事將就此結算，你可以把積蓄與兵刃傳給後人，開啟下一代。', () => retire('歸隱')), false, 'danger')}
       ${S.sect ? A('叛出師門', '聲望 -40', () => confirmBox('叛出師門？', `你將離開${SECTS[S.sect].n}，失去身分與貢獻，已學會的武功仍在。`, leaveSect), false, 'danger') : ''}
       ${A('重新開始', '刪除存檔，回到標題', () => confirmBox('刪除存檔？', '目前的進度將無法復原。', () => { wipeSave(); S = null; UI = { screen: 'title', ov: null }; render(); }), false, 'danger')}
     </div><p class="ver">${VERSION}</p>`],
   ref: () => {
     const cur = REF_TABS.some(x => x[0] === UI.ov.arg) ? UI.ov.arg : 'codex';
-    return [`參考・${REF_TABS.find(x => x[0] === cur)[1]}`, `<div class="refnav">${B('← 設定', () => openMenu('settings'), 'mini')}${REF_TABS.map(x => B(x[1], () => openMenu('ref', x[0]), 'mini' + (x[0] === cur ? ' on' : ''))).join('')}</div>` + REF[cur]()];
+    // 返回鈕＋五個分頁剛好排成整齊的 3×2
+    return [`參考・${REF_TABS.find(x => x[0] === cur)[1]}`, `<nav class="refnav" aria-label="參考分頁">${B('← 設定', () => openMenu('settings'), 'mini ref-back')}${REF_TABS.map(x => `<button type="button" class="btn mini${x[0] === cur ? ' on' : ''}"${x[0] === cur ? ' aria-current="page"' : ''}${h(() => openMenu('ref', x[0]))}>${x[1]}</button>`).join('')}</nav>` + `<div class="ref-body">${REF[cur]()}</div>`];
   },
 };
 Object.assign(MENUS, MENU_EXTRA);
@@ -6929,12 +7172,29 @@ function overlay() {
   // 故事事件已搬進江湖閱讀區；其他系統視窗維持原有處理。
   if (o.k === 'event') return '';
   if (o.k === 'lvup') {
+    // 升級：標題與點數、底部按鈕固定，只有中間的六項能力捲動
     const used = Object.values(o.add).reduce((a, b) => a + b, 0), left = S.pts - used;
-    return `<div class="veil"><div class="sheet lvup">
-      <h2>等級提升！</h2><p class="lv">Lv ${S.lv}</p>
-      <p class="desc">屬性點數 <b class="pts">${left}</b>　分配到想要的能力上（下列為本身數值，不含裝備加成；單項最高 ${STAT_MAX}，到頂的能力無法再加）。</p>
-      <div class="lvrows">${Object.keys(STAT_N).map(k => `<div class="lvr"><span>${ico(k, 'lvic')}${STAT_N[k]}<small>${STAT_D[k]}</small><small class="lv-fx">${lvNext(k)}</small></span><b>${S.base[k] + (o.add[k] || 0)}${o.add[k] ? `<em>+${o.add[k]}</em>` : ''}</b>${B('＋', () => lvAdd(k), 'plus', left <= 0 || S.base[k] + (o.add[k] || 0) >= STAT_MAX)}</div>`).join('')}</div>
-      <div class="row">${B('重置', lvReset, 'big', !used)}${B('確認', lvOk, 'primary big', left > 0)}</div>
+    const row = k => {
+      const v = S.base[k] + (o.add[k] || 0), capped = v >= STAT_MAX, nx = lvNextParts(k, o.add[k] || 0);
+      const fx = capped ? `<span class="lv-fx is-cap">已達上限 ${STAT_MAX}</span>`
+        : !nx ? '' : nx.done ? `<span class="lv-fx is-done">目前的內容已經全部開放</span>`
+        : `<span class="lv-fx">${LOCK_SVG}<span>到 ${nx.v}（還差 ${nx.gap}）解鎖：${esc(lvNames(nx.names))}</span></span>`;
+      const dis = left <= 0 || capped;
+      return `<div class="lv-row${capped ? ' is-cap' : ''}${o.add[k] ? ' is-up' : ''}">
+        <span class="lv-name">${ico(k, 'lv-ic')}<b>${STAT_N[k]}</b><small>${STAT_D[k]}</small></span>
+        <span class="lv-val"><b>${v}</b>${o.add[k] ? `<em>+${o.add[k]}</em>` : ''}</span>
+        <button type="button" class="lv-plus" aria-label="${STAT_N[k]}加一點${capped ? '（已達上限）' : ''}"${dis ? ' disabled' : h(() => lvAdd(k))}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        ${fx}
+      </div>`;
+    };
+    return `<div class="veil"><div class="sheet lvup" role="dialog" aria-modal="true" aria-labelledby="lv-h">
+      <header class="lv-head">
+        <div class="lv-top"><h2 id="lv-h">等級提升！</h2><span class="lv-badge">Lv ${S.lv}${lvCapped() ? ' 滿' : ''}</span>
+          <span class="lv-left" aria-live="polite">剩餘點數<b class="pts">${left}</b></span></div>
+        <p class="lv-note">分到想要的能力上。數字是本身數值（不含裝備）；單項最高 ${STAT_MAX}。</p>
+      </header>
+      <div class="lv-list" data-keep="lvup">${Object.keys(STAT_N).map(row).join('')}</div>
+      <footer class="lv-foot">${B('重置', lvReset, 'big', !used)}${B('確認', lvOk, 'primary big', left > 0)}</footer>
     </div></div>`;
   }
   return battleView(o);

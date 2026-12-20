@@ -30,15 +30,22 @@ const MILESTONES = [
     return o;
   };
 }
-const milestoneHtml = () => {
-  if (!S || !S.stats) return '';
+// 能力里程碑：已得到的（got）與差三點以內就能得到的（next）。人物頁用資料排版，milestoneHtml 給舊畫面用
+const milestoneData = () => {
   const got = [], next = [];
+  if (!S || !S.stats) return { got, next };
   for (const m of MILESTONES) {
     let nxt = null;
-    for (const t of m.tiers) { if (S.stats[m.k] >= t.at) got.push(`<b>${t.n}</b>（${STAT_N[m.k]} ${t.at}：${t.d}）`); else if (!nxt) nxt = t; }
-    if (nxt && nxt.at - S.stats[m.k] <= 3) next.push(`再 ${nxt.at - S.stats[m.k]} 點${STAT_N[m.k]}可得「${nxt.n}」（${nxt.d}）`);
+    for (const t of m.tiers) { if (S.stats[m.k] >= t.at) got.push({ k: m.k, at: t.at, n: t.n, d: t.d }); else if (!nxt) nxt = t; }
+    if (nxt && nxt.at - S.stats[m.k] <= 3) next.push({ k: m.k, at: nxt.at, gap: nxt.at - S.stats[m.k], n: nxt.n, d: nxt.d });
   }
-  return (got.length ? `<br>能力里程碑：${got.join('、')}` : '') + (next.length ? `<br><small>${next.join('；')}</small>` : '') + (typeof comboHtml === 'function' ? comboHtml() : '');
+  return { got, next };
+};
+const milestoneHtml = () => {
+  if (!S || !S.stats) return '';
+  const { got, next } = milestoneData();
+  return (got.length ? `<br>能力里程碑：${got.map(t => `<b>${t.n}</b>（${STAT_N[t.k]} ${t.at}：${t.d}）`).join('、')}` : '') +
+    (next.length ? `<br><small>${next.map(t => `再 ${t.gap} 點${STAT_N[t.k]}可得「${t.n}」（${t.d}）`).join('；')}</small>` : '') + (typeof comboHtml === 'function' ? comboHtml() : '');
 };
 
 // 特質的覺醒說明：改成事件提示

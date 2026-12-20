@@ -122,17 +122,25 @@ const STAT_FLOORS = [
     return o;
   };
 }
-const comboHtml = () => {
-  if (!S || !S.stats) return '';
-  const got = [], next = [];
+// 雙屬性組合：已觸發（got）、差三點以內（next）、能力過低的懲罰（bad）。人物頁用資料排版，comboHtml 給舊畫面用
+const comboData = () => {
+  const got = [], next = [], bad = [];
+  if (!S || !S.stats) return { got, next, bad };
   for (const c of STAT_COMBOS) {
     const lo = Math.min(S.stats[c.a], S.stats[c.b]);
     let nxt = null;
     const have = [];
     for (const t of c.tiers) { if (lo >= t.at) have.push(t); else if (!nxt) nxt = t; }
-    if (have.length) got.push(`<b>${c.n}</b>（${STAT_N[c.a]}＋${STAT_N[c.b]} 皆 ${have[have.length - 1].at}：${have.map(t => t.d).join('；')}）`);
-    if (nxt && nxt.at - lo <= 3) next.push(`${STAT_N[c.a]}、${STAT_N[c.b]}都到 ${nxt.at} 可得「${c.n}」（${nxt.d}）`);
+    if (have.length) got.push({ a: c.a, b: c.b, n: c.n, at: have[have.length - 1].at, d: have.map(t => t.d).join('；') });
+    if (nxt && nxt.at - lo <= 3) next.push({ a: c.a, b: c.b, n: c.n, at: nxt.at, gap: nxt.at - lo, d: nxt.d });
   }
-  const bad = STAT_FLOORS.filter(f => S.stats[f.k] <= 3).map(f => `${STAT_N[f.k]}過低：${f.d}`);
-  return (got.length ? `<br>雙屬性組合：${got.join('、')}` : '') + (next.length ? `<br><small>${next.join('；')}</small>` : '') + (bad.length ? `<br><small style="color:#A44233">${bad.join('；')}</small>` : '');
+  for (const f of STAT_FLOORS) if (S.stats[f.k] <= 3) bad.push({ k: f.k, d: f.d });
+  return { got, next, bad };
+};
+const comboHtml = () => {
+  if (!S || !S.stats) return '';
+  const { got, next, bad } = comboData();
+  return (got.length ? `<br>雙屬性組合：${got.map(c => `<b>${c.n}</b>（${STAT_N[c.a]}＋${STAT_N[c.b]} 皆 ${c.at}：${c.d}）`).join('、')}` : '') +
+    (next.length ? `<br><small>${next.map(c => `${STAT_N[c.a]}、${STAT_N[c.b]}都到 ${c.at} 可得「${c.n}」（${c.d}）`).join('；')}</small>` : '') +
+    (bad.length ? `<br><small style="color:#A44233">${bad.map(f => `${STAT_N[f.k]}過低：${f.d}`).join('；')}</small>` : '');
 };

@@ -112,12 +112,5 @@ if (typeof COMBOS !== 'undefined' && typeof wtOf === 'function') {
   );
 }
 
-// 行囊頁的搭配效果區塊
-try {
-  const css = document.createElement('style');
-  css.textContent = '.bk-bonus{margin:8px 0;padding:8px 10px;background:#20202C;border:2px solid #3A4058;border-radius:3px;font:14px/1.6 var(--f-ui,sans-serif);color:#EADFC8}' +
-    '.bk-bonus b{display:block;font-weight:600;color:#F2D27A;margin-bottom:2px}.bk-bonus ul{margin:0;padding:0;list-style:none}' +
-    '.bk-bonus li.on{color:#BFE3B0}.bk-bonus li.next{color:#B3A890;font-size:13px}.bk-cell.bk-hand{box-shadow:inset 0 0 0 2px #E0884A}';
-  document.head.appendChild(css);
-} catch (e) { /* 沒有 document 時略過 */ }
+// 行囊頁的搭配效果區塊：樣式在 index.html 的「v12 UI — batch 3」區
 if (typeof S !== 'undefined' && S && S.inv) { try { recalc(); render(); } catch (e) { /* 標題畫面 */ } }

@@ -157,7 +157,7 @@ document.addEventListener('input', ev => { if (ev.target.id === 'bkcode' && UI.b
   MENUS.settings = function () {
     const [t, html] = orig();
     const add = A('切換存檔位置', '先存好目前進度，回到標題選擇其他存檔', () => { save(); S = null; UI = { screen: 'title', ov: null }; render(); });
-    return [t, html.replace('</div><p class="ver">', add + '</div><p class="ver">')];
+    return [t, html.includes('<!--setlist-end-->') ? html.replace('<!--setlist-end-->', add) : html.replace('</div><p class="ver">', add + '</div><p class="ver">')];
   };
 })();
 
